@@ -1,0 +1,131 @@
+---
+import ResearchIcon from '@/components/research/ResearchIcon.astro';
+import Card from '@/components/ui/Card.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { detailRoute } from '@/lib/urls.ts';
+import type {
+  ResearchIconMarker,
+  ResearchOverview,
+  ResearchRecord,
+  SkillRecord,
+} from '@/types/content.ts';
+
+export interface ResearchDirectionItem {
+  record: ResearchRecord;
+  resolvedSkills: readonly SkillRecord[];
+  hasDetailPage: boolean;
+}
+
+export interface Props {
+  section: ResearchOverview['directionsSection'];
+  items: readonly ResearchDirectionItem[];
+  basePath?: string;
+}
+
+const { section, items, basePath = '/' } = Astro.props;
+
+const DIRECTION_ICONS: readonly ResearchIconMarker[] = [
+  'cloud',
+  'shield',
+  'nodes',
+];
+---
+
+<section
+  aria-labelledby="research-directions-heading"
+  class="flex flex-col gap-5"
+>
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-3">
+      <span aria-hidden="true" class="line-icon line-icon-sm icon-layers" />
+      <h2 id="research-directions-heading" class="text-heading-2 m-0">
+        {section.title}
+      </h2>
+    </div>
+    <p class="m-0 pl-9 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+      {section.framingLabel}
+    </p>
+  </div>
+
+  {items.length > 0 ? (
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {items.map((item, idx) => {
+        const icon = DIRECTION_ICONS[idx % DIRECTION_ICONS.length] ?? 'layers';
+        const displayTags =
+          item.record.tags && item.record.tags.length > 0
+            ? item.record.tags
+            : item.resolvedSkills.map((s) => s.label);
+        const isPrimary = idx === 0;
+        return (
+          <Card
+            variant={isPrimary ? 'accent' : 'default'}
+            padding="sm"
+            as="article"
+            class="flex flex-col justify-between gap-4 px-4 py-4"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <ResearchIcon icon={icon} size="md" />
+                {item.record.directionRole && (
+                  <span
+                    class:list={[
+                      'font-mono text-[10px] tracking-wider uppercase',
+                      isPrimary ? 'text-accent' : 'text-text-muted',
+                    ]}
+                  >
+                    {item.record.directionRole}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="m-0 text-sm font-semibold leading-snug text-text-primary">
+                {item.record.title}
+              </h3>
+
+              <p class="m-0 text-xs leading-relaxed text-text-secondary">
+                {item.record.summary}
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-1">
+              {displayTags.length > 0 && (
+                <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                  {displayTags.map((tagLabel) => (
+                    <li>
+                      <Tag variant="default" size="sm">
+                        {tagLabel}
+                      </Tag>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {item.hasDetailPage && (
+                <div>
+                  <TextLink
+                    href={detailRoute('research', item.record.slug, basePath)}
+                    variant="accent"
+                    class="text-xs"
+                  >
+                    <span>Read research brief</span>
+                    <span aria-hidden="true" class="font-mono">
+                      →
+                    </span>
+                  </TextLink>
+                </div>
+              )}
+            </div>
+          </Card>
+        );
+      })}
+    </div>
+  ) : (
+    <Card variant="subtle" padding="md">
+      <p class="m-0 text-sm leading-relaxed text-text-secondary">
+        No research directions are currently published. Verified research
+        records will render here automatically once added.
+      </p>
+    </Card>
+  )}
+</section>

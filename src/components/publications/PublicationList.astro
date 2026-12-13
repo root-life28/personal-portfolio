@@ -1,0 +1,36 @@
+---
+import PublicationCard from '@/components/publications/PublicationCard.astro';
+import PublicationEmptyState from '@/components/publications/PublicationEmptyState.astro';
+import type { PublicationRecord } from '@/types/content.ts';
+
+export interface PublicationListItem {
+  publication: PublicationRecord;
+  hasDetailPage: boolean;
+}
+
+export interface Props {
+  items: readonly PublicationListItem[];
+  basePath?: string;
+}
+
+const { items, basePath = '/' } = Astro.props;
+---
+
+<div class="flex flex-col gap-4">
+  {items.length > 0 ? (
+    <>
+      <ol data-publications-list class="m-0 flex list-none flex-col gap-4 p-0">
+        {items.map((item) => (
+          <PublicationCard
+            publication={item.publication}
+            hasDetailPage={item.hasDetailPage}
+            basePath={basePath}
+          />
+        ))}
+      </ol>
+      <PublicationEmptyState initiallyHidden={true} />
+    </>
+  ) : (
+    <PublicationEmptyState initiallyHidden={false} />
+  )}
+</div>

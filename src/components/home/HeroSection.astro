@@ -1,0 +1,83 @@
+---
+import HeroWaveVisualization from '@/components/home/HeroWaveVisualization.astro';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { internalRoute } from '@/lib/urls.ts';
+import type { Profile, SiteConfig, SocialRecord } from '@/types/content.ts';
+
+export interface Props {
+  profile: Profile;
+  site: SiteConfig;
+  githubLink?: SocialRecord;
+}
+
+const { profile, site, githubLink } = Astro.props;
+const projectsHref = internalRoute('/projects/', site.basePath);
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="bg-tech-dot-grid relative border-b border-[var(--color-divider)]"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(52rem_30rem_at_76%_46%,rgba(34,184,240,0.09)_0%,transparent_72%),linear-gradient(180deg,rgba(11,15,23,0.45)_0%,rgba(11,15,23,0.15)_45%,rgba(11,15,23,0.88)_100%)]"
+  ></div>
+
+  <Container size="wide" class="relative py-12 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      <!-- Left column: identity, subtitle, intro, primary & secondary CTAs -->
+      <div class="flex flex-col gap-5 lg:col-span-6">
+        {profile.headline && (
+          <p class="m-0 font-mono text-xs font-medium tracking-[0.2em] uppercase text-text-secondary sm:text-[0.8125rem]">
+            {profile.headline}
+          </p>
+        )}
+
+        <h1
+          id="hero-heading"
+          class="m-0 font-sans text-[clamp(2.25rem,1.6rem+2.5vw,3.625rem)] leading-[1.08] font-bold tracking-[-0.03em] text-text-primary"
+        >
+          {profile.name}
+        </h1>
+
+        <p class="m-0 font-sans text-xl leading-snug font-normal text-text-primary/90 sm:text-[1.625rem]">
+          AI, Cybersecurity &amp; Cloud Computing
+        </p>
+
+        {profile.bioSummary && (
+          <p class="m-0 max-w-[54ch] text-base leading-relaxed text-text-secondary sm:text-[1.0625rem]">
+            {profile.bioSummary}
+          </p>
+        )}
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <Button variant="primary" size="lg" href={projectsHref}>
+            <span>Explore My Work</span>
+            <span aria-hidden="true" class="font-mono text-sm">
+              →
+            </span>
+          </Button>
+
+          {githubLink && (
+            <Button
+              variant="secondary"
+              size="lg"
+              href={githubLink.url}
+              external
+            >
+              <SocialIcon kind="github" size={20} />
+              <span>{githubLink.label}</span>
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <!-- Right column: 3D dotted-wave technical visualization (no portrait) -->
+      <div class="lg:col-span-6">
+        <HeroWaveVisualization basePath={site.basePath} />
+      </div>
+    </div>
+  </Container>
+</section>

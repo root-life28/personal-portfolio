@@ -1,0 +1,133 @@
+---
+import { PUBLICATION_TYPE_LABELS } from '@/lib/publications.ts';
+import type { PublicationType } from '@/types/content.ts';
+
+export interface Props {
+  types: readonly PublicationType[];
+  topics: readonly string[];
+  years: readonly string[];
+  totalCount: number;
+}
+
+const { types, topics, years, totalCount } = Astro.props;
+---
+
+<div
+  aria-label="Search, filter, and sort publications"
+  class="flex flex-col gap-3"
+>
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <!-- Left cluster: search + type + topic + year -->
+    <div class="flex flex-1 flex-wrap items-center gap-2.5">
+      <div class="relative min-w-[220px] flex-1 sm:max-w-[300px]">
+        <label for="pub-search" class="sr-only">
+          Search publications by title, author, venue, or topic
+        </label>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 left-2.5 flex -translate-y-1/2 items-center justify-center"
+        >
+          <span class="line-icon line-icon-sm icon-search text-text-muted" />
+        </span>
+        <input
+          id="pub-search"
+          type="search"
+          data-filter-search
+          placeholder="Search publications..."
+          autocomplete="off"
+          class="focus-ring h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-bg-surface/90 pr-4 pl-10 text-sm text-text-primary placeholder:text-text-muted transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-accent)]"
+        />
+      </div>
+
+      <div class="select-field min-w-[140px] flex-1 sm:flex-none">
+        <label for="pub-type" class="sr-only">
+          Filter by publication type
+        </label>
+        <select
+          id="pub-type"
+          data-filter-type
+          class="select-input focus-ring w-full sm:w-auto"
+        >
+          <option value="all">All Types</option>
+          {types.map((type) => (
+            <option value={type}>{PUBLICATION_TYPE_LABELS[type]}</option>
+          ))}
+        </select>
+        <span aria-hidden="true" class="select-chevron" />
+      </div>
+
+      <div class="select-field min-w-[150px] flex-1 sm:flex-none">
+        <label for="pub-topic" class="sr-only">
+          Filter by research topic
+        </label>
+        <select
+          id="pub-topic"
+          data-filter-topic
+          class="select-input focus-ring w-full sm:w-auto"
+        >
+          <option value="all">All Topics</option>
+          {topics.map((topic) => (
+            <option value={topic}>{topic}</option>
+          ))}
+        </select>
+        <span aria-hidden="true" class="select-chevron" />
+      </div>
+
+      <div class="select-field min-w-[120px] flex-1 sm:flex-none">
+        <label for="pub-year" class="sr-only">
+          Filter by publication year
+        </label>
+        <select
+          id="pub-year"
+          data-filter-year
+          class="select-input focus-ring w-full sm:w-auto"
+        >
+          <option value="all">All Years</option>
+          {years.map((year) => (
+            <option value={year}>{year}</option>
+          ))}
+        </select>
+        <span aria-hidden="true" class="select-chevron" />
+      </div>
+    </div>
+
+    <!-- Right cluster: sort -->
+    <div class="select-field w-full sm:w-auto lg:shrink-0">
+      <label for="pub-sort" class="sr-only">
+        Sort publications
+      </label>
+      <select
+        id="pub-sort"
+        data-filter-sort
+        class="select-input focus-ring w-full sm:w-auto"
+      >
+        <option value="relevance">Sort: Relevance</option>
+        <option value="newest">Sort: Newest</option>
+        <option value="oldest">Sort: Oldest</option>
+        <option value="most-cited">Sort: Most Cited</option>
+      </select>
+      <span aria-hidden="true" class="select-chevron" />
+    </div>
+  </div>
+
+  <!-- Live status row: result count + conditional Reset button -->
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
+    <p
+      data-publications-count
+      role="status"
+      aria-live="polite"
+      class="m-0 font-mono"
+    >
+      Showing all {totalCount} publications
+    </p>
+
+    <button
+      type="button"
+      data-filter-reset
+      hidden
+      class="focus-ring cursor-pointer rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-transparent px-2.5 py-1 font-mono text-xs text-accent transition-colors hover:border-[var(--color-accent-border)] hover:text-accent-hover"
+    >
+      Reset filters
+    </button>
+  </div>
+</div>

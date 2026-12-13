@@ -1,0 +1,119 @@
+---
+import { getCollection, render } from 'astro:content';
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicDetailEntries,
+  getPublicationsForResearch,
+  getSiteConfig,
+  getSkillsForResearch,
+  internalRoute,
+} from '@/lib/index.ts';
+import type {
+  PublicationRecord,
+  ResearchRecord,
+  SkillRecord,
+} from '@/types/content.ts';
+
+export interface Props {
+  record: ResearchRecord;
+  skills: readonly SkillRecord[];
+  publications: readonly PublicationRecord[];
+  basePath: string;
+}
+
+export async function getStaticPaths() {
+  const portfolio = getPortfolio();
+  const site = getSiteConfig(portfolio);
+  const entries = getPublicDetailEntries(portfolio, 'research', site.basePath);
+
+  return entries.map((entry) => ({
+    params: { slug: entry.record.slug },
+    props: {
+      record: entry.record,
+      skills: getSkillsForResearch(portfolio, entry.record.id),
+      publications: getPublicationsForResearch(portfolio, entry.record.id),
+      basePath: site.basePath,
+    },
+  }));
+}
+
+const { record, skills, publications, basePath } = Astro.props;
+const site = getSiteConfig(getPortfolio());
+const researchEntries = await getCollection('research');
+const matchedEntry = researchEntries.find(
+  (entry) => entry.data.recordId === record.id,
+);
+const rendered = matchedEntry ? await render(matchedEntry) : undefined;
+const Content = rendered?.Content;
+
+const displayTags =
+  record.tags && record.tags.length > 0
+    ? record.tags
+    : skills.map((s) => s.label);
+const pageTitle = site.titleTemplate.replace('%s', record.title);
+---
+
+<PortfolioLayout title={pageTitle} description={record.summary}>
+  <Container size="narrow" class="flex flex-col gap-8 py-4">
+    <div class="flex flex-col gap-4">
+      <TextLink
+        href={internalRoute('/research/', basePath)}
+        variant="muted"
+        class="text-sm"
+      >
+        <span aria-hidden="true" class="font-mono">
+          ←
+        </span>
+        <span>Back to Research</span>
+      </TextLink>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge variant="accent" size="sm">
+          {record.directionRole ?? record.stage}
+        </Badge>
+      </div>
+
+      <h1 class="text-heading-1 m-0">{record.title}</h1>
+      <p class="m-0 text-base leading-relaxed text-text-secondary">
+        {record.summary}
+      </p>
+
+      {displayTags.length > 0 && (
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0 pt-1">
+          {displayTags.map((tagLabel) => (
+            <li>
+              <Tag variant="default" size="sm">
+                {tagLabel}
+              </Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    {Content && (
+      <Card variant="default" padding="lg">
+        <div class="space-y-4 text-sm leading-relaxed text-text-body">
+          <Content />
+        </div>
+      </Card>
+    )}
+
+    {publications.length > 0 && (
+      <Card variant="subtle" padding="md" class="flex flex-col gap-3">
+        <h2 class="text-heading-3 m-0">Related Publications</h2>
+        <ul class="accent-bullet-list m-0 flex list-none flex-col gap-2 p-0 text-sm text-text-secondary">
+          {publications.map((pub) => (
+            <li>{pub.title}</li>
+          ))}
+        </ul>
+      </Card>
+    )}
+  </Container>
+</PortfolioLayout>

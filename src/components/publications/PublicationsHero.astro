@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
+import PublicationMetrics from '@/components/publications/PublicationMetrics.astro';
+import Container from '@/components/ui/Container.astro';
+import type { PublicationMetrics as PublicationMetricsType } from '@/types/content.ts';
+
+export interface Props {
+  metrics: PublicationMetricsType;
+  scholarUrl?: string;
+}
+
+const { metrics, scholarUrl } = Astro.props;
+---
+
+<section
+  aria-labelledby="publications-hero-heading"
+  class="bg-tech-dot-grid relative overflow-hidden border-b border-[var(--color-divider)]"
+>
+  <!-- Static luminous cyan dotted-wave landscape on the right (reused WebP, zero JS) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div class="research-wave-mask absolute inset-y-0 right-0 w-full opacity-95 lg:w-[60%]">
+      <Image
+        src={heroWaveFallback}
+        alt=""
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        format="webp"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center"
+      />
+    </div>
+    <div class="absolute inset-0 bg-[radial-gradient(48rem_24rem_at_78%_50%,rgba(34,184,240,0.12)_0%,transparent_70%),linear-gradient(90deg,rgba(11,15,23,0.95)_0%,rgba(11,15,23,0.8)_44%,rgba(11,15,23,0.12)_76%,rgba(11,15,23,0.3)_100%),linear-gradient(180deg,rgba(11,15,23,0.28)_0%,transparent_28%,rgba(11,15,23,0.9)_100%)]"></div>
+  </div>
+
+  <Container size="wide" class="relative py-10 sm:py-12 lg:py-14">
+    <div class="flex flex-col gap-5">
+      <div class="flex max-w-[680px] flex-col gap-3.5">
+        <p class="text-eyebrow m-0 tracking-[0.22em] text-text-secondary">
+          {metrics.hero.eyebrow}
+        </p>
+
+        <h1
+          id="publications-hero-heading"
+          class="m-0 font-sans text-[clamp(2.125rem,1.5rem+2.2vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.028em] text-text-primary"
+        >
+          {metrics.hero.heading}
+        </h1>
+
+        <p class="m-0 max-w-[60ch] text-base leading-[1.65] text-text-body sm:text-[1.0625rem]">
+          {metrics.hero.description}
+        </p>
+      </div>
+
+      <div class="pt-2">
+        <PublicationMetrics metrics={metrics} scholarUrl={scholarUrl} />
+      </div>
+    </div>
+  </Container>
+</section>

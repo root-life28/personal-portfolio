@@ -1,0 +1,56 @@
+---
+import ResearchArchitecture from '@/components/research/ResearchArchitecture.astro';
+import ResearchDirections from '@/components/research/ResearchDirections.astro';
+import ResearchHero from '@/components/research/ResearchHero.astro';
+import ResearchInterestCards from '@/components/research/ResearchInterestCards.astro';
+import ResearchMethodology from '@/components/research/ResearchMethodology.astro';
+import Container from '@/components/ui/Container.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicResearch,
+  getResearchOverview,
+  getSiteConfig,
+  getSkillsForResearch,
+  hasPublicDetailPage,
+} from '@/lib/index.ts';
+
+const portfolio = getPortfolio();
+const site = getSiteConfig(portfolio);
+const overview = getResearchOverview(portfolio);
+const researchRecords = getPublicResearch(portfolio);
+
+const directionItems = researchRecords.map((record) => ({
+  record,
+  resolvedSkills: getSkillsForResearch(portfolio, record.id),
+  hasDetailPage: hasPublicDetailPage(portfolio, 'research', record.id),
+}));
+
+const pageTitle = site.titleTemplate.replace('%s', 'Research');
+const pageDescription = overview.hero.description;
+---
+
+<PortfolioLayout title={pageTitle} description={pageDescription} fullBleed>
+  <ResearchHero hero={overview.hero} basePath={site.basePath} />
+  <ResearchInterestCards interestsSection={overview.interestsSection} />
+  <ResearchMethodology methodology={overview.methodology} />
+
+  <section
+    aria-label="Research directions and conceptual architecture"
+    class="py-10 sm:py-12 lg:py-14"
+  >
+    <Container size="wide">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] lg:gap-10">
+        <ResearchDirections
+          section={overview.directionsSection}
+          items={directionItems}
+          basePath={site.basePath}
+        />
+
+        <div class="lg:border-l lg:border-[var(--color-divider)] lg:pl-8">
+          <ResearchArchitecture architecture={overview.architecture} />
+        </div>
+      </div>
+    </Container>
+  </section>
+</PortfolioLayout>

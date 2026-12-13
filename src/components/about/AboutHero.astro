@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
+import ProfessionalPillars from '@/components/about/ProfessionalPillars.astro';
+import Container from '@/components/ui/Container.astro';
+import { assetUrl } from '@/lib/urls.ts';
+import type { Profile } from '@/types/content.ts';
+
+export interface Props {
+  profile: Profile;
+  basePath?: string;
+}
+
+const { profile, basePath = '/' } = Astro.props;
+
+const bundledImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/*.{png,jpg,jpeg,webp,avif}',
+  { eager: true },
+);
+
+function resolveBundledPortrait(src: string): ImageMetadata | undefined {
+  const normalized = src.replace(/^\/+/, '');
+  const candidates = [
+    `/src/assets/images/${normalized}`,
+    `/src/${normalized}`,
+    `/${normalized}`,
+  ];
+  for (const key of candidates) {
+    const match = bundledImages[key];
+    if (match) return match.default;
+  }
+  return undefined;
+}
+
+const portraitMeta = profile.portrait
+  ? resolveBundledPortrait(profile.portrait.src)
+  : undefined;
+
+const fallbackPortraitSrc =
+  profile.portrait && !portraitMeta
+    ? assetUrl(profile.portrait.src, basePath)
+    : undefined;
+
+const bioParagraphs =
+  profile.bioParagraphs && profile.bioParagraphs.length > 0
+    ? profile.bioParagraphs
+    : profile.bioSummary
+      ? [profile.bioSummary]
+      : [];
+---
+
+<section
+  aria-labelledby="about-heading"
+  class="bg-tech-dot-grid relative overflow-hidden"
+>
+  <!-- Static dotted-wave backdrop with visible depth (reused from homepage raster) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div class="about-wave-mask absolute inset-y-0 right-0 w-full opacity-75 lg:w-[68%]">
+      <Image
+        src={heroWaveFallback}
+        alt=""
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 68vw, 100vw"
+        format="webp"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center"
+      />
+    </div>
+    <div class="absolute inset-0 bg-[radial-gradient(52rem_30rem_at_76%_46%,rgba(34,184,240,0.08)_0%,transparent_72%),linear-gradient(180deg,rgba(11,15,23,0.42)_0%,rgba(11,15,23,0.12)_48%,rgba(11,15,23,0.92)_100%)]"></div>
+  </div>
+
+  <Container
+    size="wide"
+    class="relative pt-10 pb-8 sm:pt-12 sm:pb-9 lg:pt-12 lg:pb-10"
+  >
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
+      <!-- Left column (60%): eyebrow, headline, biography, professional pillars -->
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3.5">
+          <p class="text-eyebrow m-0 text-text-secondary">About Me</p>
+          <span aria-hidden="true" class="eyebrow-rule"></span>
+        </div>
+
+        <h1
+          id="about-heading"
+          class="m-0 font-sans text-[clamp(2.125rem,1.45rem+2.3vw,3.375rem)] leading-[1.1] font-bold tracking-[-0.028em] text-text-primary"
+        >
+          A Software Engineer and <br class="hidden sm:inline" />
+          Independent <span class="text-accent">Researcher</span>
+        </h1>
+
+        {bioParagraphs.length > 0 ? (
+          <div class="flex max-w-[60ch] flex-col gap-3">
+            {bioParagraphs.map((paragraph) => (
+              <p class="m-0 text-[0.96875rem] leading-[1.68] text-text-body sm:text-base">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p class="m-0 max-w-[58ch] text-base leading-[1.7] text-text-secondary sm:text-[1.0625rem]">
+            A verified professional biography will appear here once confirmed in
+            profile records.
+          </p>
+        )}
+
+        <div class="pt-2">
+          <ProfessionalPillars />
+        </div>
+      </div>
+
+      <!-- Right column (40%): asymmetric portrait frame -->
+      <div class="mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+        <div class="about-portrait-shell aspect-[4/3.6] w-full lg:aspect-[10/8.4]">
+          <div class="about-portrait-inner flex items-center justify-center">
+            {portraitMeta && profile.portrait ? (
+              <Image
+                src={portraitMeta}
+                alt={profile.portrait.alt}
+                widths={[400, 640, 960]}
+                sizes="(min-width: 1024px) 38vw, (min-width: 640px) 460px, 92vw"
+                format="webp"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
+            ) : fallbackPortraitSrc && profile.portrait ? (
+              <img
+                src={fallbackPortraitSrc}
+                alt={profile.portrait.alt}
+                width={profile.portrait.width ?? 640}
+                height={profile.portrait.height ?? 600}
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <figure
+                aria-label="Portrait placeholder awaiting owner photograph"
+                class="relative m-0 flex h-full w-full flex-col items-center justify-center px-8 py-10 text-center"
+              >
+                <div
+                  aria-hidden="true"
+                  class="relative flex h-24 w-24 items-center justify-center rounded-full border border-[var(--color-accent-border)] bg-bg-canvas/70"
+                >
+                  <span class="font-sans text-2xl font-bold tracking-tight text-accent">
+                    MI
+                  </span>
+                </div>
+
+                <figcaption class="relative mt-5 flex flex-col gap-1">
+                  <span class="font-sans text-sm font-medium text-text-primary">
+                    {profile.name}
+                  </span>
+                  <span class="font-mono text-xs tracking-wider text-text-muted">
+                    Portrait photograph pending
+                  </span>
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

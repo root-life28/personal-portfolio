@@ -1,8 +1,60 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import FocusAreasStrip from '@/components/home/FocusAreasStrip.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import InfoCardGrid from '@/components/home/InfoCardGrid.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicAwards,
+  getPublicCertifications,
+  getPublicEducation,
+  getPublicExperience,
+  getPublicInterests,
+  getPublicMemberships,
+  getPublicProfile,
+  getPublicProjects,
+  getPublicPublications,
+  getPublicSocialLinks,
+  getSiteConfig,
+} from '@/lib/index.ts';
+
+const portfolio = getPortfolio();
+const profile = getPublicProfile(portfolio);
+const site = getSiteConfig(portfolio);
+const interests = getPublicInterests(portfolio);
+const publications = getPublicPublications(portfolio);
+const projects = getPublicProjects(portfolio);
+const experience = getPublicExperience(portfolio);
+const education = getPublicEducation(portfolio);
+const certifications = getPublicCertifications(portfolio);
+const awards = getPublicAwards(portfolio);
+const memberships = getPublicMemberships(portfolio);
+const socialLinks = getPublicSocialLinks(portfolio);
+
+const githubLink = socialLinks.find(
+  (item) => item.platform.toLowerCase() === 'github',
+);
+
+const pageTitle = site.titleTemplate.replace('%s', 'Home');
 ---
 
-<BaseLayout title="Portfolio — Development">
-  <h1 class="text-2xl font-semibold">Professional and Research Portfolio</h1>
-  <p class="mt-4">The development environment is operational.</p>
-</BaseLayout>
+<PortfolioLayout
+  title={pageTitle}
+  description={site.defaultDescription}
+  fullBleed
+>
+  <HeroSection profile={profile} site={site} githubLink={githubLink} />
+  <FocusAreasStrip />
+  <InfoCardGrid
+    profile={profile}
+    interests={interests}
+    publications={publications}
+    projects={projects}
+    experience={experience}
+    education={education}
+    certifications={certifications}
+    awards={awards}
+    memberships={memberships}
+    basePath={site.basePath}
+  />
+</PortfolioLayout>

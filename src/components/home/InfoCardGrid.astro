@@ -1,0 +1,380 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { internalRoute } from '@/lib/urls.ts';
+import type {
+  AwardRecord,
+  CertificationRecord,
+  EducationRecord,
+  ExperienceRecord,
+  MembershipRecord,
+  Profile,
+  ProjectRecord,
+  PublicationRecord,
+  SkillRecord,
+} from '@/types/content.ts';
+
+export interface Props {
+  profile: Profile;
+  interests: readonly SkillRecord[];
+  publications: readonly PublicationRecord[];
+  projects: readonly ProjectRecord[];
+  experience: readonly ExperienceRecord[];
+  education: readonly EducationRecord[];
+  certifications: readonly CertificationRecord[];
+  awards: readonly AwardRecord[];
+  memberships: readonly MembershipRecord[];
+  basePath?: string;
+}
+
+const {
+  profile,
+  interests,
+  publications,
+  projects,
+  experience,
+  education,
+  certifications,
+  awards,
+  memberships,
+  basePath = '/',
+} = Astro.props;
+
+const displayedInterests = interests.slice(0, 4);
+const displayedPublications = publications.slice(0, 2);
+const featuredProject = projects[0];
+const displayedExperience = experience.slice(0, 2);
+
+const credentialSummaries: string[] = [
+  ...education.map((e) => `${e.qualification} — ${e.institution}`),
+  ...certifications.map((c) => `${c.title} (${c.issuer})`),
+  ...awards.map((a) => `${a.title} (${a.date})`),
+  ...memberships.map((m) => `${m.membershipType}, ${m.organization}`),
+].slice(0, 3);
+---
+
+<section aria-label="Portfolio overview" class="py-10 sm:py-12 lg:py-14">
+  <Container size="wide">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <!-- 1. Profile -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="line-icon line-icon-sm icon-profile"
+            />
+            <h2 class="text-heading-3 m-0">Profile</h2>
+          </div>
+
+          {profile.bioSummary ? (
+            <p class="m-0 text-sm leading-relaxed text-text-secondary">
+              {profile.bioSummary}
+            </p>
+          ) : (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Biography details will be published once owner-confirmed profile
+              records are added.
+            </p>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/about/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>More About Me</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+
+      <!-- 2. Research Interests -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="line-icon line-icon-sm icon-research"
+            />
+            <h2 class="text-heading-3 m-0">Research Interests</h2>
+          </div>
+
+          {displayedInterests.length > 0 ? (
+            <ul class="accent-bullet-list m-0 flex list-none flex-col gap-2.5 p-0 text-sm text-text-secondary">
+              {displayedInterests.map((interest) => (
+                <li>{interest.label}</li>
+              ))}
+            </ul>
+          ) : (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              No stated research interests published yet.
+            </p>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/research/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>Explore Research</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+
+      <!-- 3. Selected Publications -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="line-icon line-icon-sm icon-doc" />
+            <h2 class="text-heading-3 m-0">Selected Publications</h2>
+          </div>
+
+          {displayedPublications.length > 0 ? (
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              {displayedPublications.map((pub) => (
+                <li class="border-b border-[var(--color-divider)] pb-2.5 last:border-b-0 last:pb-0">
+                  <p class="m-0 text-sm font-medium text-text-primary">
+                    {pub.title}
+                  </p>
+                  <p class="m-0 mt-0.5 font-mono text-xs text-text-muted">
+                    {[pub.venue, pub.date].filter(Boolean).join(' · ') ||
+                      pub.publicationState}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border-subtle)] bg-bg-surface-subtle/70 p-4">
+              <p class="m-0 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+                Awaiting verified entries
+              </p>
+              <p class="m-0 mt-1.5 text-sm leading-relaxed text-text-secondary">
+                No published bibliographic records yet. Verified papers and
+                preprints will appear here automatically once confirmed.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/publications/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>View All Publications</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+
+      <!-- 4. Engineering Projects -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-6 w-6 items-center justify-center font-mono text-sm font-semibold text-accent"
+            >
+              &lt;/&gt;
+            </span>
+            <h2 class="text-heading-3 m-0">Engineering Projects</h2>
+          </div>
+
+          {featuredProject ? (
+            <div class="flex flex-col gap-2.5">
+              <p class="m-0 text-sm font-semibold text-text-primary">
+                {featuredProject.title}
+              </p>
+              <p class="m-0 text-sm leading-relaxed text-text-secondary">
+                {featuredProject.summary}
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <Tag variant="default" size="sm">
+                  {featuredProject.stage}
+                </Tag>
+              </div>
+            </div>
+          ) : (
+            <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border-subtle)] bg-bg-surface-subtle/70 p-4">
+              <p class="m-0 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+                Awaiting verified entries
+              </p>
+              <p class="m-0 mt-1.5 text-sm leading-relaxed text-text-secondary">
+                No public project entries published yet. Verified repositories
+                and case studies will appear here automatically.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/projects/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>View Projects</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+
+      <!-- 5. Professional Experience -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="line-icon line-icon-sm icon-briefcase"
+            />
+            <h2 class="text-heading-3 m-0">Professional Experience</h2>
+          </div>
+
+          {displayedExperience.length > 0 ? (
+            <ol class="timeline-rail m-0 flex list-none flex-col gap-3.5 p-0">
+              {displayedExperience.map((role) => (
+                <li class="timeline-item flex items-baseline justify-between gap-3">
+                  <div>
+                    <p class="m-0 text-sm font-medium text-text-primary">
+                      {role.role}
+                    </p>
+                    <p class="m-0 mt-0.5 text-xs text-text-secondary">
+                      {role.organization}
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-text-muted">
+                    {role.current
+                      ? `${role.startDate} – Present`
+                      : role.endDate
+                        ? `${role.startDate} – ${role.endDate}`
+                        : role.startDate}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border-subtle)] bg-bg-surface-subtle/70 p-4">
+              <p class="m-0 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+                Awaiting verified entries
+              </p>
+              <p class="m-0 mt-1.5 text-sm leading-relaxed text-text-secondary">
+                No public employment history published yet. Confirmed roles and
+                timelines will render here automatically.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/experience/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>View Full Experience</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+
+      <!-- 6. Credentials -->
+      <Card
+        variant="default"
+        padding="md"
+        interactive
+        as="article"
+        class="flex flex-col justify-between gap-5"
+      >
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="line-icon line-icon-sm icon-award"
+            />
+            <h2 class="text-heading-3 m-0">Credentials</h2>
+          </div>
+
+          {credentialSummaries.length > 0 ? (
+            <ul class="accent-bullet-list m-0 flex list-none flex-col gap-2.5 p-0 text-sm text-text-secondary">
+              {credentialSummaries.map((entry) => (
+                <li>{entry}</li>
+              ))}
+            </ul>
+          ) : (
+            <div class="rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border-subtle)] bg-bg-surface-subtle/70 p-4">
+              <p class="m-0 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+                Awaiting verified entries
+              </p>
+              <p class="m-0 mt-1.5 text-sm leading-relaxed text-text-secondary">
+                No public credentials published yet. Confirmed degrees,
+                certifications, and awards will appear here automatically.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div class="pt-1">
+          <TextLink
+            href={internalRoute('/credentials/', basePath)}
+            variant="accent"
+            class="text-sm"
+          >
+            <span>View All Credentials</span>
+            <span aria-hidden="true" class="font-mono text-xs">
+              →
+            </span>
+          </TextLink>
+        </div>
+      </Card>
+    </div>
+  </Container>
+</section>

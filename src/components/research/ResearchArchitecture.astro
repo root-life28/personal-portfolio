@@ -1,0 +1,123 @@
+---
+import ResearchIcon from '@/components/research/ResearchIcon.astro';
+import type { ResearchOverview } from '@/types/content.ts';
+
+export interface Props {
+  architecture: ResearchOverview['architecture'];
+}
+
+const { architecture } = Astro.props;
+---
+
+<section
+  aria-labelledby="research-architecture-heading"
+  class="flex flex-col gap-5"
+>
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-3">
+      <span aria-hidden="true" class="line-icon line-icon-sm icon-nodes" />
+      <h2 id="research-architecture-heading" class="text-heading-2 m-0">
+        {architecture.title}
+      </h2>
+    </div>
+    <p class="m-0 pl-9 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+      {architecture.framingLabel}
+    </p>
+  </div>
+
+  <!-- Responsive pure HTML + CSS conceptual architecture diagram -->
+  <figure
+    aria-label={`${architecture.title}: ${architecture.framingLabel}`}
+    class="surface-card m-0 p-4 sm:p-5"
+  >
+    <div class="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,0.88fr)_auto_minmax(0,1.82fr)_auto_minmax(0,0.88fr)] xl:items-center xl:gap-2">
+      <!-- 1. Input Layer -->
+      <div class="flex flex-col gap-2">
+        <p class="m-0 font-mono text-[10px] font-medium tracking-wider uppercase text-text-muted">
+          {architecture.inputLayerTitle}
+        </p>
+        <ul class="m-0 flex list-none flex-col gap-2 p-0">
+          {architecture.inputs.map((node) => (
+            <li class="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-accent-border)]/70 bg-bg-canvas/75 px-2.5 py-2">
+              <ResearchIcon icon={node.icon} size="sm" class="shrink-0" />
+              <span class="text-xs font-medium leading-tight text-text-primary">
+                {node.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Connector: Input -> Pipeline -->
+      <div
+        aria-hidden="true"
+        class="flex items-center justify-center font-mono text-sm text-accent"
+      >
+        <span class="xl:hidden">↓</span>
+        <span class="hidden xl:inline">→</span>
+      </div>
+
+      <!-- 2. Security Intelligence Pipeline -->
+      <div class="arch-pipeline-box flex flex-col gap-3 p-3.5">
+        <p class="m-0 text-center font-mono text-[11px] font-semibold tracking-wide text-accent">
+          {architecture.pipelineTitle}
+        </p>
+
+        <ol class="m-0 flex list-none flex-col gap-2 p-0 sm:flex-row sm:items-stretch sm:gap-1.5">
+          {architecture.pipelineSteps.map((step, idx) => (
+            <li class="flex flex-col items-center gap-1.5 sm:min-w-0 sm:flex-1 sm:flex-row sm:items-stretch">
+              <div class="flex w-full flex-1 flex-col items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border-default)] bg-bg-surface/90 px-2 py-3 text-center">
+                <ResearchIcon icon={step.icon} size="sm" />
+                <span class="text-[11px] font-medium leading-snug text-text-primary">
+                  {step.label}
+                </span>
+              </div>
+
+              {idx < architecture.pipelineSteps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="flex shrink-0 items-center justify-center font-mono text-xs text-accent/85"
+                >
+                  <span class="sm:hidden">↓</span>
+                  <span class="hidden sm:inline">→</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Connector: Pipeline -> Output -->
+      <div
+        aria-hidden="true"
+        class="flex items-center justify-center font-mono text-sm text-accent"
+      >
+        <span class="xl:hidden">↓</span>
+        <span class="hidden xl:inline">→</span>
+      </div>
+
+      <!-- 3. Output Layer -->
+      <div class="flex flex-col gap-2">
+        <p class="m-0 font-mono text-[10px] font-medium tracking-wider uppercase text-text-muted">
+          {architecture.outputLayerTitle}
+        </p>
+        <ul class="m-0 flex list-none flex-col gap-2 p-0">
+          {architecture.outputs.map((node) => (
+            <li class="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-accent-border)]/70 bg-bg-canvas/75 px-2.5 py-2">
+              <ResearchIcon icon={node.icon} size="sm" class="shrink-0" />
+              <span class="text-xs font-medium leading-tight text-text-primary">
+                {node.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <figcaption class="mt-3.5 border-t border-[var(--color-divider)] pt-2.5 text-xs text-text-muted">
+      Conceptual research architecture illustrating planned data flow from cloud
+      telemetry inputs through interpretable detection models to security
+      insights; not an operational production deployment.
+    </figcaption>
+  </figure>
+</section>

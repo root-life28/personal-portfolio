@@ -1,0 +1,37 @@
+---
+import Card from '@/components/ui/Card.astro';
+
+export interface Props {
+  initiallyHidden?: boolean;
+}
+
+const { initiallyHidden = true } = Astro.props;
+---
+
+<div
+  data-publications-empty
+  hidden={initiallyHidden}
+  role="status"
+  aria-live="polite"
+>
+  <Card
+    variant="subtle"
+    padding="lg"
+    class="flex flex-col items-center gap-3 text-center"
+  >
+    <span aria-hidden="true" class="line-icon icon-search text-text-muted" />
+    <h2 class="text-heading-3 m-0">No matching publications</h2>
+    <p class="m-0 max-w-[48ch] text-sm leading-relaxed text-text-secondary">
+      No publications match the current search query or filter combination. Try
+      broadening your terms or resetting all filters.
+    </p>
+    <button
+      type="button"
+      data-filter-reset
+      data-reset-always-visible="true"
+      class="focus-ring mt-1 inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-md)] border border-[var(--color-accent-border)] bg-bg-surface px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-muted"
+    >
+      Reset all filters
+    </button>
+  </Card>
+</div>

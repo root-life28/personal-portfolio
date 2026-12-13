@@ -1,0 +1,228 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { formatPartialDate } from '@/schemas/common.ts';
+import type {
+  EducationRecord,
+  SkillCategory,
+  SkillRecord,
+} from '@/types/content.ts';
+
+export interface Props {
+  education: readonly EducationRecord[];
+  demonstratedSkills: readonly SkillRecord[];
+  interests: readonly SkillRecord[];
+}
+
+const { education, demonstratedSkills, interests } = Astro.props;
+
+const SKILL_CATEGORY_ORDER: readonly Exclude<SkillCategory, 'interest'>[] = [
+  'language',
+  'framework',
+  'domain',
+  'security',
+  'infrastructure',
+  'database',
+  'tooling',
+  'methodology',
+];
+
+const SKILL_CATEGORY_LABELS: Record<
+  Exclude<SkillCategory, 'interest'>,
+  string
+> = {
+  language: 'Programming Languages',
+  framework: 'Software Engineering',
+  domain: 'Artificial Intelligence',
+  security: 'Cybersecurity',
+  infrastructure: 'Cloud & Infrastructure',
+  database: 'Database Technologies',
+  tooling: 'Tooling',
+  methodology: 'Methodologies',
+};
+
+// Strictly keep professional interests separated from demonstrated expertise.
+const verifiedDemonstrated = demonstratedSkills.filter(
+  (skill) => skill.category !== 'interest',
+);
+
+const groupedSkills = SKILL_CATEGORY_ORDER.map((category) => ({
+  category,
+  label: SKILL_CATEGORY_LABELS[category],
+  items: verifiedDemonstrated.filter((skill) => skill.category === category),
+})).filter((group) => group.items.length > 0);
+
+function formatEducationMeta(entry: EducationRecord): string | undefined {
+  let datePart: string | undefined;
+  if (entry.endDate) {
+    datePart = formatPartialDate(entry.endDate);
+  } else if (entry.startDate) {
+    datePart = `${formatPartialDate(entry.startDate)} – Present`;
+  }
+
+  const parts = [datePart, entry.completionStatus].filter(Boolean);
+  return parts.length > 0 ? parts.join(' · ') : undefined;
+}
+---
+
+<section
+  aria-label="Academic background, technical expertise, and research interests"
+  class="pb-14 pt-4 sm:pb-16 lg:pb-20"
+>
+  <Container size="wide">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.32fr)_minmax(0,1fr)]">
+      <!-- 1. Education -->
+      <Card
+        variant="default"
+        padding="md"
+        as="article"
+        class="flex flex-col gap-5"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="line-icon line-icon-sm icon-education"
+          />
+          <h2 class="text-heading-3 m-0">Education</h2>
+        </div>
+
+        {education.length > 0 ? (
+          <ol class="timeline-rail m-0 flex list-none flex-col gap-6 p-0">
+            {education.map((entry) => {
+              const institutionLine = [entry.institution, entry.location]
+                .filter(Boolean)
+                .join(', ');
+              const metaLine = formatEducationMeta(entry);
+              return (
+                <li class="timeline-item flex flex-col gap-1">
+                  <p class="m-0 text-sm font-semibold leading-snug text-text-primary">
+                    {entry.qualification}
+                  </p>
+                  <p class="m-0 text-sm leading-snug text-text-secondary">
+                    {entry.institutionUrl ? (
+                      <a
+                        href={entry.institutionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="focus-ring rounded-[2px] text-text-secondary no-underline transition-colors hover:text-accent"
+                      >
+                        {institutionLine}
+                      </a>
+                    ) : (
+                      institutionLine
+                    )}
+                  </p>
+                  {entry.fieldOfStudy && (
+                    <p class="m-0 text-xs text-text-secondary">
+                      {entry.fieldOfStudy}
+                    </p>
+                  )}
+                  {metaLine && (
+                    <p class="m-0 pt-0.5 font-mono text-xs text-text-muted">
+                      {metaLine}
+                    </p>
+                  )}
+                  {entry.distinction && (
+                    <p class="m-0 text-xs text-text-muted">
+                      {entry.distinction}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface-subtle/60 p-4">
+            <p class="m-0 text-sm leading-relaxed text-text-secondary">
+              Academic records are not yet published. Verified degrees,
+              institutions, locations, and graduation dates will render as a
+              timeline once added.
+            </p>
+          </div>
+        )}
+      </Card>
+
+      <!-- 2. Technical Expertise -->
+      <Card
+        variant="default"
+        padding="md"
+        as="article"
+        class="flex flex-col gap-5"
+      >
+        <div class="flex items-center gap-3">
+          <span aria-hidden="true" class="line-icon line-icon-sm icon-layers" />
+          <h2 class="text-heading-3 m-0">Technical Expertise</h2>
+        </div>
+
+        {groupedSkills.length > 0 ? (
+          <div class="flex flex-col gap-3.5">
+            {groupedSkills.map((group) => (
+              <div class="flex flex-col gap-1.5">
+                {groupedSkills.length > 1 && (
+                  <p class="m-0 font-mono text-[11px] font-medium tracking-wider uppercase text-text-muted">
+                    {group.label}
+                  </p>
+                )}
+                <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                  {group.items.map((skill) => (
+                    <li>
+                      <Tag variant="default" size="sm">
+                        {skill.label}
+                      </Tag>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface-subtle/60 p-4">
+            <p class="m-0 text-sm leading-relaxed text-text-secondary">
+              Demonstrated technical skills will appear here once verified skill
+              records are confirmed. Stated professional interests are listed
+              separately.
+            </p>
+          </div>
+        )}
+      </Card>
+
+      <!-- 3. Research Interests -->
+      <Card
+        variant="default"
+        padding="md"
+        as="article"
+        class="flex flex-col gap-5 md:col-span-2 lg:col-span-1"
+      >
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="line-icon line-icon-sm icon-target"
+            />
+            <h2 class="text-heading-3 m-0">Research Interests</h2>
+          </div>
+          {interests.length > 0 && (
+            <p class="m-0 pl-9 font-mono text-[11px] tracking-wider uppercase text-text-muted">
+              Ongoing research focus areas
+            </p>
+          )}
+        </div>
+
+        {interests.length > 0 ? (
+          <ul class="accent-bullet-list m-0 flex list-none flex-col gap-3 p-0 text-sm leading-relaxed text-text-body">
+            {interests.map((interest) => (
+              <li>{interest.label}</li>
+            ))}
+          </ul>
+        ) : (
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface-subtle/60 p-4">
+            <p class="m-0 text-sm leading-relaxed text-text-secondary">
+              No stated research interests are currently published.
+            </p>
+          </div>
+        )}
+      </Card>
+    </div>
+  </Container>
+</section>

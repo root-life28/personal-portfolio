@@ -1,0 +1,80 @@
+---
+import PublicationFilters from '@/components/publications/PublicationFilters.astro';
+import PublicationList from '@/components/publications/PublicationList.astro';
+import PublicationsHero from '@/components/publications/PublicationsHero.astro';
+import Container from '@/components/ui/Container.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicationMetrics,
+  getPublicationYear,
+  getPublicPublicationsByRelevance,
+  getPublicSocialLinks,
+  getSiteConfig,
+  hasPublicDetailPage,
+} from '@/lib/index.ts';
+import type { PublicationType } from '@/types/content.ts';
+
+const portfolio = getPortfolio();
+const site = getSiteConfig(portfolio);
+const metrics = getPublicationMetrics(portfolio);
+const publications = getPublicPublicationsByRelevance(portfolio);
+const socialLinks = getPublicSocialLinks(portfolio);
+
+const scholarSocial = socialLinks.find((item) =>
+  item.platform.toLowerCase().includes('scholar'),
+);
+
+const listItems = publications.map((publication) => ({
+  publication,
+  hasDetailPage: hasPublicDetailPage(portfolio, 'publications', publication.id),
+}));
+
+const availableTypes = Array.from(
+  new Set(
+    publications
+      .map((p) => p.publicationType)
+      .filter((t): t is PublicationType => Boolean(t)),
+  ),
+);
+
+const availableTopics = Array.from(
+  new Set(publications.flatMap((p) => p.topics ?? [])),
+).sort((a, b) => a.localeCompare(b, 'en'));
+
+const availableYears = Array.from(
+  new Set(
+    publications
+      .map((p) => getPublicationYear(p.date))
+      .filter((y): y is string => Boolean(y)),
+  ),
+).sort((a, b) => b.localeCompare(a, 'en'));
+
+const pageTitle = site.titleTemplate.replace('%s', 'Publications');
+const pageDescription = metrics.hero.description;
+---
+
+<PortfolioLayout title={pageTitle} description={pageDescription} fullBleed>
+  <PublicationsHero metrics={metrics} scholarUrl={scholarSocial?.url} />
+
+  <section
+    aria-label="Publication catalog"
+    data-publications-root
+    class="py-8 sm:py-10 lg:py-12"
+  >
+    <Container size="wide" class="flex flex-col gap-6">
+      <PublicationFilters
+        types={availableTypes}
+        topics={availableTopics}
+        years={availableYears}
+        totalCount={listItems.length}
+      />
+
+      <PublicationList items={listItems} basePath={site.basePath} />
+    </Container>
+  </section>
+</PortfolioLayout>
+
+<script>
+  import '@/scripts/publications-filter.ts';
+</script>

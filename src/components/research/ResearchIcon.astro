@@ -1,0 +1,37 @@
+---
+import type { ResearchIconMarker } from '@/types/content.ts';
+
+export interface Props {
+  icon: ResearchIconMarker;
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { icon, size = 'md', class: className = '' } = Astro.props;
+
+const ICON_CLASS_MAP: Record<ResearchIconMarker, string> = {
+  shield: 'icon-shield',
+  cloud: 'icon-cloud',
+  layers: 'icon-layers',
+  bars: 'icon-bars',
+  database: 'icon-database',
+  cog: 'icon-cog',
+  flask: 'icon-flask',
+  chart: 'icon-chart',
+  cube: 'icon-cube',
+  nodes: 'icon-nodes',
+  doc: 'icon-doc',
+  pulse: 'icon-pulse',
+  network: 'icon-network',
+  chip: 'icon-chip',
+  bell: 'icon-bell',
+  search: 'icon-search',
+};
+
+const sizeClass = size === 'sm' ? 'line-icon-sm' : '';
+---
+
+<span
+  aria-hidden="true"
+  class:list={['line-icon', sizeClass, ICON_CLASS_MAP[icon], className]}
+/>

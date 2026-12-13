@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import { internalRoute } from '@/lib/urls.ts';
+import type { ResearchOverview } from '@/types/content.ts';
+
+export interface Props {
+  hero: ResearchOverview['hero'];
+  basePath?: string;
+}
+
+const { hero, basePath = '/' } = Astro.props;
+const publicationsHref = internalRoute('/publications/', basePath);
+---
+
+<section
+  aria-labelledby="research-hero-heading"
+  class="bg-tech-dot-grid relative overflow-hidden border-b border-[var(--color-divider)]"
+>
+  <!-- Prominent luminous cyan dotted-wave landscape on the right (static WebP reuse, zero JS) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div class="research-wave-mask absolute inset-y-0 right-0 w-full opacity-95 lg:w-[62%]">
+      <Image
+        src={heroWaveFallback}
+        alt=""
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 62vw, 100vw"
+        format="webp"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center"
+      />
+    </div>
+    <div class="absolute inset-0 bg-[radial-gradient(48rem_24rem_at_78%_52%,rgba(34,184,240,0.12)_0%,transparent_70%),linear-gradient(90deg,rgba(11,15,23,0.94)_0%,rgba(11,15,23,0.78)_44%,rgba(11,15,23,0.12)_76%,rgba(11,15,23,0.28)_100%),linear-gradient(180deg,rgba(11,15,23,0.28)_0%,transparent_28%,rgba(11,15,23,0.88)_100%)]"></div>
+  </div>
+
+  <Container size="wide" class="relative py-10 sm:py-12 lg:py-14">
+    <div class="flex max-w-[820px] flex-col gap-5">
+      <p class="text-eyebrow m-0 tracking-[0.22em] text-text-secondary">
+        {hero.eyebrow}
+      </p>
+
+      <h1
+        id="research-hero-heading"
+        class="m-0 font-sans text-[clamp(2rem,1.4rem+2.1vw,3.125rem)] leading-[1.1] font-bold tracking-[-0.028em] text-text-primary"
+      >
+        {hero.headline}
+      </h1>
+
+      <p class="m-0 max-w-[56ch] text-base leading-[1.65] text-text-body sm:text-[1.0625rem]">
+        {hero.description}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3.5 pt-1.5">
+        <Button variant="primary" size="lg" href="#research-overview">
+          <span>{hero.overviewCtaLabel}</span>
+          <span aria-hidden="true" class="font-mono text-sm">
+            →
+          </span>
+        </Button>
+
+        <Button variant="secondary" size="lg" href={publicationsHref}>
+          {hero.publicationsCtaLabel}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,48 @@
+---
+import ResearchIcon from '@/components/research/ResearchIcon.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import type { ResearchOverview } from '@/types/content.ts';
+
+export interface Props {
+  interestsSection: ResearchOverview['interestsSection'];
+}
+
+const { interestsSection } = Astro.props;
+---
+
+<section
+  id="research-overview"
+  aria-labelledby="research-interests-heading"
+  class="scroll-mt-[calc(var(--header-height)+1.25rem)] pt-9 pb-6 sm:pt-10 sm:pb-8"
+>
+  <Container size="wide" class="flex flex-col gap-5">
+    <div class="flex items-center gap-3">
+      <span aria-hidden="true" class="line-icon line-icon-sm icon-target" />
+      <h2 id="research-interests-heading" class="text-heading-2 m-0">
+        {interestsSection.title}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {interestsSection.areas.map((area) => (
+        <Card
+          variant="default"
+          padding="sm"
+          as="article"
+          class="flex items-center gap-3.5 px-4 py-4"
+        >
+          <ResearchIcon icon={area.icon} size="md" />
+          <div class="min-w-0">
+            <h3 class="m-0 text-sm font-semibold leading-snug text-text-primary">
+              {area.title}
+            </h3>
+            <p class="m-0 mt-1 text-xs leading-relaxed text-text-secondary">
+              {area.description}
+            </p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,62 @@
+---
+interface PillarItem {
+  title: string;
+  description: string;
+  marker: 'code' | 'research' | 'cloud';
+}
+
+const PILLARS: readonly PillarItem[] = [
+  {
+    title: 'Engineering',
+    description: 'Secure and scalable systems.',
+    marker: 'code',
+  },
+  {
+    title: 'Research',
+    description: 'Applied and reproducible methods.',
+    marker: 'research',
+  },
+  {
+    title: 'Impact',
+    description: 'Security, reliability and performance.',
+    marker: 'cloud',
+  },
+];
+---
+
+<div
+  aria-label="Professional focus areas"
+  class="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
+>
+  {PILLARS.map((pillar) => (
+    <div class="surface-card flex items-center gap-3.5 px-4 py-3.5">
+      {pillar.marker === 'code' ? (
+        <span
+          aria-hidden="true"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center font-mono text-base font-semibold tracking-tight text-accent"
+        >
+          &lt;/&gt;
+        </span>
+      ) : pillar.marker === 'research' ? (
+        <span
+          aria-hidden="true"
+          class="line-icon line-icon-sm icon-research shrink-0"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          class="line-icon icon-cloud h-8 w-8 shrink-0"
+        />
+      )}
+
+      <div class="min-w-0">
+        <p class="m-0 text-sm font-semibold text-text-primary">
+          {pillar.title}
+        </p>
+        <p class="m-0 mt-0.5 text-xs leading-snug text-text-secondary">
+          {pillar.description}
+        </p>
+      </div>
+    </div>
+  ))}
+</div>

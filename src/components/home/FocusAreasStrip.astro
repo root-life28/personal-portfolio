@@ -1,0 +1,61 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+interface FocusArea {
+  readonly title: string;
+  readonly description: string;
+  readonly iconClass: string;
+}
+
+const focusAreas: readonly FocusArea[] = [
+  {
+    title: 'AI for Security',
+    description: 'Threat & Anomaly Detection',
+    iconClass: 'icon-shield',
+  },
+  {
+    title: 'Cloud Computing',
+    description: 'Scalable & Reliable Systems',
+    iconClass: 'icon-layers',
+  },
+  {
+    title: 'Explainable AI',
+    description: 'Interpretable & Trustworthy',
+    iconClass: 'icon-nodes',
+  },
+  {
+    title: 'System Performance',
+    description: 'Optimization & Scalability',
+    iconClass: 'icon-bars',
+  },
+];
+---
+
+<section
+  aria-label="Professional focus areas"
+  class="border-b border-[var(--color-divider)] bg-[rgba(11,15,23,0.65)]"
+>
+  <Container size="wide" class="py-7 sm:py-8">
+    <ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[var(--color-divider)]">
+      {focusAreas.map((area, index) => (
+        <li
+          class:list={[
+            'flex items-center gap-4',
+            index > 0 && 'lg:pl-7',
+            index < focusAreas.length - 1 && 'lg:pr-7',
+          ]}
+        >
+          <span aria-hidden="true" class:list={['line-icon', area.iconClass]} />
+          <div class="min-w-0">
+            <p class="m-0 font-sans text-[0.9375rem] font-semibold tracking-tight text-text-primary">
+              {area.title}
+            </p>
+            <p class="m-0 mt-0.5 text-xs text-text-secondary sm:text-[0.8125rem]">
+              {area.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

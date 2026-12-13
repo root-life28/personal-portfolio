@@ -1,0 +1,157 @@
+---
+import { getCollection, render } from 'astro:content';
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  formatVenueLine,
+  getDoiUrl,
+  getPortfolio,
+  getPublicationTypeLabel,
+  getPublicationYear,
+  getPublicDetailEntries,
+  getResearchForPublication,
+  getSiteConfig,
+  internalRoute,
+  isOwnerAuthor,
+} from '@/lib/index.ts';
+import type { PublicationRecord, ResearchRecord } from '@/types/content.ts';
+
+export interface Props {
+  record: PublicationRecord;
+  relatedResearch: readonly ResearchRecord[];
+  basePath: string;
+}
+
+export async function getStaticPaths() {
+  const portfolio = getPortfolio();
+  const site = getSiteConfig(portfolio);
+  const entries = getPublicDetailEntries(
+    portfolio,
+    'publications',
+    site.basePath,
+  );
+
+  return entries.map((entry) => ({
+    params: { slug: entry.record.slug },
+    props: {
+      record: entry.record,
+      relatedResearch: getResearchForPublication(portfolio, entry.record.id),
+      basePath: site.basePath,
+    },
+  }));
+}
+
+const { record, relatedResearch, basePath } = Astro.props;
+const site = getSiteConfig(getPortfolio());
+const pubEntries = await getCollection('publications');
+const matchedEntry = pubEntries.find(
+  (entry) => entry.data.recordId === record.id,
+);
+const rendered = matchedEntry ? await render(matchedEntry) : undefined;
+const Content = rendered?.Content;
+
+const year = getPublicationYear(record.date);
+const venueLine = formatVenueLine(record);
+const doiUrl = getDoiUrl(record.doi);
+const pageTitle = site.titleTemplate.replace('%s', record.title);
+---
+
+<PortfolioLayout
+  title={pageTitle}
+  description={record.summary ?? record.abstract ?? record.title}
+>
+  <Container size="narrow" class="flex flex-col gap-8 py-4">
+    <div class="flex flex-col gap-4">
+      <TextLink
+        href={internalRoute('/publications/', basePath)}
+        variant="muted"
+        class="text-sm"
+      >
+        <span aria-hidden="true" class="font-mono">
+          ←
+        </span>
+        <span>Back to Publications</span>
+      </TextLink>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge variant="accent" size="sm">
+          {getPublicationTypeLabel(record.publicationType)}
+        </Badge>
+        <Badge variant="neutral" size="sm">
+          {record.publicationState}
+        </Badge>
+      </div>
+
+      <h1 class="text-heading-1 m-0">{record.title}</h1>
+
+      <p class="m-0 text-sm leading-relaxed text-text-secondary">
+        {record.authors.map((author, index) => (
+          <>
+            {index > 0 && ', '}
+            {isOwnerAuthor(author) ? (
+              <strong class="font-semibold text-text-primary">
+                {author.name}
+              </strong>
+            ) : (
+              <span>{author.name}</span>
+            )}
+          </>
+        ))}
+      </p>
+
+      {(venueLine || year) && (
+        <p class="m-0 text-sm text-accent/90">
+          {[venueLine, year].filter(Boolean).join(' · ')}
+        </p>
+      )}
+
+      {record.doi && doiUrl && (
+        <p class="m-0 font-mono text-xs text-text-secondary">
+          <a
+            href={doiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="focus-ring text-accent no-underline hover:underline"
+          >
+            DOI: {record.doi} ↗
+          </a>
+        </p>
+      )}
+
+      {record.topics && record.topics.length > 0 && (
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0 pt-1">
+          {record.topics.map((topic) => (
+            <li>
+              <Tag variant="default" size="sm">
+                {topic}
+              </Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    {Content && (
+      <Card variant="default" padding="lg">
+        <div class="space-y-4 text-sm leading-relaxed text-text-body">
+          <Content />
+        </div>
+      </Card>
+    )}
+
+    {relatedResearch.length > 0 && (
+      <Card variant="subtle" padding="md" class="flex flex-col gap-3">
+        <h2 class="text-heading-3 m-0">Related Research</h2>
+        <ul class="accent-bullet-list m-0 flex list-none flex-col gap-2 p-0 text-sm text-text-secondary">
+          {relatedResearch.map((item) => (
+            <li>{item.title}</li>
+          ))}
+        </ul>
+      </Card>
+    )}
+  </Container>
+</PortfolioLayout>

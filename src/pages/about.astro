@@ -1,0 +1,34 @@
+---
+import AboutHero from '@/components/about/AboutHero.astro';
+import AboutInfoGrid from '@/components/about/AboutInfoGrid.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicDemonstratedSkills,
+  getPublicEducation,
+  getPublicInterests,
+  getPublicProfile,
+  getSiteConfig,
+} from '@/lib/index.ts';
+
+const portfolio = getPortfolio();
+const profile = getPublicProfile(portfolio);
+const site = getSiteConfig(portfolio);
+const education = getPublicEducation(portfolio);
+const demonstratedSkills = getPublicDemonstratedSkills(portfolio);
+const interests = getPublicInterests(portfolio);
+
+const pageTitle = site.titleTemplate.replace('%s', 'About');
+const pageDescription =
+  profile.bioSummary ??
+  `About ${profile.name} — software engineering and independent research focus areas.`;
+---
+
+<PortfolioLayout title={pageTitle} description={pageDescription} fullBleed>
+  <AboutHero profile={profile} basePath={site.basePath} />
+  <AboutInfoGrid
+    education={education}
+    demonstratedSkills={demonstratedSkills}
+    interests={interests}
+  />
+</PortfolioLayout>

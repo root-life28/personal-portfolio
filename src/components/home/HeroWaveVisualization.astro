@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
+import { internalRoute } from '@/lib/urls.ts';
+
+export interface Props {
+  basePath?: string;
+}
+
+const { basePath = '/' } = Astro.props;
+
+const terminalRoutes = [
+  { label: 'research/', href: internalRoute('/research/', basePath) },
+  { label: 'projects/', href: internalRoute('/projects/', basePath) },
+  { label: 'publications/', href: internalRoute('/publications/', basePath) },
+  { label: 'experience/', href: internalRoute('/experience/', basePath) },
+] as const;
+---
+
+<div
+  data-hero-wave
+  class="hero-wave-stage relative"
+  aria-label="Interactive directory preview over decorative dotted-wave terrain"
+>
+  <!-- Procedurally generated static raster fallback (immediate LCP, no-JS, reduced-motion) -->
+  <Image
+    src={heroWaveFallback}
+    alt=""
+    aria-hidden="true"
+    format="webp"
+    quality={86}
+    widths={[640, 960]}
+    sizes="(min-width: 1024px) 50vw, 100vw"
+    decoding="async"
+    fetchpriority="high"
+    data-wave-fallback
+    class="hero-wave-fallback"
+  />
+
+  <!-- Lightweight Canvas 2D progressive enhancement (skipped under prefers-reduced-motion) -->
+  <canvas data-wave-canvas aria-hidden="true" class="hero-wave-canvas"></canvas>
+
+  <!-- Crisp floating terminal-style directory overlay (top-right) -->
+  <div class="hero-terminal absolute top-2 right-2 z-10 w-max px-3.5 py-2.5 sm:top-3 sm:right-3 sm:px-4 sm:py-3">
+    <ul class="m-0 flex list-none flex-col gap-1 p-0 font-mono text-xs leading-relaxed sm:text-[0.8125rem]">
+      {terminalRoutes.map((item, idx) => (
+        <li>
+          <a
+            href={item.href}
+            class="focus-ring inline-flex items-center gap-2 rounded-[2px] text-text-body no-underline transition-colors duration-[var(--duration-fast)] hover:text-accent"
+          >
+            <span aria-hidden="true" class="text-text-muted">
+              &gt;
+            </span>
+            <span>{item.label}</span>
+            {idx === terminalRoutes.length - 1 && (
+              <span aria-hidden="true" class="terminal-cursor" />
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Accessible animation pause/resume control (revealed only when JS animation runs) -->
+  <button
+    type="button"
+    data-wave-toggle
+    hidden
+    aria-pressed="false"
+    aria-label="Pause wave visualization animation"
+    class="focus-ring absolute bottom-2 right-3 z-10 inline-flex min-h-9 cursor-pointer items-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[rgba(11,15,23,0.82)] px-2.5 py-1 font-mono text-[11px] text-text-secondary backdrop-blur-sm transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)] hover:text-accent"
+  >
+    Pause wave
+  </button>
+</div>
+
+<script>
+  import '@/scripts/hero-wave.ts';
+</script>
