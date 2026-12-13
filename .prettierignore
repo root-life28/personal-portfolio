@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+package-lock.json
+# Preserve the reviewed Phase 0 documentation's original formatting.
+AGENTS.md
+docs/PROJECT_VISION.md
+docs/REQUIREMENTS.md
+docs/ARCHITECTURE.md
+docs/DATA_ARCHITECTURE.md
+docs/DESIGN_SYSTEM.md
+docs/DEVELOPMENT_ROADMAP.md
+docs/DECISIONS.md
