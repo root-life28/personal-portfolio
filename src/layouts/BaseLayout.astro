@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { THEME_INIT_SCRIPT } from '@/lib/theme.ts';
 
 interface Props {
   title: string;
@@ -10,16 +11,20 @@ const { title, fullWidth = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    <script is:inline set:html={THEME_INIT_SCRIPT} />
   </head>
   <body class="bg-midnight-atmosphere text-text-body antialiased">
     <main class={fullWidth ? 'w-full' : 'mx-auto max-w-3xl p-6 sm:p-10'}>
       <slot />
     </main>
+    <script>
+      import '@/scripts/theme-toggle.ts';
+    </script>
   </body>
 </html>

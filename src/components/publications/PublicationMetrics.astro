@@ -9,7 +9,7 @@ export interface Props {
 }
 
 const { metrics, scholarUrl } = Astro.props;
-const effectiveScholarUrl = scholarUrl ?? metrics.profileUrl;
+const effectiveScholarUrl = scholarUrl;
 const formattedSnapshotDate = formatPartialDate(metrics.snapshotDate);
 ---
 

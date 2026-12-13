@@ -1,0 +1,44 @@
+---
+import ContactIcon from '@/components/contact/ContactIcon.astro';
+import type { ContactCollaboration } from '@/types/content.ts';
+
+export interface Props {
+  item: ContactCollaboration;
+}
+
+const { item } = Astro.props;
+---
+
+<li data-collaboration-card={item.id} class="list-none">
+  <article class="pub-card flex h-full flex-col justify-between gap-3.5 rounded-[var(--radius-lg)] p-5">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="exp-stat-icon-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)]"
+        >
+          <ContactIcon name={item.icon} size="sm" />
+        </span>
+        <h3 class="m-0 font-sans text-base leading-snug font-semibold tracking-[-0.015em] text-[var(--color-text-strong)]">
+          {item.title}
+        </h3>
+      </div>
+
+      <p class="m-0 text-sm leading-[1.55] text-text-secondary">
+        {item.description}
+      </p>
+    </div>
+
+    {item.topics && item.topics.length > 0 && (
+      <ul class="m-0 flex list-none flex-wrap gap-1.5 border-t border-[var(--color-divider)] p-0 pt-3">
+        {item.topics.map((topic) => (
+          <li>
+            <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-chip-border)] bg-[var(--color-chip-bg)] px-2 py-1 font-sans text-xs leading-none font-medium text-[var(--color-chip-text)]">
+              {topic}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</li>

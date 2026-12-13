@@ -1,0 +1,62 @@
+---
+import ContactIcon from '@/components/contact/ContactIcon.astro';
+import type { ContactIconMarker } from '@/types/content.ts';
+
+export interface Props {
+  icon: ContactIconMarker;
+  label: string;
+  value: string;
+  href?: string;
+  sublabel?: string;
+  sampleBadge?: string;
+  testId?: string;
+}
+
+const { icon, label, value, href, sublabel, sampleBadge, testId } = Astro.props;
+---
+
+<div
+  data-contact-method={testId}
+  class="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] p-4"
+>
+  <div class="flex items-start gap-3.5">
+    <span
+      aria-hidden="true"
+      class="exp-stat-icon-ring mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+    >
+      <ContactIcon name={icon} size="sm" />
+    </span>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="m-0 font-mono text-[11px] font-medium tracking-[0.1em] uppercase text-text-muted">
+          {label}
+        </p>
+        {sampleBadge && (
+          <span class="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface px-1.5 py-0.5 font-mono text-[10px] tracking-[0.04em] uppercase text-text-muted">
+            {sampleBadge}
+          </span>
+        )}
+      </div>
+
+      {href ? (
+        <a
+          href={href}
+          class="focus-ring mt-1 inline-block max-w-full break-all rounded-[2px] font-sans text-sm font-semibold text-text-primary no-underline transition-colors hover:text-accent sm:text-[0.9375rem]"
+        >
+          {value}
+        </a>
+      ) : (
+        <p class="mt-1 mb-0 font-sans text-sm font-semibold text-text-primary sm:text-[0.9375rem]">
+          {value}
+        </p>
+      )}
+
+      {sublabel && (
+        <p class="mt-1 mb-0 text-xs leading-relaxed text-text-secondary">
+          {sublabel}
+        </p>
+      )}
+    </div>
+  </div>
+</div>

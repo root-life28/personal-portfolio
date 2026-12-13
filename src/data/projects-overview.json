@@ -1,0 +1,32 @@
+{
+  "id": "overview:projects",
+  "hero": {
+    "eyebrow": "PROJECTS",
+    "heading": "Engineering Projects",
+    "description": "Research-driven software engineering systems spanning artificial intelligence, cybersecurity, cloud infrastructure, and analytical tooling."
+  },
+  "categories": [
+    {
+      "id": "ai-ml",
+      "label": "AI / ML",
+      "icon": "nodes"
+    },
+    {
+      "id": "cybersecurity",
+      "label": "Cybersecurity",
+      "icon": "shield"
+    },
+    {
+      "id": "cloud-systems",
+      "label": "Cloud & Systems",
+      "icon": "cloud"
+    },
+    {
+      "id": "quant-trading",
+      "label": "Quantitative / Trading",
+      "icon": "chart"
+    }
+  ],
+  "featuredSectionHeading": "Featured Project",
+  "moreSectionHeading": "More Projects"
+}

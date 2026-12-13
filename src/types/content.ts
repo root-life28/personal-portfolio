@@ -2,7 +2,14 @@ import type { z } from 'zod';
 import type {
   awardSchema,
   certificationSchema,
+  contactCollaborationSchema,
+  contactDemoOverlaySchema,
+  contactIconMarkerSchema,
+  contactOverviewSchema,
+  credentialsOverviewSchema,
+  credentialStatusOverrideSchema,
   educationSchema,
+  experienceOverviewSchema,
   experienceRoleTypeSchema,
   experienceSchema,
   labeledLinkSchema,
@@ -12,7 +19,15 @@ import type {
   narrativeFrontmatterSchema,
   portfolioDatasetSchema,
   profileSchema,
+  projectArchitectureConnectionSchema,
+  projectArchitectureNodeSchema,
+  projectArchitectureSchema,
+  projectCategoryDefinitionSchema,
+  projectIconMarkerSchema,
+  projectResultMetricSchema,
+  projectResultsSchema,
   projectSchema,
+  projectsOverviewSchema,
   projectStageSchema,
   publicationAuthorSchema,
   publicationMetricsSchema,
@@ -54,7 +69,30 @@ export type PublicationThumbnailCategory = z.infer<
 >;
 export type PublicationMetrics = z.infer<typeof publicationMetricsSchema>;
 export type ProjectStage = z.infer<typeof projectStageSchema>;
+export type ProjectIconMarker = z.infer<typeof projectIconMarkerSchema>;
+export type ProjectCategoryDefinition = z.infer<
+  typeof projectCategoryDefinitionSchema
+>;
+export type ProjectsOverview = z.infer<typeof projectsOverviewSchema>;
+export type ProjectArchitectureNode = z.infer<
+  typeof projectArchitectureNodeSchema
+>;
+export type ProjectArchitectureConnection = z.infer<
+  typeof projectArchitectureConnectionSchema
+>;
+export type ProjectArchitecture = z.infer<typeof projectArchitectureSchema>;
+export type ProjectResultMetric = z.infer<typeof projectResultMetricSchema>;
+export type ProjectResults = z.infer<typeof projectResultsSchema>;
 export type ExperienceRoleType = z.infer<typeof experienceRoleTypeSchema>;
+export type ExperienceOverview = z.infer<typeof experienceOverviewSchema>;
+export type CredentialStatusOverride = z.infer<
+  typeof credentialStatusOverrideSchema
+>;
+export type CredentialsOverview = z.infer<typeof credentialsOverviewSchema>;
+export type ContactIconMarker = z.infer<typeof contactIconMarkerSchema>;
+export type ContactCollaboration = z.infer<typeof contactCollaborationSchema>;
+export type ContactOverview = z.infer<typeof contactOverviewSchema>;
+export type ContactDemoOverlay = z.infer<typeof contactDemoOverlaySchema>;
 
 export type Profile = z.infer<typeof profileSchema>;
 export type SiteConfig = z.infer<typeof siteSchema>;
@@ -85,7 +123,14 @@ export type NarrativeFrontmatter = z.infer<typeof narrativeFrontmatterSchema>;
 
 export type ArrayCollectionName = Exclude<
   keyof PortfolioDataset,
-  'profile' | 'site' | 'researchOverview' | 'publicationMetrics'
+  | 'profile'
+  | 'site'
+  | 'researchOverview'
+  | 'publicationMetrics'
+  | 'projectsOverview'
+  | 'experienceOverview'
+  | 'credentialsOverview'
+  | 'contactOverview'
 >;
 
 export type CollectionRecordMap = {

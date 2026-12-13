@@ -19,7 +19,30 @@ Premium, dark, technical, modern, and composed. Favor legible typography, genero
 | Semantic status | `#34D399` / `#FBBF24` / `#FB7185` (`#FDA4AF`) | Success (`9.00:1`), Warning (`10.36:1`), Error (`6.43:1` / `9.15:1` on surface) |
 | Borders & glows | `rgba(148,163,184,0.16–0.48)` / `rgba(34,184,240,0.42)` | Hairline borders, dividers, and restrained electric-blue card/frame rim glow |
 
-Semantic CSS custom properties live in `src/styles/tokens.css` integrated with Tailwind CSS v4 (`@theme`). Contrast ratios are enforced automatically in `tests/unit/design-system.test.ts`. Never communicate state solely through color.
+Semantic CSS custom properties live in `src/styles/tokens.css` integrated with Tailwind CSS v4 (`@theme`). Contrast ratios are enforced automatically in `tests/unit/design-system.test.ts` and `tests/unit/theme-system.test.ts`. Never communicate state solely through color.
+
+### Global Dark / Light Theme Token Rules (Phase 5T)
+
+Dark mode (`:root, :root[data-theme='dark']`) is the default; Light mode (`:root[data-theme='light']`) overrides the same semantic custom properties without CSS color inversion filters (`filter: invert(...)` is forbidden).
+
+| Token | Dark (Default) | Light (`data-theme="light"`) | Light WCAG 2.2 AA Contrast |
+| --- | --- | --- | --- |
+| `--color-bg-canvas` | `#0B0F17` | `#F8FAFC` | Base canvas (`color-scheme: light`) |
+| `--color-bg-surface` | `#151B24` | `#FFFFFF` | Card & elevated surface |
+| `--color-bg-surface-subtle` | `#101622` | `#F1F5F9` | Muted panels & inset blocks |
+| `--color-text-primary` | `#F1F5F9` | `#0F172A` | `17.1:1` canvas / `17.9:1` surface (AAA) |
+| `--color-text-body` | `#CBD5E1` | `#334155` | `10.1:1` canvas / `10.7:1` surface (AAA) |
+| `--color-text-secondary` | `#94A3B8` | `#475569` | `7.25:1` canvas / `7.58:1` surface (AAA) |
+| `--color-accent` | `#22B8F0` | `#0369A1` | `5.67:1` canvas / `5.93:1` surface (AA) |
+| `--color-accent-fg` | `#0B0F17` | `#FFFFFF` | `5.93:1` on `#0369A1` (AA) |
+| `--color-border-default` | `rgba(148,163,184,0.28)` | `#CBD5E1` | Hairline interactive & card borders |
+| Semantic status | `#34D399` / `#FBBF24` / `#FB7185` | `#047857` / `#B45309` / `#BE123C` | All `>= 4.6:1` on light surfaces (AA) |
+
+**Mandatory rule for upcoming pages (Credentials, Contact, and future components):**
+
+- **Never** hardcode theme-dependent hex colors (`#0B0F17`, `#F1F5F9`, `#CBD5E1`, `#38BDF8`, etc.), raw dark `rgba(...)` backgrounds, or raw Tailwind palette colors (`bg-slate-900`, `text-white`, `bg-black`) in Astro components or pages.
+- Always consume semantic tokens (`bg-bg-canvas`, `bg-bg-surface`, `text-text-primary`, `text-text-body`, `text-text-secondary`, `text-accent`, `text-accent-fg`, `border-[var(--color-border-subtle)]`, `bg-[var(--color-chip-bg)]`, etc.) so every new page automatically inherits full Dark & Light theme support.
+- For technical/brand raster icons, render paired dark/light local PNG/WebP assets via `SocialIcon.astro`, `UiIcon.astro`, `ProjectIcon.astro`, `ExperienceIcon.astro`, or `.theme-only-dark` / `.theme-only-light` helpers. See [THEME_MANAGEMENT.md](THEME_MANAGEMENT.md).
 
 ## Typography and spacing
 

@@ -45,7 +45,7 @@
   }
 
   ::selection {
-    background-color: rgba(34, 184, 240, 0.28);
+    background-color: var(--color-selection-bg);
     color: var(--color-text-primary);
   }
 

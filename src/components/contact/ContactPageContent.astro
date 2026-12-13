@@ -1,0 +1,68 @@
+---
+import CollaborationGrid from '@/components/contact/CollaborationGrid.astro';
+import ContactCTA from '@/components/contact/ContactCTA.astro';
+import ContactHero from '@/components/contact/ContactHero.astro';
+import ContactInformation from '@/components/contact/ContactInformation.astro';
+import Container from '@/components/ui/Container.astro';
+import {
+  getAuthoritativeCvConfig,
+  getContactOverview,
+  getContactProfileLinks,
+  getPublicProfile,
+  getPublicSocialLinks,
+  getSiteConfig,
+  getVisibleCollaborations,
+  resolveContactMethods,
+} from '@/lib/index.ts';
+import type {
+  ContactDemoOverlay,
+  ValidatedPortfolio,
+} from '@/types/content.ts';
+
+export interface Props {
+  portfolio: ValidatedPortfolio;
+  basePath: string;
+  demoOverlay?: ContactDemoOverlay;
+}
+
+const { portfolio, basePath, demoOverlay } = Astro.props;
+
+const profile = getPublicProfile(portfolio);
+const site = getSiteConfig(portfolio);
+const overview = getContactOverview(portfolio);
+const socialLinks = getPublicSocialLinks(portfolio);
+
+const methods = resolveContactMethods(profile, site, overview, demoOverlay);
+const profileLinks = getContactProfileLinks(socialLinks, site, overview);
+const collaborations = getVisibleCollaborations(overview);
+const cv = getAuthoritativeCvConfig(profile, basePath);
+const showCv = overview.preferences?.showCv !== false;
+---
+
+<ContactHero hero={overview.hero} />
+
+<Container size="wide" class="flex flex-col gap-8 py-7 sm:py-9 lg:py-10">
+  <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-9">
+    <ContactInformation
+      heading={overview.sections?.contactInfoHeading}
+      profilesHeading={overview.sections?.profilesHeading}
+      cvHeading={overview.sections?.cvHeading}
+      methods={methods}
+      availability={overview.availability}
+      profileLinks={profileLinks}
+      cv={cv}
+      showCv={showCv}
+    />
+
+    <CollaborationGrid
+      heading={overview.sections?.collaborationHeading}
+      items={collaborations}
+    />
+  </div>
+
+  <ContactCTA
+    cta={overview.cta}
+    primaryProfileId={overview.primaryProfileId}
+    profileLinks={profileLinks}
+  />
+</Container>

@@ -1,21 +1,22 @@
 ---
-import ComingSoonSection from '@/components/ui/ComingSoonSection.astro';
+import ExperiencePageContent from '@/components/experience/ExperiencePageContent.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
-import { getPortfolio, getSiteConfig } from '@/lib/index.ts';
+import {
+  getExperienceOverview,
+  getPortfolio,
+  getSiteConfig,
+} from '@/lib/index.ts';
 
 const portfolio = getPortfolio();
 const site = getSiteConfig(portfolio);
+const overview = getExperienceOverview(portfolio);
+const pageTitle = site.titleTemplate.replace('%s', 'Experience');
 ---
 
 <PortfolioLayout
-  title="Experience — Md Muzahidul Islam"
-  description="Professional software engineering and research experience of Md Muzahidul Islam — coming soon."
-  robots="noindex, follow"
+  title={pageTitle}
+  description={overview.hero.description}
+  fullBleed
 >
-  <ComingSoonSection
-    eyebrow="Career History"
-    title="Experience"
-    summary="Verified software engineering roles, system architecture contributions, and industry experience details are being finalized for publication."
-    basePath={site.basePath}
-  />
+  <ExperiencePageContent portfolio={portfolio} basePath={site.basePath} />
 </PortfolioLayout>

@@ -1,0 +1,52 @@
+---
+import ContactIcon from '@/components/contact/ContactIcon.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import UiIcon from '@/components/ui/UiIcon.astro';
+import type { ContactProfileLink } from '@/lib/contact.ts';
+
+export interface Props {
+  heading?: string;
+  links: readonly ContactProfileLink[];
+}
+
+const { heading = 'Professional & Academic Profiles', links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <div class="flex flex-col gap-3">
+    <h2 class="m-0 font-sans text-base font-semibold tracking-tight text-text-primary">
+      {heading}
+    </h2>
+
+    <ul
+      data-contact-profiles
+      class="m-0 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+    >
+      {links.map(({ record, iconPlatform }) => (
+        <li>
+          <a
+            href={record.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="focus-ring group flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-btn-secondary-bg)] px-4 py-2.5 text-sm font-medium text-text-primary no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+          >
+            <span class="flex min-w-0 items-center gap-2.5">
+              {iconPlatform ? (
+                <SocialIcon kind={iconPlatform} size={20} />
+              ) : (
+                <ContactIcon name="globe" size="sm" />
+              )}
+              <span class="truncate">{record.label}</span>
+            </span>
+            <UiIcon
+              kind="external-link"
+              size={13}
+              class="h-[13px] w-[13px] opacity-75 transition-opacity group-hover:opacity-100"
+            />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

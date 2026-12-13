@@ -1,0 +1,313 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import aiMlThumb from '@/assets/projects/ai-ml.png';
+import cloudSystemsThumb from '@/assets/projects/cloud-systems.png';
+import cybersecurityThumb from '@/assets/projects/cybersecurity.png';
+import quantTradingThumb from '@/assets/projects/quant-trading.png';
+import ProjectArchitectureDiagram from '@/components/projects/ProjectArchitectureDiagram.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import UiIcon from '@/components/ui/UiIcon.astro';
+import { getProjectSortDate, getProjectStageMeta } from '@/lib/projects.ts';
+import { formatPartialDate } from '@/schemas/common.ts';
+import type { ProjectRecord } from '@/types/content.ts';
+
+export interface FeaturedProjectViewItem {
+  project: ProjectRecord;
+  technologies: readonly string[];
+  detailHref?: string;
+}
+
+export interface Props {
+  items: readonly FeaturedProjectViewItem[];
+  heading?: string;
+}
+
+const { items, heading = 'Featured Project' } = Astro.props;
+
+const localAssets = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{png,jpg,jpeg,webp,avif}',
+  { eager: true },
+);
+
+const CATEGORY_FALLBACK_THUMBS: Record<string, ImageMetadata> = {
+  'ai-ml': aiMlThumb,
+  cybersecurity: cybersecurityThumb,
+  'cloud-systems': cloudSystemsThumb,
+  'quant-trading': quantTradingThumb,
+};
+
+function resolveThumbnail(project: ProjectRecord): {
+  src: ImageMetadata;
+  alt: string;
+} {
+  if (project.thumbnail) {
+    const match = localAssets[`/src/assets/${project.thumbnail.src}`];
+    if (match) {
+      return { src: match.default, alt: project.thumbnail.alt };
+    }
+  }
+  const firstCat = project.categories?.[0] ?? 'cybersecurity';
+  return {
+    src: CATEGORY_FALLBACK_THUMBS[firstCat] ?? cybersecurityThumb,
+    alt: '',
+  };
+}
+---
+
+{items.length > 0 && (
+  <section
+    data-featured-projects-section
+    aria-label={heading}
+    class="flex flex-col gap-4"
+  >
+    {items.map(({ project, technologies, detailHref }) => {
+      const stageMeta = getProjectStageMeta(project.stage);
+      const hasArchitecture = project.architecture !== undefined;
+      const hasResults = project.results !== undefined;
+      const hasBothPanels = hasArchitecture && hasResults;
+      const hasOnePanel = hasArchitecture !== hasResults;
+      const sortDate = getProjectSortDate(project) ?? '';
+      const thumb =
+        !hasArchitecture && !hasResults ? resolveThumbnail(project) : undefined;
+      const chartMax = project.results?.chartSeries
+        ? Math.max(...project.results.chartSeries, 1)
+        : 1;
+
+      return (
+        <article
+          data-project-item
+          data-project-featured="true"
+          data-categories={(project.categories ?? []).join('|')}
+          data-date={sortDate}
+          data-title={project.title}
+          data-order={String(project.order ?? 9999)}
+          class="pub-card pub-card-featured rounded-[var(--radius-lg)] p-4 sm:p-5"
+        >
+          <div
+            class:list={[
+              'grid grid-cols-1 gap-5',
+              hasBothPanels &&
+                'xl:grid-cols-[minmax(0,1.08fr)_minmax(0,1.12fr)_minmax(0,0.82fr)] xl:items-start',
+              hasOnePanel &&
+                'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:items-start',
+              !hasArchitecture &&
+                !hasResults &&
+                'lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center',
+            ]}
+          >
+            <!-- 1. Featured Overview, Tech Stack & Single-Row Actions -->
+            <div class="flex min-w-0 flex-col gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <Badge variant="accent" size="sm">
+                  Featured
+                </Badge>
+                <Badge variant={stageMeta.badgeVariant} size="sm">
+                  {stageMeta.label}
+                </Badge>
+              </div>
+
+              <h2 class="m-0 font-sans text-[1.375rem] leading-[1.2] font-bold tracking-[-0.02em] text-[var(--color-text-strong)] sm:text-[1.5rem] xl:text-[1.625rem]">
+                {detailHref ? (
+                  <a
+                    href={detailHref}
+                    class="focus-ring rounded-[2px] text-[var(--color-text-strong)] no-underline transition-colors hover:text-accent"
+                  >
+                    {project.title}
+                  </a>
+                ) : (
+                  project.title
+                )}
+              </h2>
+
+              <p class="m-0 text-sm leading-[1.52] text-text-body">
+                {project.detailedDescription ?? project.summary}
+              </p>
+
+              {technologies.length > 0 && (
+                <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                  {technologies.map((tech) => (
+                    <li>
+                      <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-chip-border)] bg-[var(--color-chip-bg)] px-2.5 py-1 font-sans text-xs leading-none font-medium text-[var(--color-chip-text)]">
+                        {tech}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {(detailHref ||
+                project.repositoryUrl ||
+                project.demoUrl ||
+                project.documentationUrl) && (
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  {detailHref && (
+                    <a
+                      href={detailHref}
+                      class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-accent px-3.5 py-1.5 font-sans text-[13px] font-semibold text-accent-fg no-underline transition-colors hover:bg-accent-hover"
+                    >
+                      <span>View Case Study</span>
+                      <span aria-hidden="true" class="font-mono text-xs">
+                        →
+                      </span>
+                    </a>
+                  )}
+
+                  {project.repositoryUrl && (
+                    <a
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--color-btn-secondary-border)] bg-[var(--color-btn-secondary-bg)] px-3 py-1.5 font-sans text-[13px] font-medium text-[var(--color-btn-secondary-text)] no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+                    >
+                      <SocialIcon kind="github" size={18} />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--color-btn-secondary-border)] bg-transparent px-3 py-1.5 font-sans text-[13px] font-medium text-text-body no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+                    >
+                      <span>Live Demo</span>
+                      <UiIcon
+                        kind="external-link"
+                        size={13}
+                        class="h-[13px] w-[13px]"
+                      />
+                    </a>
+                  )}
+
+                  {project.documentationUrl && (
+                    <a
+                      href={project.documentationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--color-btn-secondary-border)] bg-transparent px-2.5 py-1.5 font-sans text-[13px] font-medium text-text-body no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+                    >
+                      <span>Docs</span>
+                      <UiIcon kind="external-link" size={12} class="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <!-- 2. Optional System Architecture Diagram -->
+            {hasArchitecture && (
+              <ProjectArchitectureDiagram
+                architecture={project.architecture!}
+              />
+            )}
+
+            <!-- 3. Optional Verified Results & Evidence Panel (clear typography, high readability, subtle chart gridlines) -->
+            {hasResults && (
+              <div class="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] p-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <p class="m-0 font-sans text-[13px] font-semibold tracking-tight text-[var(--color-text-strong)]">
+                    {project.results!.title ?? 'Verified Results'}
+                  </p>
+                  <span class="font-mono text-[11px] tracking-[0.04em] uppercase text-text-secondary">
+                    {project.results!.framingLabel ??
+                      `Verified ${formatPartialDate(project.results!.verifiedAt)}`}
+                  </span>
+                </div>
+
+                <dl class="m-0 grid grid-cols-3 gap-3">
+                  {project.results!.metrics.map((metric) => (
+                    <div class="flex flex-col gap-1">
+                      <dt class="order-2 font-sans text-xs leading-snug font-medium text-text-body">
+                        {metric.label}
+                      </dt>
+                      <dd class="order-1 m-0 font-sans text-xl leading-none font-bold tracking-tight tabular-nums text-accent-soft sm:text-[1.375rem]">
+                        {metric.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {project.results!.chartSeries && (
+                  <div class="rounded-[var(--radius-sm)] border border-[var(--color-panel-border)] bg-[var(--color-panel-inset-bg)] p-2.5">
+                    {project.results!.chartLabel && (
+                      <p class="m-0 mb-2 font-sans text-[11px] font-medium text-text-body">
+                        {project.results!.chartLabel}
+                      </p>
+                    )}
+                    <div
+                      aria-hidden="true"
+                      class="benchmark-chart-grid flex h-14 items-end gap-1 pt-1"
+                    >
+                      {project.results!.chartSeries.map((val, idx) => {
+                        const pct = Math.max(
+                          12,
+                          Math.round((val / chartMax) * 100),
+                        );
+                        const isHighlight =
+                          project.results!.highlightIndex === idx;
+                        return (
+                          <span
+                            style={`height:${pct}%`}
+                            class:list={[
+                              'relative z-10 flex-1 rounded-t-[2px]',
+                              isHighlight
+                                ? 'bg-[var(--color-chart-highlight)] shadow-[0_0_10px_var(--color-chart-highlight-glow)]'
+                                : 'bg-accent/80',
+                            ]}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {project.results!.note && (
+                  <p class="m-0 text-xs leading-relaxed text-text-body">
+                    {project.results!.note}
+                  </p>
+                )}
+
+                <!-- Mandatory evidence/source links for verified metrics -->
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[var(--color-divider)] pt-2.5 text-xs">
+                  <span class="font-mono text-[11px] font-medium uppercase text-text-secondary">
+                    Evidence:
+                  </span>
+                  {project.results!.evidence.map((source) => (
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="focus-ring inline-flex items-center gap-1 rounded-[2px] font-sans text-xs font-medium text-accent no-underline hover:underline"
+                    >
+                      <span>{source.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <!-- Fallback visual when neither architecture nor results are supplied -->
+            {thumb && (
+              <div class="pub-thumb-frame aspect-[3/2] w-full">
+                <Image
+                  src={thumb.src}
+                  alt={thumb.alt}
+                  width={600}
+                  height={400}
+                  format="webp"
+                  class="block h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </section>
+)}

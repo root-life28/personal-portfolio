@@ -1,0 +1,167 @@
+[
+  {
+    "id": "certification:demo-cloud-security-architect",
+    "slug": "demo-cloud-security-architect",
+    "title": "Certified Cloud Security Architect",
+    "issuer": "Nimbus Cloud Institute",
+    "issueDate": "2026-03",
+    "expirationDate": "2029-03",
+    "category": "Cloud Security",
+    "description": "Zero-trust multi-account cloud architecture, identity federation, encrypted telemetry pipelines, and automated compliance guardrails.",
+    "logo": {
+      "src": "credentials/logo-nimbus.png",
+      "alt": "Nimbus Cloud Institute emblem"
+    },
+    "skills": ["Cloud Security", "Zero Trust", "AWS", "IAM", "Kubernetes"],
+    "credentialUrl": "https://example.invalid/credentials/nimbus-csa-certificate",
+    "verificationUrl": "https://example.invalid/verify/nimbus-csa-2026",
+    "credentialId": "NCI-CSA-DEMO-8841",
+    "credentialIdPublicConsent": true,
+    "sampleNotice": "Sample Demo Record",
+    "featured": true,
+    "order": 1,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "certification:demo-explainable-ml-specialist",
+    "slug": "demo-explainable-ml-specialist",
+    "title": "Explainable Machine Learning Specialist",
+    "issuer": "Veridian AI Consortium",
+    "issueDate": "2025-11",
+    "category": "Artificial Intelligence",
+    "description": "Interpretable modeling, post-hoc feature attribution, robustness evaluation, and reproducible model auditing in high-assurance pipelines.",
+    "logo": {
+      "src": "credentials/logo-veridian.png",
+      "alt": "Veridian AI Consortium emblem"
+    },
+    "skills": [
+      "Explainable AI",
+      "Machine Learning",
+      "Python",
+      "Model Auditing"
+    ],
+    "credentialUrl": "https://example.invalid/credentials/veridian-xai-badge",
+    "verificationUrl": "https://example.invalid/verify/veridian-xai-2025",
+    "credentialId": "VAC-XAI-DEMO-4192",
+    "credentialIdPublicConsent": true,
+    "sampleNotice": "Sample Demo Record",
+    "featured": true,
+    "order": 2,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "certification:demo-malware-forensics-analyst",
+    "slug": "demo-malware-forensics-analyst",
+    "title": "Memory Forensics & Threat Detection Practitioner",
+    "issuer": "Aegis Cyber Defense Board",
+    "issueDate": "2025-05",
+    "expirationDate": "2028-05",
+    "category": "Cybersecurity",
+    "description": "Volatile memory artifact triage, behavioral malware classification, anomaly scoring, and reproducible incident evidence handling.",
+    "logo": {
+      "src": "credentials/logo-aegis.png",
+      "alt": "Aegis Cyber Defense Board emblem"
+    },
+    "skills": [
+      "Malware Detection",
+      "Memory Forensics",
+      "Threat Detection",
+      "Linux"
+    ],
+    "verificationUrl": "https://example.invalid/verify/aegis-mfd-2025",
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 3,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "certification:demo-distributed-systems-engineer",
+    "slug": "demo-distributed-systems-engineer",
+    "title": "Distributed Cloud Systems Engineering Professional",
+    "issuer": "Helios Systems Academy",
+    "issueDate": "2024-08",
+    "category": "Distributed Systems",
+    "description": "Fault-tolerant service orchestration, event-driven queues, backpressure controls, and high-throughput observability architecture.",
+    "logo": {
+      "src": "credentials/logo-helios.png",
+      "alt": "Helios Systems Academy emblem"
+    },
+    "skills": ["Distributed Systems", "System Design", "Docker", "Go"],
+    "credentialUrl": "https://example.invalid/credentials/helios-dse-document",
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 4,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "certification:demo-devsecops-automation",
+    "slug": "demo-devsecops-automation",
+    "title": "Cloud-Native DevSecOps Automation Track",
+    "issuer": "Stratos DevSecOps Council",
+    "issueDate": "2026-10",
+    "credentialStatus": "in-progress",
+    "category": "Infrastructure Security",
+    "description": "Policy-as-code deployment gates, supply-chain attestation, container hardening, and continuous runtime telemetry.",
+    "logo": {
+      "src": "credentials/logo-stratos.png",
+      "alt": "Stratos DevSecOps Council emblem"
+    },
+    "skills": ["CI/CD", "Kubernetes", "Container Security", "Policy as Code"],
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 5,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "certification:demo-data-systems-foundations",
+    "slug": "demo-data-systems-foundations",
+    "title": "Applied Data Engineering & Analytics Associate",
+    "issuer": "Meridian Data Engineering Guild",
+    "issueDate": "2022-04",
+    "expirationDate": "2025-04",
+    "category": "Data Engineering",
+    "description": "Relational schema modeling, structured ETL workflows, query optimization, and repeatable analytical pipeline testing.",
+    "logo": {
+      "src": "credentials/logo-meridian.png",
+      "alt": "Meridian Data Engineering Guild emblem"
+    },
+    "skills": ["SQL", "MySQL", "MongoDB", "Data Pipelines"],
+    "verificationUrl": "https://example.invalid/verify/meridian-dea-2022",
+    "credentialId": "MDE-DEA-DEMO-1074",
+    "credentialIdPublicConsent": true,
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 6,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

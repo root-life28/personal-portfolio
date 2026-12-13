@@ -1,10 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import contactLightIcon from '@/assets/icons/contact-light.png';
 import contactIcon from '@/assets/icons/contact.png';
+import emailLightIcon from '@/assets/icons/email-light.png';
 import emailIcon from '@/assets/icons/email.png';
+import githubLightIcon from '@/assets/icons/github-light.png';
 import githubIcon from '@/assets/icons/github.png';
+import googleScholarLightIcon from '@/assets/icons/google-scholar-light.png';
 import googleScholarIcon from '@/assets/icons/google-scholar.png';
+import linkedinLightIcon from '@/assets/icons/linkedin-light.png';
 import linkedinIcon from '@/assets/icons/linkedin.png';
 import type { SocialIconKind } from '@/lib/social.ts';
 
@@ -16,19 +21,22 @@ export interface Props {
 
 const { kind, size = 20, class: className = '' } = Astro.props;
 
-const ICON_ASSET_MAP: Record<SocialIconKind, ImageMetadata> = {
-  github: githubIcon,
-  linkedin: linkedinIcon,
-  'google-scholar': googleScholarIcon,
-  email: emailIcon,
-  contact: contactIcon,
+const ICON_ASSET_MAP: Record<
+  SocialIconKind,
+  { dark: ImageMetadata; light: ImageMetadata }
+> = {
+  github: { dark: githubIcon, light: githubLightIcon },
+  linkedin: { dark: linkedinIcon, light: linkedinLightIcon },
+  'google-scholar': { dark: googleScholarIcon, light: googleScholarLightIcon },
+  email: { dark: emailIcon, light: emailLightIcon },
+  contact: { dark: contactIcon, light: contactLightIcon },
 };
 
-const asset = ICON_ASSET_MAP[kind];
+const pair = ICON_ASSET_MAP[kind];
 ---
 
 <Image
-  src={asset}
+  src={pair.dark}
   alt=""
   aria-hidden="true"
   width={size}
@@ -39,5 +47,25 @@ const asset = ICON_ASSET_MAP[kind];
   loading="eager"
   decoding="async"
   data-social-icon={kind}
-  class:list={['inline-block shrink-0 select-none object-contain', className]}
+  class:list={[
+    'theme-only-dark inline-block shrink-0 select-none object-contain',
+    className,
+  ]}
+/>
+<Image
+  src={pair.light}
+  alt=""
+  aria-hidden="true"
+  width={size}
+  height={size}
+  widths={[size, size * 2]}
+  sizes={`${size}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  data-social-icon={`${kind}-light`}
+  class:list={[
+    'theme-only-light inline-block shrink-0 select-none object-contain',
+    className,
+  ]}
 />

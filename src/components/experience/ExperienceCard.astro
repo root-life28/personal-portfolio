@@ -1,0 +1,143 @@
+---
+import ExperienceIcon from '@/components/experience/ExperienceIcon.astro';
+import type { ExperienceRecord } from '@/types/content.ts';
+
+export interface ExperienceTimelineViewItem {
+  record: ExperienceRecord;
+  periodLabel: string;
+  technologies: readonly string[];
+}
+
+export interface Props {
+  item: ExperienceTimelineViewItem;
+}
+
+const { item } = Astro.props;
+const { record, technologies } = item;
+
+const responsibilities =
+  record.responsibilities && record.responsibilities.length > 0
+    ? record.responsibilities
+    : (record.bullets ?? []);
+const achievements = record.achievements ?? [];
+const hasResponsibilities = responsibilities.length > 0;
+const hasAchievements = achievements.length > 0;
+const hasBothColumns = hasResponsibilities && hasAchievements;
+---
+
+<article
+  data-experience-card
+  class="pub-card flex flex-col gap-4 rounded-[var(--radius-lg)] border-[var(--color-panel-border)] p-5 sm:p-6"
+>
+  <!-- Role header: Job title and Organization · Location -->
+  <div class="flex flex-col gap-1.5">
+    <h2 class="m-0 font-sans text-xl leading-snug font-semibold tracking-[-0.015em] text-text-primary sm:text-[1.375rem]">
+      {record.role}
+    </h2>
+
+    <p class="m-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+      <span class="font-semibold text-text-primary">{record.organization}</span>
+      {record.location && (
+        <>
+          <span aria-hidden="true" class="text-text-muted">
+            ·
+          </span>
+          <span class="text-text-secondary">{record.location}</span>
+        </>
+      )}
+    </p>
+  </div>
+
+  {record.summary && (
+    <p class="m-0 text-sm leading-[1.6] text-text-body sm:text-[0.9375rem]">
+      {record.summary}
+    </p>
+  )}
+
+  <!-- Side-by-side Key Responsibilities & Key Achievements on desktop, stacked on mobile -->
+  {(hasResponsibilities || hasAchievements) && (
+    <div
+      class:list={[
+        'grid grid-cols-1 gap-5 pt-0.5',
+        hasBothColumns && 'md:grid-cols-2 md:gap-0',
+      ]}
+    >
+      {hasResponsibilities && (
+        <div
+          class:list={['flex flex-col gap-2.5', hasBothColumns && 'md:pr-6']}
+        >
+          <div class="flex items-center gap-2">
+            <ExperienceIcon name="responsibilities" size="sm" />
+            <h3 class="m-0 font-sans text-sm font-semibold tracking-tight text-text-primary">
+              Key Responsibilities
+            </h3>
+          </div>
+
+          <ul class="m-0 flex list-none flex-col gap-2 p-0">
+            {responsibilities.map((point) => (
+              <li class="flex items-start gap-2.5 text-sm leading-[1.52] text-text-body">
+                <span
+                  aria-hidden="true"
+                  class="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-soft"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {hasAchievements && (
+        <div
+          class:list={[
+            'flex flex-col gap-2.5',
+            hasBothColumns &&
+              'border-t border-[var(--color-divider)] pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6',
+          ]}
+        >
+          <div class="flex items-center gap-2">
+            <ExperienceIcon name="achievements" size="sm" />
+            <h3 class="m-0 font-sans text-sm font-semibold tracking-tight text-text-primary">
+              Key Achievements
+            </h3>
+          </div>
+
+          <ul class="m-0 flex list-none flex-col gap-2 p-0">
+            {achievements.map((point) => (
+              <li class="flex items-start gap-2.5 text-sm leading-[1.52] text-text-body">
+                <ExperienceIcon
+                  name="checkmark"
+                  size="xs"
+                  class="mt-[0.22rem] shrink-0"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )}
+
+  <!-- Technical Highlights footer strip -->
+  {technologies.length > 0 && (
+    <div class="flex flex-wrap items-center gap-2 border-t border-[var(--color-divider)] pt-3.5">
+      <div class="mr-1 inline-flex items-center gap-1.5">
+        <ExperienceIcon name="code-brackets" size="sm" />
+        <span class="font-sans text-xs font-semibold tracking-tight text-accent-soft">
+          Technical Highlights
+        </span>
+      </div>
+
+      <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+        {technologies.map((tech) => (
+          <li>
+            <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-chip-border)] bg-[var(--color-chip-bg)] px-2.5 py-1 font-sans text-xs leading-none font-medium text-[var(--color-chip-text)]">
+              {tech}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</article>

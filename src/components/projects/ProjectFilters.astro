@@ -1,0 +1,101 @@
+---
+import ProjectIcon from '@/components/projects/ProjectIcon.astro';
+import type { ProjectCategoryCount } from '@/lib/projects.ts';
+
+export interface Props {
+  allCount: number;
+  categories: readonly ProjectCategoryCount[];
+  hasProjects: boolean;
+}
+
+const { allCount, categories, hasProjects } = Astro.props;
+---
+
+<section
+  aria-label="Filter and sort engineering projects"
+  class="flex flex-col gap-3"
+>
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+    <!-- Dynamic category filter pills (horizontal wrap, zero hardcoded projects) -->
+    <div
+      role="group"
+      aria-label="Filter projects by category"
+      class="flex flex-wrap items-center gap-2.5"
+    >
+      <button
+        type="button"
+        data-project-category="all"
+        aria-pressed="true"
+        class="project-filter-pill project-filter-pill-active focus-ring inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border px-4 py-2 font-sans text-sm font-semibold transition-colors"
+      >
+        <span>All Projects</span>
+        <span
+          data-category-count="all"
+          class="project-filter-count inline-flex min-w-6 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-xs leading-none"
+        >
+          {allCount}
+        </span>
+      </button>
+
+      {categories.map((category) => (
+        <button
+          type="button"
+          data-project-category={category.id}
+          aria-pressed="false"
+          class="project-filter-pill focus-ring inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border px-3.5 py-2 font-sans text-sm font-medium transition-colors"
+        >
+          <ProjectIcon name={category.icon} size="sm" class="shrink-0" />
+          <span>{category.label}</span>
+          <span
+            data-category-count={category.id}
+            class="project-filter-count inline-flex min-w-6 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-xs leading-none"
+          >
+            {category.count}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Right-aligned sort select reusing approved shared .select-field control -->
+    <div class="flex shrink-0 items-center gap-2.5 self-start lg:self-auto">
+      <div class="select-field">
+        <label for="projects-sort" class="sr-only">
+          Sort projects
+        </label>
+        <select
+          id="projects-sort"
+          data-projects-sort
+          disabled={!hasProjects}
+          class="select-input focus-ring min-w-[168px] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <option value="featured">Sort: Featured</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="oldest">Sort: Oldest</option>
+          <option value="title">Sort: Title</option>
+        </select>
+        <span aria-hidden="true" class="select-chevron" />
+      </div>
+
+      <button
+        type="button"
+        data-projects-reset
+        hidden
+        class="focus-ring inline-flex min-h-11 cursor-pointer items-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-bg-surface/80 px-3.5 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+      >
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  {hasProjects && (
+    <p
+      data-projects-count
+      aria-live="polite"
+      class="m-0 font-mono text-xs text-text-muted"
+    >
+      {allCount === 1
+        ? 'Showing 1 project'
+        : `Showing all ${allCount} projects`}
+    </p>
+  )}
+</section>

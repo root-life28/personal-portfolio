@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import achievementsLightIcon from '@/assets/icons/experience/achievements-light.png';
+import achievementsIcon from '@/assets/icons/experience/achievements.png';
+import checkmarkLightIcon from '@/assets/icons/experience/checkmark-light.png';
+import checkmarkIcon from '@/assets/icons/experience/checkmark.png';
+import codeBracketsLightIcon from '@/assets/icons/experience/code-brackets-light.png';
+import codeBracketsIcon from '@/assets/icons/experience/code-brackets.png';
+import coreAreasLightIcon from '@/assets/icons/experience/core-areas-light.png';
+import coreAreasIcon from '@/assets/icons/experience/core-areas.png';
+import durationBadgeLightIcon from '@/assets/icons/experience/duration-badge-light.png';
+import durationBadgeIcon from '@/assets/icons/experience/duration-badge.png';
+import glanceChartLightIcon from '@/assets/icons/experience/glance-chart-light.png';
+import glanceChartIcon from '@/assets/icons/experience/glance-chart.png';
+import organizationLightIcon from '@/assets/icons/experience/organization-light.png';
+import organizationIcon from '@/assets/icons/experience/organization.png';
+import projectsMetricLightIcon from '@/assets/icons/experience/projects-metric-light.png';
+import projectsMetricIcon from '@/assets/icons/experience/projects-metric.png';
+import responsibilitiesLightIcon from '@/assets/icons/experience/responsibilities-light.png';
+import responsibilitiesIcon from '@/assets/icons/experience/responsibilities.png';
+
+export type ExperienceIconName =
+  | 'glance-chart'
+  | 'duration-badge'
+  | 'organization'
+  | 'projects-metric'
+  | 'core-areas'
+  | 'responsibilities'
+  | 'achievements'
+  | 'checkmark'
+  | 'code-brackets';
+
+export interface Props {
+  name: ExperienceIconName;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { name, size = 'sm', class: className } = Astro.props;
+
+const ICON_MAP: Record<
+  ExperienceIconName,
+  { dark: ImageMetadata; light: ImageMetadata }
+> = {
+  'glance-chart': { dark: glanceChartIcon, light: glanceChartLightIcon },
+  'duration-badge': { dark: durationBadgeIcon, light: durationBadgeLightIcon },
+  organization: { dark: organizationIcon, light: organizationLightIcon },
+  'projects-metric': {
+    dark: projectsMetricIcon,
+    light: projectsMetricLightIcon,
+  },
+  'core-areas': { dark: coreAreasIcon, light: coreAreasLightIcon },
+  responsibilities: {
+    dark: responsibilitiesIcon,
+    light: responsibilitiesLightIcon,
+  },
+  achievements: { dark: achievementsIcon, light: achievementsLightIcon },
+  checkmark: { dark: checkmarkIcon, light: checkmarkLightIcon },
+  'code-brackets': { dark: codeBracketsIcon, light: codeBracketsLightIcon },
+};
+
+const PIXEL_SIZE: Record<'xs' | 'sm' | 'md' | 'lg', number> = {
+  xs: 14,
+  sm: 18,
+  md: 20,
+  lg: 22,
+};
+
+const SIZE_CLASS: Record<'xs' | 'sm' | 'md' | 'lg', string> = {
+  xs: 'h-3.5 w-3.5',
+  sm: 'h-[18px] w-[18px]',
+  md: 'h-5 w-5',
+  lg: 'h-[22px] w-[22px]',
+};
+
+const px = PIXEL_SIZE[size];
+const pair = ICON_MAP[name];
+---
+
+<Image
+  src={pair.dark}
+  alt=""
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  aria-hidden="true"
+  data-experience-icon={name}
+  class:list={[
+    'theme-only-dark inline-block shrink-0 select-none object-contain',
+    SIZE_CLASS[size],
+    className,
+  ]}
+/>
+<Image
+  src={pair.light}
+  alt=""
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  aria-hidden="true"
+  data-experience-icon={`${name}-light`}
+  class:list={[
+    'theme-only-light inline-block shrink-0 select-none object-contain',
+    SIZE_CLASS[size],
+    className,
+  ]}
+/>

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "project:fixture-xai-cloud-anomaly",
+    "slug": "fixture-xai-cloud-anomaly",
+    "title": "Explainable Anomaly Detection in Cloud Applications",
+    "summary": "SYNTHETIC_FIXTURE machine learning pipeline for detecting and explaining security anomalies in cloud-hosted applications.",
+    "detailedDescription": "SYNTHETIC_FIXTURE — Demonstrative architecture combining real-time telemetry ingestion, ML anomaly scoring, and interpretable feature attribution for cloud-hosted services.",
+    "stage": "in-progress",
+    "categories": ["ai-ml", "cybersecurity", "cloud-systems"],
+    "topics": ["Explainable AI", "Cloud Security", "Anomaly Detection"],
+    "technologies": ["Python", "PyTorch", "FastAPI", "Docker", "AWS", "XAI"],
+    "repositoryUrl": "https://example.test/repos/fixture-xai-cloud-anomaly",
+    "demoUrl": "https://example.test/demos/fixture-xai-cloud-anomaly",
+    "documentationUrl": "https://example.test/docs/fixture-xai-cloud-anomaly",
+    "architecture": {
+      "title": "System Architecture",
+      "framingLabel": "Synthetic Preview",
+      "pipeline": [
+        {
+          "id": "cloud-app",
+          "label": "Cloud App",
+          "sublabel": "Testbed",
+          "icon": "cloud"
+        },
+        {
+          "id": "data-pipeline",
+          "label": "Data Pipeline",
+          "icon": "layers"
+        },
+        {
+          "id": "ml-detection",
+          "label": "ML Detection",
+          "sublabel": "Anomaly",
+          "icon": "chip"
+        },
+        {
+          "id": "xai-engine",
+          "label": "XAI",
+          "sublabel": "Attribution",
+          "icon": "chart"
+        }
+      ],
+      "supportNodes": [
+        {
+          "id": "monitoring",
+          "label": "Monitoring",
+          "icon": "pulse"
+        },
+        {
+          "id": "alerts",
+          "label": "Alerts",
+          "icon": "bell"
+        },
+        {
+          "id": "dashboard",
+          "label": "Dashboard",
+          "icon": "cube"
+        }
+      ],
+      "connections": [
+        { "from": "cloud-app", "to": "data-pipeline" },
+        { "from": "data-pipeline", "to": "ml-detection" },
+        { "from": "ml-detection", "to": "xai-engine" }
+      ]
+    },
+    "results": {
+      "title": "Fixture Benchmark Metrics",
+      "metrics": [
+        { "value": "0.94", "label": "Synthetic F1 Score" },
+        { "value": "14 ms", "label": "Median Latency" },
+        { "value": "1.2%", "label": "Fixture FPR" }
+      ],
+      "verifiedAt": "2026-12-01",
+      "evidence": [
+        {
+          "label": "Fixture Benchmark Report",
+          "url": "https://example.test/evidence/fixture-benchmark"
+        }
+      ],
+      "chartLabel": "Synthetic Anomaly Score Series (Fixture Only)",
+      "chartSeries": [18, 22, 16, 28, 24, 19, 32, 21, 92, 25, 20, 27, 19, 23],
+      "highlightIndex": 8
+    },
+    "startDate": "2026-01",
+    "updatedDate": "2026-11",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:fixture-adaptive-signal-engine",
+    "slug": "fixture-adaptive-signal-engine",
+    "title": "Adaptive Signal Analytics Engine",
+    "summary": "SYNTHETIC_FIXTURE quantitative signal research pipeline with deterministic backtesting, risk controls, and REST telemetry.",
+    "stage": "active",
+    "categories": ["quant-trading", "ai-ml"],
+    "topics": ["Quantitative Analysis", "ML", "Risk Controls"],
+    "technologies": ["Python", "FastAPI", "TypeScript", "Docker"],
+    "repositoryUrl": "https://example.test/repos/fixture-signal-engine",
+    "demoUrl": "https://example.test/demos/fixture-signal-engine",
+    "startDate": "2025-08",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:fixture-cloud-bridge-orchestrator",
+    "slug": "fixture-cloud-bridge-orchestrator",
+    "title": "Distributed Bridge Orchestrator",
+    "summary": "SYNTHETIC_FIXTURE modular bridge architecture pairing a Python execution service, telemetry API, and isolated simulation workers.",
+    "stage": "completed",
+    "categories": ["cloud-systems", "cybersecurity"],
+    "topics": ["Distributed Infrastructure", "System Design"],
+    "technologies": ["Python", "FastAPI", "React", "Docker", "Kubernetes"],
+    "repositoryUrl": "https://example.test/repos/fixture-bridge-orchestrator",
+    "startDate": "2024-06",
+    "endDate": "2025-02",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:fixture-structure-backtester",
+    "slug": "fixture-structure-backtester",
+    "title": "Deterministic Market Structure Analyzer",
+    "summary": "SYNTHETIC_FIXTURE deterministic rule engine implementing reproducible time-series structure evaluation and unit-tested assertions.",
+    "stage": "maintained",
+    "categories": ["quant-trading"],
+    "topics": ["Time-Series Analysis", "Backtesting"],
+    "technologies": ["Python", "NumPy", "Backtesting", "CI/CD"],
+    "repositoryUrl": "https://example.test/repos/fixture-structure-analyzer",
+    "demoUrl": "https://example.test/demos/fixture-structure-analyzer",
+    "startDate": "2024-01",
+    "endDate": "2024-09",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:fixture-hidden-draft",
+    "slug": "fixture-hidden-draft",
+    "title": "SYNTHETIC_FIXTURE Hidden Draft Prototype",
+    "summary": "SYNTHETIC_FIXTURE non-public draft record that must never render or affect category counts.",
+    "stage": "concept",
+    "categories": ["cybersecurity"],
+    "technologies": ["Rust"],
+    "startDate": "2026-10",
+    "status": "draft",
+    "visibility": "unlisted",
+    "featured": true,
+    "order": 0,
+    "verification": { "state": "pending" }
+  }
+]

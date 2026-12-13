@@ -142,6 +142,7 @@ test('keeps sticky header pinned on scroll and supports keyboard navigation', as
 
 test('maintains zero horizontal overflow across responsive widths from 320px to 1920px', async ({
   browser,
+  baseURL,
 }) => {
   const widths = [320, 375, 768, 1280, 1440, 1920];
   for (const width of widths) {
@@ -150,7 +151,7 @@ test('maintains zero horizontal overflow across responsive widths from 320px to 
     });
     const page = await context.newPage();
     try {
-      await page.goto('http://127.0.0.1:4321/projects/');
+      await page.goto(`${baseURL}/projects/`);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
       );
@@ -199,12 +200,7 @@ test.describe('no-JavaScript navigation', () => {
 test('renders professional Coming Soon states on unfinished routes and custom 404 page with valid canonicals', async ({
   page,
 }) => {
-  for (const path of [
-    '/projects/',
-    '/experience/',
-    '/credentials/',
-    '/contact/',
-  ]) {
+  for (const path of ['/experience/', '/credentials/']) {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     const bodyText = (await page.locator('main').textContent()) ?? '';

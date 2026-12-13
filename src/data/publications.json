@@ -4,16 +4,28 @@
     "slug": "memory-forensics-malware-detection-awv-ecc",
     "title": "A Novel Approach to Malware Detection in Memory Forensics via Adaptive Weighted Voting with Error Correlation Correction",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Aminul Islam Miraz" },
-      { "name": "Adnan Shafi" },
-      { "name": "Tahmedur Rahman" },
-      { "name": "Md. Tahmid Farabe Shehun" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Aminul Islam Miraz"
+      },
+      {
+        "name": "Adnan Shafi"
+      },
+      {
+        "name": "Tahmedur Rahman"
+      },
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Md Monirul Islam Molla" }
+      {
+        "name": "Md Monirul Islam Molla"
+      }
     ],
     "publicationState": "accepted",
     "publicationType": "conference-paper",
@@ -42,7 +54,9 @@
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Md Mohaiminul Hasan" }
+      {
+        "name": "Md Mohaiminul Hasan"
+      }
     ],
     "publicationState": "published",
     "publicationType": "journal-article",
@@ -50,7 +64,7 @@
     "date": "2023-09",
     "volume": "4",
     "issue": "3",
-    "pages": "208–249",
+    "pages": "208\u2013249",
     "doi": "10.63125/5etfhh77",
     "externalUrl": "https://doi.org/10.63125/5etfhh77",
     "citationCount": 47,
@@ -72,7 +86,9 @@
     "slug": "hpc-architectures-transformer-models-cyber-resilient",
     "title": "High-performance computing architectures for training large-scale transformer models in cyber-resilient applications",
     "authors": [
-      { "name": "Md Mohaiminul Hasan" },
+      {
+        "name": "Md Mohaiminul Hasan"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
@@ -107,7 +123,9 @@
     "slug": "reinforcement-learning-itsm-data-security-constraints",
     "title": "Reinforcement learning approaches to optimize IT service management under data security constraints",
     "authors": [
-      { "name": "Md Mohaiminul Hasan" },
+      {
+        "name": "Md Mohaiminul Hasan"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
@@ -119,7 +137,7 @@
     "date": "2023",
     "volume": "2",
     "issue": "2",
-    "pages": "373–414",
+    "pages": "373\u2013414",
     "doi": "10.63125/z7q4cy92",
     "externalUrl": "https://doi.org/10.63125/z7q4cy92",
     "citationCount": 18,
@@ -152,7 +170,7 @@
     "date": "2025",
     "volume": "5",
     "issue": "3",
-    "pages": "523–558",
+    "pages": "523\u2013558",
     "doi": "10.63125/f07n4p12",
     "externalUrl": "https://doi.org/10.63125/f07n4p12",
     "citationCount": 19,
@@ -178,7 +196,9 @@
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Aditya Dhanekula" }
+      {
+        "name": "Aditya Dhanekula"
+      }
     ],
     "publicationState": "published",
     "publicationType": "journal-article",
@@ -186,7 +206,7 @@
     "date": "2024",
     "volume": "5",
     "issue": "2",
-    "pages": "226–260",
+    "pages": "226\u2013260",
     "doi": "10.63125/q75tbj05",
     "externalUrl": "https://doi.org/10.63125/q75tbj05",
     "citationCount": 27,
@@ -208,16 +228,28 @@
     "slug": "hybrid-stacked-ensemble-xai-hiv-prediction",
     "title": "A Novel Hybrid Stacked Ensemble Model with XAI for Robust and Interpretable HIV Infection Prediction",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Aminul Islam Miraz" },
-      { "name": "Tahmedur Rahman" },
-      { "name": "Md. Tahmid Farabe Shehun" },
-      { "name": "Adnan Shafi" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Aminul Islam Miraz"
+      },
+      {
+        "name": "Tahmedur Rahman"
+      },
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      },
+      {
+        "name": "Adnan Shafi"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Md Monirul Islam Molla" }
+      {
+        "name": "Md Monirul Islam Molla"
+      }
     ],
     "publicationState": "published",
     "publicationType": "conference-paper",
@@ -244,16 +276,28 @@
     "slug": "lightweight-cnn-white-blood-cell-gradcam",
     "title": "A Lightweight CNN Model for Interpretable White Blood Cell Classification with Grad-CAM and GradCAM++",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Adnan Shafi" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Adnan Shafi"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Aminul Islam Miraz" },
-      { "name": "Md. Tahmid Farabe Shehun" },
-      { "name": "Tahmedur Rahman" },
-      { "name": "Md Monirul Islam Molla" }
+      {
+        "name": "Aminul Islam Miraz"
+      },
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      },
+      {
+        "name": "Tahmedur Rahman"
+      },
+      {
+        "name": "Md Monirul Islam Molla"
+      }
     ],
     "publicationState": "published",
     "publicationType": "conference-paper",
@@ -280,16 +324,28 @@
     "slug": "explainable-multiclass-student-performance-smote",
     "title": "An Explainable Framework for Multiclass Student Performance Prediction: Integrating SMOTE and Correlation-Based Feature Selection",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Md. Tahmid Farabe Shehun" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Tahmedur Rahman" },
-      { "name": "Adnan Shafi" },
-      { "name": "Aminul Islam Miraz" },
-      { "name": "Md Monirul Islam Molla" }
+      {
+        "name": "Tahmedur Rahman"
+      },
+      {
+        "name": "Adnan Shafi"
+      },
+      {
+        "name": "Aminul Islam Miraz"
+      },
+      {
+        "name": "Md Monirul Islam Molla"
+      }
     ],
     "publicationState": "accepted",
     "publicationType": "conference-paper",
@@ -299,13 +355,12 @@
     "summary": "Integrates SMOTE resampling, correlation-based feature selection, and explainable AI methods to improve transparency in multiclass student performance prediction.",
     "thumbnailCategory": "explainable-ai",
     "relevanceRank": 9,
-    "status": "published",
+    "status": "draft",
     "visibility": "public",
     "featured": false,
     "order": 9,
     "verification": {
-      "state": "confirmed",
-      "confirmedAt": "2026-12-13"
+      "state": "pending"
     }
   },
   {
@@ -313,15 +368,25 @@
     "slug": "impact-adasyn-breast-cancer-prediction",
     "title": "The Impact of ADASYN on Distance-Based, Tree-Based, Ensemble, and Boosting Models in Breast Cancer Prediction",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Md Monirul Islam Molla" },
-      { "name": "Aminul Islam Miraz" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Md Monirul Islam Molla"
+      },
+      {
+        "name": "Aminul Islam Miraz"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Md. Tahmid Farabe Shehun" },
-      { "name": "Adnan Shafi" }
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      },
+      {
+        "name": "Adnan Shafi"
+      }
     ],
     "publicationState": "accepted",
     "publicationType": "conference-paper",
@@ -345,15 +410,25 @@
     "slug": "rxk-vem-calibrated-hybrid-ensemble-student-dropout",
     "title": "RXK-VEM: A Novel Probabilistically Calibrated Hybrid Ensemble Model for Predicting Student Dropout in Higher Education",
     "authors": [
-      { "name": "Khaled Mahmud Sujon" },
-      { "name": "Adnan Shafi" },
-      { "name": "Md Monirul Islam Molla" },
-      { "name": "Aminul Islam Miraz" },
+      {
+        "name": "Khaled Mahmud Sujon"
+      },
+      {
+        "name": "Adnan Shafi"
+      },
+      {
+        "name": "Md Monirul Islam Molla"
+      },
+      {
+        "name": "Aminul Islam Miraz"
+      },
       {
         "name": "Md Muzahidul Islam",
         "profileId": "profile:md-muzahidul-islam"
       },
-      { "name": "Md. Tahmid Farabe Shehun" }
+      {
+        "name": "Md. Tahmid Farabe Shehun"
+      }
     ],
     "publicationState": "accepted",
     "publicationType": "conference-paper",

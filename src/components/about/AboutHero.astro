@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import heroWaveFallbackLight from '@/assets/images/hero-wave-fallback-light.png';
 import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
 import ProfessionalPillars from '@/components/about/ProfessionalPillars.astro';
 import Container from '@/components/ui/Container.astro';
-import { assetUrl } from '@/lib/urls.ts';
 import type { Profile } from '@/types/content.ts';
 
 export interface Props {
@@ -12,35 +12,21 @@ export interface Props {
   basePath?: string;
 }
 
-const { profile, basePath = '/' } = Astro.props;
+const { profile } = Astro.props;
 
 const bundledImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/*.{png,jpg,jpeg,webp,avif}',
+  '/src/assets/**/*.{png,jpg,jpeg,webp,avif}',
   { eager: true },
 );
 
-function resolveBundledPortrait(src: string): ImageMetadata | undefined {
-  const normalized = src.replace(/^\/+/, '');
-  const candidates = [
-    `/src/assets/images/${normalized}`,
-    `/src/${normalized}`,
-    `/${normalized}`,
-  ];
-  for (const key of candidates) {
-    const match = bundledImages[key];
-    if (match) return match.default;
-  }
-  return undefined;
-}
-
 const portraitMeta = profile.portrait
-  ? resolveBundledPortrait(profile.portrait.src)
+  ? bundledImages[`/src/assets/${profile.portrait.src}`]?.default
   : undefined;
-
-const fallbackPortraitSrc =
-  profile.portrait && !portraitMeta
-    ? assetUrl(profile.portrait.src, basePath)
-    : undefined;
+if (profile.portrait && !portraitMeta) {
+  throw new Error(
+    `profile.json portrait.src: cannot bundle ${profile.portrait.src}`,
+  );
+}
 
 const bioParagraphs =
   profile.bioParagraphs && profile.bioParagraphs.length > 0
@@ -68,10 +54,20 @@ const bioParagraphs =
         format="webp"
         loading="eager"
         decoding="async"
-        class="h-full w-full object-cover object-center"
+        class="theme-only-dark h-full w-full object-cover object-center"
+      />
+      <Image
+        src={heroWaveFallbackLight}
+        alt=""
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 68vw, 100vw"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+        class="theme-only-light h-full w-full object-cover object-center"
       />
     </div>
-    <div class="absolute inset-0 bg-[radial-gradient(52rem_30rem_at_76%_46%,rgba(34,184,240,0.08)_0%,transparent_72%),linear-gradient(180deg,rgba(11,15,23,0.42)_0%,rgba(11,15,23,0.12)_48%,rgba(11,15,23,0.92)_100%)]"></div>
+    <div class="hero-scrim-about absolute inset-0"></div>
   </div>
 
   <Container
@@ -90,8 +86,7 @@ const bioParagraphs =
           id="about-heading"
           class="m-0 font-sans text-[clamp(2.125rem,1.45rem+2.3vw,3.375rem)] leading-[1.1] font-bold tracking-[-0.028em] text-text-primary"
         >
-          A Software Engineer and <br class="hidden sm:inline" />
-          Independent <span class="text-accent">Researcher</span>
+          {profile.aboutHeading ?? profile.headline}
         </h1>
 
         {bioParagraphs.length > 0 ? (
@@ -110,7 +105,7 @@ const bioParagraphs =
         )}
 
         <div class="pt-2">
-          <ProfessionalPillars />
+          <ProfessionalPillars pillars={profile.pillars} />
         </div>
       </div>
 
@@ -125,16 +120,6 @@ const bioParagraphs =
                 widths={[400, 640, 960]}
                 sizes="(min-width: 1024px) 38vw, (min-width: 640px) 460px, 92vw"
                 format="webp"
-                loading="eager"
-                decoding="async"
-                class="h-full w-full object-cover object-top"
-              />
-            ) : fallbackPortraitSrc && profile.portrait ? (
-              <img
-                src={fallbackPortraitSrc}
-                alt={profile.portrait.alt}
-                width={profile.portrait.width ?? 640}
-                height={profile.portrait.height ?? 600}
                 loading="eager"
                 decoding="async"
                 class="h-full w-full object-cover object-top"

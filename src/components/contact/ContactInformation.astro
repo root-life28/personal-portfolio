@@ -1,0 +1,126 @@
+---
+import ContactIcon from '@/components/contact/ContactIcon.astro';
+import ContactMethodCard from '@/components/contact/ContactMethodCard.astro';
+import ProfessionalLinks from '@/components/contact/ProfessionalLinks.astro';
+import Badge from '@/components/ui/Badge.astro';
+import type {
+  AuthoritativeCvConfig,
+  ContactProfileLink,
+  ResolvedContactMethods,
+} from '@/lib/contact.ts';
+import type { ContactOverview } from '@/types/content.ts';
+
+export interface Props {
+  heading?: string;
+  profilesHeading?: string;
+  cvHeading?: string;
+  methods: ResolvedContactMethods;
+  availability?: ContactOverview['availability'];
+  profileLinks: readonly ContactProfileLink[];
+  cv?: AuthoritativeCvConfig;
+  showCv?: boolean;
+}
+
+const {
+  heading = 'Contact Information',
+  profilesHeading = 'Professional & Academic Profiles',
+  cvHeading = 'Curriculum Vitae',
+  methods,
+  availability,
+  profileLinks,
+  cv,
+  showCv = true,
+} = Astro.props;
+
+const showAvailability = availability && availability.visible !== false;
+const hasDirectMethods = Boolean(methods.location || methods.phone);
+---
+
+<section
+  aria-labelledby="contact-info-heading"
+  class="pub-card flex flex-col gap-6 rounded-[var(--radius-lg)] p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-divider)] pb-3.5">
+    <h2
+      id="contact-info-heading"
+      class="m-0 font-sans text-lg font-semibold tracking-tight text-text-primary sm:text-xl"
+    >
+      {heading}
+    </h2>
+    {showAvailability && (
+      <Badge variant="success" size="sm" dot>
+        {availability.statusLabel}
+      </Badge>
+    )}
+  </div>
+
+  {showAvailability && (
+    <div class="flex flex-col gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-divider)] bg-[var(--color-panel-bg)] p-4">
+      <p class="m-0 text-sm leading-relaxed text-text-body">
+        {availability.summary}
+      </p>
+    </div>
+  )}
+
+  {hasDirectMethods && (
+    <div class="flex flex-col gap-3">
+      {methods.location && (
+        <ContactMethodCard
+          testId="location"
+          icon="pin"
+          label="Location"
+          value={methods.location}
+          sampleBadge={methods.locationIsDemo ? 'Sample Demo' : undefined}
+          sublabel="General geographic region — remote & collaborative worldwide."
+        />
+      )}
+
+      {methods.phone && (
+        <ContactMethodCard
+          testId="phone"
+          icon="phone"
+          label="Professional Phone"
+          value={methods.phone}
+          href={methods.phoneHref}
+        />
+      )}
+    </div>
+  )}
+
+  <ProfessionalLinks heading={profilesHeading} links={profileLinks} />
+
+  {showCv && cv && (
+    <div
+      data-contact-cv
+      class="flex flex-col gap-3 border-t border-[var(--color-divider)] pt-5"
+    >
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="m-0 font-sans text-base font-semibold tracking-tight text-text-primary">
+          {cvHeading}
+        </h3>
+        {(cv.version || cv.updatedLabel) && (
+          <span class="font-mono text-xs text-text-muted">
+            {[
+              cv.version ? `v${cv.version.replace(/^v/i, '')}` : undefined,
+              cv.updatedLabel ? `Updated ${cv.updatedLabel}` : undefined,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        )}
+      </div>
+
+      <div>
+        <a
+          href={cv.href}
+          download
+          class="focus-ring inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] px-4 py-2 font-sans text-sm font-semibold text-accent no-underline transition-colors hover:bg-accent hover:text-accent-fg"
+        >
+          <ContactIcon name="download" size="sm" />
+          <span>{cv.label}</span>
+          <span class="font-mono text-xs">(PDF)</span>
+        </a>
+      </div>
+    </div>
+  )}
+</section>

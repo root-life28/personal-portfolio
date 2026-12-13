@@ -10,7 +10,7 @@ describe('base document layout', () => {
       slots: { default: '<h1>Foundation test</h1>' },
     });
 
-    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<html lang="en" data-theme="dark">');
     expect(html).toMatch(/<main[^>]*>\s*<h1>Foundation test<\/h1>\s*<\/main>/);
     expect(html).toContain('width=device-width, initial-scale=1');
   });
@@ -21,7 +21,7 @@ describe('base document layout', () => {
       props: { title: '<script>alert("test")</script>' },
     });
 
-    expect(html).not.toContain('<script>');
+    expect(html).not.toContain('<script>alert("test")</script>');
     expect(html).toContain('&lt;script&gt;');
   });
 });

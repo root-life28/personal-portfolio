@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import citationLightIcon from '@/assets/icons/ui/citation-light.png';
+import citationIcon from '@/assets/icons/ui/citation.png';
+import copyLightIcon from '@/assets/icons/ui/copy-light.png';
+import copyIcon from '@/assets/icons/ui/copy.png';
+import documentLightIcon from '@/assets/icons/ui/document-light.png';
+import documentIcon from '@/assets/icons/ui/document.png';
+import externalLinkLightIcon from '@/assets/icons/ui/external-link-light.png';
+import externalLinkIcon from '@/assets/icons/ui/external-link.png';
+
+export type UiIconKind = 'citation' | 'document' | 'external-link' | 'copy';
+
+export interface Props {
+  kind: UiIconKind;
+  size?: number;
+  class?: string;
+}
+
+const { kind, size = 14, class: className = '' } = Astro.props;
+
+const MAP: Record<UiIconKind, { dark: ImageMetadata; light: ImageMetadata }> = {
+  citation: { dark: citationIcon, light: citationLightIcon },
+  document: { dark: documentIcon, light: documentLightIcon },
+  'external-link': { dark: externalLinkIcon, light: externalLinkLightIcon },
+  copy: { dark: copyIcon, light: copyLightIcon },
+};
+
+const pair = MAP[kind];
+---
+
+<Image
+  src={pair.dark}
+  alt=""
+  aria-hidden="true"
+  width={size}
+  height={size}
+  widths={[size, size * 2]}
+  sizes={`${size}px`}
+  format="webp"
+  loading="lazy"
+  decoding="async"
+  class:list={[
+    'theme-only-dark shrink-0 select-none object-contain',
+    className,
+  ]}
+/>
+<Image
+  src={pair.light}
+  alt=""
+  aria-hidden="true"
+  width={size}
+  height={size}
+  widths={[size, size * 2]}
+  sizes={`${size}px`}
+  format="webp"
+  loading="lazy"
+  decoding="async"
+  class:list={[
+    'theme-only-light shrink-0 select-none object-contain',
+    className,
+  ]}
+/>

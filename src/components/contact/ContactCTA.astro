@@ -1,0 +1,68 @@
+---
+import Button from '@/components/ui/Button.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import type { ContactProfileLink } from '@/lib/contact.ts';
+import type { ContactOverview } from '@/types/content.ts';
+
+export interface Props {
+  cta?: ContactOverview['cta'];
+  primaryProfileId?: string;
+  profileLinks: readonly ContactProfileLink[];
+}
+
+const { cta, primaryProfileId, profileLinks } = Astro.props;
+const primary = profileLinks.find(
+  (item) => item.record.id === primaryProfileId,
+);
+const secondary = profileLinks.find(
+  (item) => item.iconPlatform === 'github' && item !== primary,
+);
+---
+
+{cta && cta.visible !== false && primary && (
+  <section
+    aria-labelledby="contact-cta-heading"
+    data-contact-cta
+    class="pub-card pub-card-featured flex flex-col items-start justify-between gap-5 rounded-[var(--radius-lg)] p-6 sm:p-7 lg:flex-row lg:items-center"
+  >
+    <div class="flex max-w-2xl flex-col gap-1.5">
+      {cta.eyebrow && (
+        <p class="m-0 font-mono text-xs font-medium tracking-[0.16em] uppercase text-accent">
+          {cta.eyebrow}
+        </p>
+      )}
+      <h2
+        id="contact-cta-heading"
+        class="m-0 font-sans text-xl font-semibold tracking-tight text-[var(--color-text-strong)] sm:text-2xl"
+      >
+        {cta.heading}
+      </h2>
+      <p class="m-0 text-sm leading-relaxed text-text-body sm:text-[0.9375rem]">
+        {cta.description}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      {primary && (
+        <Button href={primary.record.url} variant="primary" size="md" external>
+          <span>{cta.primaryLabel ?? primary.record.label}</span>
+          <span aria-hidden="true">↗</span>
+        </Button>
+      )}
+
+      {secondary && (
+        <Button
+          href={secondary.record.url}
+          variant="secondary"
+          size="md"
+          external
+        >
+          {secondary.iconPlatform && (
+            <SocialIcon kind={secondary.iconPlatform} size={18} />
+          )}
+          <span>{secondary.record.label}</span>
+        </Button>
+      )}
+    </div>
+  </section>
+)}

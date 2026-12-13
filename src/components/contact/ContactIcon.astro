@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import briefcaseLight from '@/assets/icons/contact/briefcase-light.png';
+import briefcase from '@/assets/icons/contact/briefcase.png';
+import clockLight from '@/assets/icons/contact/clock-light.png';
+import clock from '@/assets/icons/contact/clock.png';
+import codeLight from '@/assets/icons/contact/code-light.png';
+import code from '@/assets/icons/contact/code.png';
+import downloadLight from '@/assets/icons/contact/download-light.png';
+import download from '@/assets/icons/contact/download.png';
+import flaskLight from '@/assets/icons/contact/flask-light.png';
+import flask from '@/assets/icons/contact/flask.png';
+import globeLight from '@/assets/icons/contact/globe-light.png';
+import globe from '@/assets/icons/contact/globe.png';
+import mailLight from '@/assets/icons/contact/mail-light.png';
+import mail from '@/assets/icons/contact/mail.png';
+import messageLight from '@/assets/icons/contact/message-light.png';
+import message from '@/assets/icons/contact/message.png';
+import phoneLight from '@/assets/icons/contact/phone-light.png';
+import phone from '@/assets/icons/contact/phone.png';
+import pinLight from '@/assets/icons/contact/pin-light.png';
+import pin from '@/assets/icons/contact/pin.png';
+import type { ContactIconMarker } from '@/types/content.ts';
+
+export interface Props {
+  name: ContactIconMarker;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { name, size = 'sm', class: className = '' } = Astro.props;
+
+const ICONS: Record<
+  ContactIconMarker,
+  { dark: ImageMetadata; light: ImageMetadata }
+> = {
+  briefcase: { dark: briefcase, light: briefcaseLight },
+  flask: { dark: flask, light: flaskLight },
+  code: { dark: code, light: codeLight },
+  message: { dark: message, light: messageLight },
+  mail: { dark: mail, light: mailLight },
+  pin: { dark: pin, light: pinLight },
+  phone: { dark: phone, light: phoneLight },
+  download: { dark: download, light: downloadLight },
+  globe: { dark: globe, light: globeLight },
+  clock: { dark: clock, light: clockLight },
+};
+
+const PX: Record<NonNullable<Props['size']>, number> = {
+  xs: 14,
+  sm: 18,
+  md: 20,
+  lg: 24,
+};
+
+const SIZE_CLASSES: Record<NonNullable<Props['size']>, string> = {
+  xs: 'h-3.5 w-3.5',
+  sm: 'h-[18px] w-[18px]',
+  md: 'h-5 w-5',
+  lg: 'h-6 w-6',
+};
+
+const pair = ICONS[name];
+const px = PX[size];
+---
+
+<Image
+  src={pair.dark}
+  alt=""
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="lazy"
+  decoding="async"
+  aria-hidden="true"
+  class:list={[
+    'theme-only-dark shrink-0 select-none object-contain',
+    SIZE_CLASSES[size],
+    className,
+  ]}
+/>
+<Image
+  src={pair.light}
+  alt=""
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="lazy"
+  decoding="async"
+  aria-hidden="true"
+  class:list={[
+    'theme-only-light shrink-0 select-none object-contain',
+    SIZE_CLASSES[size],
+    className,
+  ]}
+/>

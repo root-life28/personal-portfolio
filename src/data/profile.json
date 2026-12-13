@@ -1,7 +1,7 @@
 {
   "id": "profile:md-muzahidul-islam",
   "name": "Md Muzahidul Islam",
-  "headline": "Software Engineer · Independent Researcher",
+  "headline": "Software Engineer \u00b7 Independent Researcher",
   "bioSummary": "I am a software engineer and independent researcher focused on artificial intelligence, cybersecurity, and cloud computing.",
   "bioParagraphs": [
     "I am a software engineer and independent researcher focused on artificial intelligence, cybersecurity, and cloud computing.",
@@ -19,5 +19,46 @@
     "skill:interest-cloud-security-threat-detection",
     "skill:interest-interpretable-ml-security",
     "skill:interest-cloud-security-reliability-scalability"
+  ],
+  "homeSubtitle": "AI, Cybersecurity & Cloud Computing",
+  "aboutHeading": "A Software Engineer and Independent Researcher",
+  "focusAreas": [
+    {
+      "title": "AI for Security",
+      "description": "Threat & Anomaly Detection",
+      "icon": "shield"
+    },
+    {
+      "title": "Cloud Computing",
+      "description": "Scalable & Reliable Systems",
+      "icon": "layers"
+    },
+    {
+      "title": "Explainable AI",
+      "description": "Interpretable & Trustworthy",
+      "icon": "nodes"
+    },
+    {
+      "title": "System Performance",
+      "description": "Optimization & Scalability",
+      "icon": "bars"
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Engineering",
+      "description": "Secure and scalable systems.",
+      "marker": "code"
+    },
+    {
+      "title": "Research",
+      "description": "Applied and reproducible methods.",
+      "marker": "research"
+    },
+    {
+      "title": "Impact",
+      "description": "Security, reliability and performance.",
+      "marker": "cloud"
+    }
   ]
 }

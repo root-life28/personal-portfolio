@@ -5,7 +5,10 @@ import type {
   AwardRecord,
   CertificationRecord,
   CollectionRecordMap,
+  ContactOverview,
+  CredentialsOverview,
   EducationRecord,
+  ExperienceOverview,
   ExperienceRecord,
   ExperienceSkillsResult,
   JoinedDetailEntry,
@@ -14,6 +17,7 @@ import type {
   NarrativeRecordMap,
   Profile,
   ProjectRecord,
+  ProjectsOverview,
   ProjectStage,
   PublicationMetrics,
   PublicationRecord,
@@ -170,6 +174,30 @@ export function getPublicationMetrics(
   portfolio: ValidatedPortfolio,
 ): PublicationMetrics {
   return portfolio.dataset.publicationMetrics;
+}
+
+export function getProjectsOverview(
+  portfolio: ValidatedPortfolio,
+): ProjectsOverview {
+  return portfolio.dataset.projectsOverview;
+}
+
+export function getExperienceOverview(
+  portfolio: ValidatedPortfolio,
+): ExperienceOverview {
+  return portfolio.dataset.experienceOverview;
+}
+
+export function getCredentialsOverview(
+  portfolio: ValidatedPortfolio,
+): CredentialsOverview {
+  return portfolio.dataset.credentialsOverview;
+}
+
+export function getContactOverview(
+  portfolio: ValidatedPortfolio,
+): ContactOverview {
+  return portfolio.dataset.contactOverview;
 }
 
 /**
@@ -397,6 +425,36 @@ export function getPublicProjectsByStage(
   return getPublicProjects(portfolio).filter(
     (record) => record.stage === stage,
   );
+}
+
+export function getPublicProjectsByCategory(
+  portfolio: ValidatedPortfolio,
+  categoryId: string,
+): ProjectRecord[] {
+  return getPublicProjects(portfolio).filter(
+    (record) => record.categories?.includes(categoryId) === true,
+  );
+}
+
+/**
+ * Returns all featured public projects in deterministic order
+ * (explicit order asc -> applicable date desc -> immutable id asc).
+ */
+export function getFeaturedProjects(
+  portfolio: ValidatedPortfolio,
+): ProjectRecord[] {
+  return getFeaturedRecords(portfolio, 'projects');
+}
+
+/**
+ * Authoritative selector for the Homepage Engineering Projects summary card.
+ * Prioritizes the highest-ranked featured public project, falling back to the
+ * top public project so homepage and /projects/ stay strictly synchronized.
+ */
+export function getHomepageFeaturedProject(
+  portfolio: ValidatedPortfolio,
+): ProjectRecord | undefined {
+  return getFeaturedProjects(portfolio)[0] ?? getPublicProjects(portfolio)[0];
 }
 
 export function getPublicPublicationsByState(

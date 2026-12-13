@@ -65,7 +65,9 @@ describe('Homepage components (data-driven rendering and zero fabrication)', () 
 
   it('renders all 4 focus areas without SVG assets or client scripts', async () => {
     const container = await AstroContainer.create();
-    const html = await container.renderToString(FocusAreasStrip);
+    const html = await container.renderToString(FocusAreasStrip, {
+      props: { areas: loadPortfolioFromDisk().dataset.profile.focusAreas },
+    });
 
     expect(html).toContain('AI for Security');
     expect(html).toContain('Cloud Computing');

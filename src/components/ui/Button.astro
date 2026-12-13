@@ -23,7 +23,7 @@ const {
 
 const variantClasses: Record<NonNullable<Props['variant']>, string> = {
   primary:
-    'bg-accent text-accent-fg border border-accent font-semibold hover:bg-accent-hover hover:border-accent-hover active:bg-accent-active shadow-[0_0_24px_-8px_rgba(34,184,240,0.55)]',
+    'bg-accent text-accent-fg border border-accent font-semibold hover:bg-accent-hover hover:border-accent-hover active:bg-accent-active shadow-[var(--shadow-btn-primary)]',
   secondary:
     'bg-bg-surface text-text-primary border border-[var(--color-border-default)] font-medium hover:border-[var(--color-accent-border)] hover:bg-bg-surface-hover active:bg-bg-surface-elevated',
   ghost:

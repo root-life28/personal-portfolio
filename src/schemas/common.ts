@@ -233,7 +233,10 @@ export const publicEmailSchema = z
   .string()
   .trim()
   .refine(
-    (value) => EMAIL_PATTERN.test(value),
+    (value) =>
+      EMAIL_PATTERN.test(value) &&
+      !value.includes(':') &&
+      !/^mailto:/i.test(value),
     'Email must be a valid email address without mailto: prefix',
   );
 
@@ -267,7 +270,10 @@ export const labeledLinkSchema = z
 
 export const mediaAssetSchema = z
   .object({
-    src: localAssetPathSchema,
+    src: localAssetPathSchema.refine(
+      (value) => /\.(png|jpe?g|webp|avif)$/i.test(value),
+      'Image must be a local PNG, JPEG, WebP, or AVIF raster',
+    ),
     alt: nonEmptyStringSchema,
     caption: nonEmptyStringSchema.optional(),
     width: z.number().int().positive().optional(),

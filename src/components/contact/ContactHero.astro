@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import heroWaveFallbackLight from '@/assets/images/hero-wave-fallback-light.png';
+import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
+import Container from '@/components/ui/Container.astro';
+import type { ContactOverview } from '@/types/content.ts';
+
+export interface Props {
+  hero: ContactOverview['hero'];
+}
+
+const { hero } = Astro.props;
+---
+
+<section
+  aria-labelledby="contact-hero-heading"
+  class="relative overflow-hidden border-b border-[var(--color-divider)]"
+>
+  <!-- Static luminous dotted-wave backdrop (dark + light native rasters, zero SVG) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 right-0 w-full opacity-45 sm:w-[68%] sm:opacity-65 lg:w-[56%] lg:opacity-80"
+  >
+    <Image
+      src={heroWaveFallback}
+      alt=""
+      widths={[640, 960]}
+      sizes="(max-width: 768px) 100vw, 56vw"
+      format="webp"
+      loading="eager"
+      decoding="async"
+      class="theme-only-dark research-wave-mask h-full w-full object-cover object-right"
+    />
+    <Image
+      src={heroWaveFallbackLight}
+      alt=""
+      widths={[640, 960]}
+      sizes="(max-width: 768px) 100vw, 56vw"
+      format="webp"
+      loading="lazy"
+      decoding="async"
+      class="theme-only-light research-wave-mask h-full w-full object-cover object-right"
+    />
+  </div>
+
+  <Container size="wide" class="relative z-10 py-7 sm:py-9 lg:py-10">
+    <div class="max-w-2xl">
+      <p class="m-0 font-mono text-xs font-medium tracking-[0.18em] uppercase text-text-secondary">
+        {hero.eyebrow}
+      </p>
+
+      <h1
+        id="contact-hero-heading"
+        class="mt-2 mb-0 font-sans text-3xl font-bold tracking-[-0.025em] text-text-primary sm:text-4xl lg:text-[2.625rem] lg:leading-[1.12]"
+      >
+        {hero.heading}
+      </h1>
+
+      <p class="prose-measure mt-2.5 mb-0 text-sm leading-relaxed text-text-body sm:text-base">
+        {hero.description}
+      </p>
+    </div>
+  </Container>
+</section>

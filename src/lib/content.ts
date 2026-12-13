@@ -1,7 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  DEV_CONTACT_DEMO_CONFIG,
+  DEV_CREDENTIALS_DEMO_CONFIG,
+  DEV_EXPERIENCE_DEMO_CONFIG,
+  DEV_PROJECTS_DEMO_CONFIG,
+  isContactDemoModeEnabled,
+  isCredentialsDemoModeEnabled,
+  isDevRuntime,
+  isExperienceDemoModeEnabled,
+  isProjectsDemoModeEnabled,
+} from '../config/dev-demo.ts';
+import { contactDemoOverlaySchema } from '../schemas/index.ts';
 import { NARRATIVE_COLLECTIONS } from '../schemas/narratives.ts';
 import type {
+  ContactDemoOverlay,
   NarrativeCollection,
   RawNarrativeDocument,
   ValidatedPortfolio,
@@ -21,17 +34,49 @@ export interface LoadPortfolioOptions {
   contentDir?: string;
   assetRoot?: string;
   forbidFixtureMarkers?: boolean;
+  /**
+   * Development-only override: loads `src/data/projects.demo.json` and
+   * `src/content/projects-demo/*.md` instead of production `projects.json`.
+   * Strictly disallowed in production builds.
+   */
+  useDevProjectsDemo?: boolean;
+  /**
+   * Development-only override: loads `src/data/experience.demo.json` instead
+   * of production `experience.json`. Strictly disallowed in production builds.
+   */
+  useDevExperienceDemo?: boolean;
+  /**
+   * Development-only override: loads `src/data/{certifications,awards,memberships}.demo.json`
+   * instead of production credential files. Strictly disallowed in production builds.
+   */
+  useDevCredentialsDemo?: boolean;
 }
 
 const DEFAULT_DATA_DIR = path.resolve(process.cwd(), 'src/data');
 const DEFAULT_CONTENT_DIR = path.resolve(process.cwd(), 'src/content');
 const DEFAULT_ASSET_ROOT = path.resolve(process.cwd(), 'src/assets');
 
-function readJsonDataDirectory(dataDir: string): RawPortfolioInput {
+function readJsonDataDirectory(
+  dataDir: string,
+  useDevProjectsDemo = false,
+  useDevExperienceDemo = false,
+  useDevCredentialsDemo = false,
+): RawPortfolioInput {
   const raw: Partial<RawPortfolioInput> = {};
 
   for (const key of Object.keys(DATA_FILE_MAP) as DataKey[]) {
-    const fileName = DATA_FILE_MAP[key];
+    const fileName =
+      useDevProjectsDemo && key === 'projects'
+        ? DEV_PROJECTS_DEMO_CONFIG.demoDataFile
+        : useDevExperienceDemo && key === 'experience'
+          ? DEV_EXPERIENCE_DEMO_CONFIG.demoDataFile
+          : useDevCredentialsDemo && key === 'certifications'
+            ? DEV_CREDENTIALS_DEMO_CONFIG.certificationsDemoFile
+            : useDevCredentialsDemo && key === 'awards'
+              ? DEV_CREDENTIALS_DEMO_CONFIG.awardsDemoFile
+              : useDevCredentialsDemo && key === 'memberships'
+                ? DEV_CREDENTIALS_DEMO_CONFIG.membershipsDemoFile
+                : DATA_FILE_MAP[key];
     const fullPath = path.join(dataDir, fileName);
     if (!fs.existsSync(fullPath)) {
       throw new ContentValidationError([
@@ -50,11 +95,18 @@ function readJsonDataDirectory(dataDir: string): RawPortfolioInput {
   return raw as RawPortfolioInput;
 }
 
-function readMarkdownNarratives(contentDir: string): RawNarrativeDocument[] {
+function readMarkdownNarratives(
+  contentDir: string,
+  useDevProjectsDemo = false,
+): RawNarrativeDocument[] {
   const narratives: RawNarrativeDocument[] = [];
 
   for (const collection of NARRATIVE_COLLECTIONS) {
-    const collectionDir = path.join(contentDir, collection);
+    const dirName =
+      useDevProjectsDemo && collection === 'projects'
+        ? DEV_PROJECTS_DEMO_CONFIG.demoNarrativesSubdir
+        : collection;
+    const collectionDir = path.join(contentDir, dirName);
     if (!fs.existsSync(collectionDir)) continue;
 
     const entries = fs
@@ -64,7 +116,7 @@ function readMarkdownNarratives(contentDir: string): RawNarrativeDocument[] {
 
     for (const entry of entries) {
       const fullPath = path.join(collectionDir, entry.name);
-      const relativeFile = `${collection}/${entry.name}`;
+      const relativeFile = `${dirName}/${entry.name}`;
       const rawContent = fs.readFileSync(fullPath, 'utf8');
       const { frontmatter, body } = parseMarkdownFrontmatter(
         relativeFile,
@@ -83,6 +135,33 @@ function readMarkdownNarratives(contentDir: string): RawNarrativeDocument[] {
   return narratives;
 }
 
+export function isUsingDevProjectsDemo(dataDir = DEFAULT_DATA_DIR): boolean {
+  if (!isProjectsDemoModeEnabled()) return false;
+  const demoPath = path.join(dataDir, DEV_PROJECTS_DEMO_CONFIG.demoDataFile);
+  return fs.existsSync(demoPath);
+}
+
+export function isUsingDevExperienceDemo(dataDir = DEFAULT_DATA_DIR): boolean {
+  if (!isExperienceDemoModeEnabled()) return false;
+  const demoPath = path.join(dataDir, DEV_EXPERIENCE_DEMO_CONFIG.demoDataFile);
+  return fs.existsSync(demoPath);
+}
+
+export function isUsingDevCredentialsDemo(dataDir = DEFAULT_DATA_DIR): boolean {
+  if (!isCredentialsDemoModeEnabled()) return false;
+  return (
+    fs.existsSync(
+      path.join(dataDir, DEV_CREDENTIALS_DEMO_CONFIG.certificationsDemoFile),
+    ) &&
+    fs.existsSync(
+      path.join(dataDir, DEV_CREDENTIALS_DEMO_CONFIG.awardsDemoFile),
+    ) &&
+    fs.existsSync(
+      path.join(dataDir, DEV_CREDENTIALS_DEMO_CONFIG.membershipsDemoFile),
+    )
+  );
+}
+
 /**
  * Loads and validates all JSON datasets and Markdown narratives from disk.
  * Build-time only; never import this module in browser client bundles.
@@ -93,10 +172,32 @@ export function loadPortfolioFromDisk(
   const dataDir = options.dataDir ?? DEFAULT_DATA_DIR;
   const contentDir = options.contentDir ?? DEFAULT_CONTENT_DIR;
   const assetRoot = options.assetRoot ?? DEFAULT_ASSET_ROOT;
-  const forbidFixtureMarkers = options.forbidFixtureMarkers ?? true;
+  const useDevProjectsDemo = options.useDevProjectsDemo ?? false;
+  const useDevExperienceDemo = options.useDevExperienceDemo ?? false;
+  const useDevCredentialsDemo = options.useDevCredentialsDemo ?? false;
+  const usingAnyDevDemo =
+    useDevProjectsDemo || useDevExperienceDemo || useDevCredentialsDemo;
 
-  const rawData = readJsonDataDirectory(dataDir);
-  const rawNarratives = readMarkdownNarratives(contentDir);
+  if (
+    usingAnyDevDemo &&
+    ((import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD ===
+      true ||
+      process.env.NODE_ENV === 'production')
+  ) {
+    throw new Error(
+      'Development-only demo mode cannot be enabled in production builds.',
+    );
+  }
+
+  const forbidFixtureMarkers = options.forbidFixtureMarkers ?? !usingAnyDevDemo;
+
+  const rawData = readJsonDataDirectory(
+    dataDir,
+    useDevProjectsDemo,
+    useDevExperienceDemo,
+    useDevCredentialsDemo,
+  );
+  const rawNarratives = readMarkdownNarratives(contentDir, useDevProjectsDemo);
 
   return validatePortfolioDataset(rawData, rawNarratives, {
     assetRoot,
@@ -107,10 +208,63 @@ export function loadPortfolioFromDisk(
 let cachedPortfolio: ValidatedPortfolio | null = null;
 
 export function getPortfolio(): ValidatedPortfolio {
+  // Always read fresh in `astro dev` so JSON edits to demo or production data
+  // files take effect immediately on refresh without stale caching.
+  if (isDevRuntime()) {
+    return loadPortfolioFromDisk({
+      useDevProjectsDemo: isUsingDevProjectsDemo(),
+      useDevExperienceDemo: isUsingDevExperienceDemo(),
+      useDevCredentialsDemo: isUsingDevCredentialsDemo(),
+    });
+  }
+
   if (!cachedPortfolio) {
     cachedPortfolio = loadPortfolioFromDisk();
   }
   return cachedPortfolio;
+}
+
+export function isUsingDevContactDemo(dataDir = DEFAULT_DATA_DIR): boolean {
+  if (!isContactDemoModeEnabled()) return false;
+  return fs.existsSync(
+    path.join(dataDir, DEV_CONTACT_DEMO_CONFIG.demoDataFile),
+  );
+}
+
+/**
+ * Loads the strictly development-only contact demonstration overlay
+ * (`src/data/contact.demo.json`). Always returns `undefined` in production
+ * builds and throws if explicitly forced in a production environment.
+ */
+export function loadDevContactDemoOverlay(
+  options: { dataDir?: string; force?: boolean } = {},
+): ContactDemoOverlay | undefined {
+  const dataDir = options.dataDir ?? DEFAULT_DATA_DIR;
+  const force = options.force ?? false;
+
+  if (
+    force &&
+    ((import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD ===
+      true ||
+      process.env.NODE_ENV === 'production')
+  ) {
+    throw new Error(
+      'Development-only contact demo overlay cannot be enabled in production builds.',
+    );
+  }
+
+  if (!force && !isUsingDevContactDemo(dataDir)) {
+    return undefined;
+  }
+
+  const demoPath = path.join(dataDir, DEV_CONTACT_DEMO_CONFIG.demoDataFile);
+  if (!fs.existsSync(demoPath)) return undefined;
+
+  const raw = parseJsonText(
+    DEV_CONTACT_DEMO_CONFIG.demoDataFile,
+    fs.readFileSync(demoPath, 'utf8'),
+  );
+  return contactDemoOverlaySchema.parse(raw);
 }
 
 export function resetPortfolioCache(): void {

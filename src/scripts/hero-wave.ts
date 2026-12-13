@@ -1,3 +1,4 @@
+import { THEME_CHANGE_EVENT } from '../lib/theme.ts';
 import { HERO_WAVE_GRID, projectWavePoint } from '../lib/wave-geometry.ts';
 
 const MAX_DPR = 1.5;
@@ -5,12 +6,14 @@ const FRAME_INTERVAL_MS = 1000 / 30; // Cap at 30 fps for calm efficiency
 
 function initHeroWave(): void {
   const root = document.querySelector<HTMLElement>('[data-hero-wave]');
-  if (!root) return;
+  if (!root || root.dataset.waveInitialized === 'true') return;
 
   const canvas = root.querySelector<HTMLCanvasElement>('[data-wave-canvas]');
-  const fallback = root.querySelector<HTMLImageElement>('[data-wave-fallback]');
+  const fallbacks = Array.from(
+    root.querySelectorAll<HTMLImageElement>('[data-wave-fallback]'),
+  );
   const toggleBtn = root.querySelector<HTMLButtonElement>('[data-wave-toggle]');
-  if (!canvas || !fallback) return;
+  if (!canvas || fallbacks.length === 0) return;
 
   const prefersReducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -20,6 +23,8 @@ function initHeroWave(): void {
   if (prefersReducedMotion.matches) {
     return;
   }
+
+  root.dataset.waveInitialized = 'true';
 
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
@@ -44,11 +49,14 @@ function initHeroWave(): void {
 
   function renderFrame(): void {
     if (!ctx || width === 0 || height === 0) return;
+    const isLight = document.documentElement.dataset.theme === 'light';
     ctx.clearRect(0, 0, width, height);
 
     // Subtle coordinate background grid
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
+    ctx.strokeStyle = isLight
+      ? 'rgba(100, 116, 139, 0.085)'
+      : 'rgba(148, 163, 184, 0.045)';
     const step = Math.max(36, Math.round(width / 18));
     ctx.beginPath();
     for (let x = step; x < width; x += step) {
@@ -61,20 +69,24 @@ function initHeroWave(): void {
     }
     ctx.stroke();
 
-    // Restrained cyan axis lines & upper-left crosshair tick
+    // Restrained accent axis lines & upper-left crosshair tick
     const axisLeft = Math.round(width * 0.14) + 0.5;
     const axisTop = Math.round(height * 0.22) + 0.5;
     const axisBottom = Math.round(height * 0.85) + 0.5;
     const axisRight = Math.round(width * 0.92);
 
-    ctx.strokeStyle = 'rgba(34, 184, 240, 0.26)';
+    ctx.strokeStyle = isLight
+      ? 'rgba(3, 105, 161, 0.22)'
+      : 'rgba(34, 184, 240, 0.26)';
     ctx.beginPath();
     ctx.moveTo(axisLeft, axisTop);
     ctx.lineTo(axisLeft, axisBottom);
     ctx.lineTo(axisRight, axisBottom);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(56, 198, 250, 0.55)';
+    ctx.strokeStyle = isLight
+      ? 'rgba(2, 132, 199, 0.55)'
+      : 'rgba(56, 198, 250, 0.55)';
     ctx.beginPath();
     ctx.moveTo(axisLeft - 7, axisTop);
     ctx.lineTo(axisLeft + 7, axisTop);
@@ -91,9 +103,15 @@ function initHeroWave(): void {
       height * 0.42,
       width * 0.2,
     );
-    glow1.addColorStop(0, 'rgba(34, 184, 240, 0.32)');
-    glow1.addColorStop(0.5, 'rgba(14, 165, 233, 0.12)');
-    glow1.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    if (isLight) {
+      glow1.addColorStop(0, 'rgba(14, 165, 233, 0.14)');
+      glow1.addColorStop(0.5, 'rgba(3, 105, 161, 0.06)');
+      glow1.addColorStop(1, 'rgba(3, 105, 161, 0)');
+    } else {
+      glow1.addColorStop(0, 'rgba(34, 184, 240, 0.32)');
+      glow1.addColorStop(0.5, 'rgba(14, 165, 233, 0.12)');
+      glow1.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    }
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, width, height);
 
@@ -105,9 +123,15 @@ function initHeroWave(): void {
       height * 0.5,
       width * 0.18,
     );
-    glow2.addColorStop(0, 'rgba(56, 198, 250, 0.26)');
-    glow2.addColorStop(0.5, 'rgba(34, 184, 240, 0.1)');
-    glow2.addColorStop(1, 'rgba(34, 184, 240, 0)');
+    if (isLight) {
+      glow2.addColorStop(0, 'rgba(2, 132, 199, 0.11)');
+      glow2.addColorStop(0.5, 'rgba(14, 165, 233, 0.05)');
+      glow2.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    } else {
+      glow2.addColorStop(0, 'rgba(56, 198, 250, 0.26)');
+      glow2.addColorStop(0.5, 'rgba(34, 184, 240, 0.1)');
+      glow2.addColorStop(1, 'rgba(34, 184, 240, 0)');
+    }
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, width, height);
 
@@ -123,7 +147,16 @@ function initHeroWave(): void {
           HERO_WAVE_GRID,
         );
         if (dot.alpha < 0.03) continue;
-        ctx.fillStyle = `rgba(${dot.r}, ${dot.g}, ${dot.b}, ${dot.alpha.toFixed(3)})`;
+        if (isLight) {
+          const t = Math.max(0, Math.min(1, dot.intensity));
+          const r = Math.round(14 - t * 11);
+          const g = Math.round(138 - t * 48);
+          const b = Math.round(212 - t * 48);
+          const a = Math.min(0.92, dot.alpha * 0.92);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+        } else {
+          ctx.fillStyle = `rgba(${dot.r}, ${dot.g}, ${dot.b}, ${dot.alpha.toFixed(3)})`;
+        }
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -175,7 +208,7 @@ function initHeroWave(): void {
   resize();
   renderFrame();
   canvas.dataset.ready = 'true';
-  fallback.dataset.canvasActive = 'true';
+  for (const fb of fallbacks) fb.dataset.canvasActive = 'true';
 
   if (toggleBtn) {
     toggleBtn.hidden = false;
@@ -216,9 +249,13 @@ function initHeroWave(): void {
     if (event.matches) {
       stop();
       canvas.dataset.ready = 'false';
-      fallback.dataset.canvasActive = 'false';
+      for (const fb of fallbacks) fb.dataset.canvasActive = 'false';
       if (toggleBtn) toggleBtn.hidden = true;
     }
+  });
+
+  window.addEventListener(THEME_CHANGE_EVENT, () => {
+    renderFrame();
   });
 
   start();

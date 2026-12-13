@@ -1,0 +1,36 @@
+---
+import ProjectCard, {
+  type ProjectCardViewItem,
+} from '@/components/projects/ProjectCard.astro';
+
+export interface Props {
+  items: readonly ProjectCardViewItem[];
+  heading?: string;
+}
+
+const { items, heading = 'More Projects' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section
+    data-projects-grid-section
+    aria-labelledby="projects-grid-heading"
+    class="flex flex-col gap-4"
+  >
+    <h2
+      id="projects-grid-heading"
+      class="m-0 font-sans text-xl font-semibold tracking-tight text-text-primary"
+    >
+      {heading}
+    </h2>
+
+    <ol
+      data-projects-grid
+      class="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {items.map((item) => (
+        <ProjectCard item={item} />
+      ))}
+    </ol>
+  </section>
+)}

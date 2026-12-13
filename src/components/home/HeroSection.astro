@@ -22,7 +22,7 @@ const projectsHref = internalRoute('/projects/', site.basePath);
 >
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(52rem_30rem_at_76%_46%,rgba(34,184,240,0.09)_0%,transparent_72%),linear-gradient(180deg,rgba(11,15,23,0.45)_0%,rgba(11,15,23,0.15)_45%,rgba(11,15,23,0.88)_100%)]"
+    class="hero-scrim-about pointer-events-none absolute inset-0"
   ></div>
 
   <Container size="wide" class="relative py-12 sm:py-16 lg:py-20">
@@ -43,7 +43,7 @@ const projectsHref = internalRoute('/projects/', site.basePath);
         </h1>
 
         <p class="m-0 font-sans text-xl leading-snug font-normal text-text-primary/90 sm:text-[1.625rem]">
-          AI, Cybersecurity &amp; Cloud Computing
+          {profile.homeSubtitle}
         </p>
 
         {profile.bioSummary && (

@@ -147,7 +147,7 @@ describe('production dataset integrity and build isolation', () => {
 
     // Phase 5D: 11 verified publications + dated Google Scholar metrics snapshot.
     const publications = getPublicPublicationsByRelevance(portfolio);
-    expect(publications).toHaveLength(11);
+    expect(publications).toHaveLength(10);
     expect(publications[0]?.id).toBe(
       'publication:memory-forensics-malware-awv-ecc-2025',
     );
@@ -158,7 +158,7 @@ describe('production dataset integrity and build isolation', () => {
     ).toHaveLength(8);
     expect(
       publications.filter((p) => p.citationCount === undefined),
-    ).toHaveLength(3);
+    ).toHaveLength(2);
 
     const metrics = getPublicationMetrics(portfolio);
     expect(metrics.publicationCount).toBe(11);
@@ -215,8 +215,8 @@ describe('production dataset integrity and build isolation', () => {
         expect(content).not.toMatch(/\bEB-2\b|\bNIW\b|\bUSCIS\b/i);
       }
     }
-    // Only lightweight progressive enhancement JS (hero Canvas + publications filter) is permitted.
-    expect(jsFiles).toBeLessThanOrEqual(2);
+    // Only lightweight progressive enhancement JS (theme toggle + hero Canvas + page filters) is permitted.
+    expect(jsFiles).toBeLessThanOrEqual(6);
     expect(totalJsGzip).toBeLessThanOrEqual(10_000);
   });
 });

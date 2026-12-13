@@ -1,0 +1,157 @@
+[
+  {
+    "id": "experience:demo-senior-cloud-security-engineer",
+    "slug": "demo-senior-cloud-security-engineer",
+    "organization": "Northstar Cloud Systems",
+    "role": "Senior Software Engineer — Cloud Security",
+    "location": "Austin, Texas, USA",
+    "startDate": "2025-01",
+    "current": true,
+    "roleType": "full-time",
+    "summary": "Architected cloud-native telemetry and explainable anomaly detection pipelines for multi-tenant SaaS workloads, focusing on low-latency threat visibility and resilient distributed infrastructure.",
+    "responsibilities": [
+      "Designed and maintained real-time security telemetry ingestion services across containerized AWS workloads.",
+      "Built interpretable anomaly scoring workflows integrating Python ML microservices with streaming alert pipelines.",
+      "Implemented zero-trust service authentication, automated IAM policy checks, and immutable deployment guardrails.",
+      "Partnered with platform and security analysts to tune alert triage workflows and reduce operational noise.",
+      "Led code reviews, threat-modeling sessions, and production readiness checklists across core backend teams."
+    ],
+    "achievements": [
+      "Unified fragmented application and infrastructure telemetry into a single schema-validated observability pipeline.",
+      "Improved alert investigation clarity by surfacing structured feature-attribution summaries alongside security events.",
+      "Reduced manual deployment verification overhead through reproducible CI/CD security and configuration gates.",
+      "Strengthened cross-region service resilience under peak traffic bursts with deterministic health-check failover."
+    ],
+    "technologies": [
+      "Python",
+      "AWS",
+      "Kubernetes",
+      "TypeScript",
+      "Docker",
+      "Security Telemetry"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "experience:demo-software-engineer-systems",
+    "slug": "demo-software-engineer-systems",
+    "organization": "Veritas Cyber Labs",
+    "role": "Software Engineer",
+    "location": "Berlin, Germany",
+    "startDate": "2023-07",
+    "endDate": "2024-12",
+    "roleType": "full-time",
+    "summary": "Developed and maintained scalable, secure, and data-driven software systems, including payment gateway integrations, vendor management platforms, and cloud analytics pipelines.",
+    "responsibilities": [
+      "Designed and implemented backend services and external system integrations for payment and vendor management.",
+      "Built and maintained cloud-based infrastructure on AWS with automated backup, monitoring, and access controls.",
+      "Developed structured ETL and reporting pipelines supporting business intelligence and audit workflows.",
+      "Collaborated with cross-functional product and QA teams to ship reliable end-to-end production releases."
+    ],
+    "achievements": [
+      "Delivered production-grade platform capabilities that strengthened operational reliability and auditability.",
+      "Automated payment reconciliation and vendor onboarding workflows, lowering manual processing effort.",
+      "Optimized cloud compute utilization and database query paths for predictable high-concurrency performance."
+    ],
+    "technologies": [
+      "C++",
+      "Python",
+      "AWS",
+      "PostgreSQL",
+      "ETL/BI",
+      "Microservices"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "experience:demo-backend-ml-engineer",
+    "slug": "demo-backend-ml-engineer",
+    "organization": "Helios Data Platforms",
+    "role": "Backend & Applied ML Engineer",
+    "location": "Toronto, Canada (Remote)",
+    "startDate": "2022-03",
+    "endDate": "2023-06",
+    "roleType": "full-time",
+    "summary": "Engineered high-throughput API services and applied machine learning evaluation tooling for automated document classification and operational anomaly monitoring.",
+    "responsibilities": [
+      "Built asynchronous REST and worker APIs using FastAPI and Redis for batch and streaming inference jobs.",
+      "Implemented deterministic data preprocessing, feature extraction, and reproducible model evaluation harnesses.",
+      "Containerized inference services with Docker and established automated integration testing across release branches.",
+      "Instrumented latency, throughput, and error-budget telemetry dashboards for backend service owners."
+    ],
+    "achievements": [
+      "Standardized model packaging and validation pipelines, enabling repeatable cross-environment deployments.",
+      "Eliminated ingestion bottlenecks in high-volume document queues through batched worker scheduling.",
+      "Expanded automated regression coverage across critical preprocessing and scoring API endpoints.",
+      "Delivered reusable data-contract validation utilities adopted across three internal engineering squads."
+    ],
+    "technologies": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "Docker",
+      "Redis",
+      "System Design"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "experience:demo-software-developer",
+    "slug": "demo-software-developer",
+    "organization": "Meridian Web Technologies",
+    "role": "Software Engineer",
+    "location": "Dhaka, Bangladesh",
+    "startDate": "2020-08",
+    "endDate": "2022-02",
+    "roleType": "full-time",
+    "summary": "Worked on full-stack web application development, backend API design, and automated testing, contributing to the end-to-end delivery of maintainable client platforms.",
+    "responsibilities": [
+      "Developed and maintained responsive full-stack web applications and modular client interfaces.",
+      "Designed relational schemas, SQL queries, and RESTful backend APIs for data processing and reporting.",
+      "Implemented automated monitoring checks, logging conventions, and deployment scripts for staging environments.",
+      "Maintained high code quality through peer reviews, unit testing, and clean architectural documentation."
+    ],
+    "achievements": [
+      "Delivered multiple customer-facing product releases on schedule with strong post-release stability.",
+      "Improved page responsiveness and API query latency across data-heavy reporting views.",
+      "Contributed reusable TypeScript and UI component libraries that accelerated new feature delivery."
+    ],
+    "technologies": [
+      "C++",
+      "Python",
+      "TypeScript",
+      "SQL",
+      "REST APIs",
+      "Docker"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  }
+]

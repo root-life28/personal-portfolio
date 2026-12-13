@@ -1,0 +1,14 @@
+{
+  "id": "overview:experience",
+  "hero": {
+    "eyebrow": "PROFESSIONAL EXPERIENCE",
+    "heading": "Work Experience",
+    "description": "SYNTHETIC_FIXTURE Building secure, scalable, and data-driven software systems."
+  },
+  "sidebarHeading": "At a Glance",
+  "coreAreasHeading": "Core Areas",
+  "emptyState": {
+    "heading": "Work Experience — Coming Soon",
+    "description": "SYNTHETIC_FIXTURE Verified roles will appear here."
+  }
+}

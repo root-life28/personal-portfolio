@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadPortfolioFromDisk } from '../src/lib/content.ts';
+import { getSitemapUrls } from '../src/lib/sitemap.ts';
 
 /**
  * Post-build static output integrity & internal link/asset verifier.
@@ -61,6 +63,51 @@ function main(): void {
   const allFiles = walkFiles(DIST_DIR);
   const htmlFiles = allFiles.filter((file) => file.endsWith('.html'));
 
+  const portfolio = loadPortfolioFromDisk();
+  const hiddenTitles = portfolio.dataset.publications
+    .filter(
+      (record) =>
+        record.status !== 'published' || record.visibility !== 'public',
+    )
+    .map((record) => record.title);
+  for (const file of allFiles.filter((file) =>
+    /\.(html|js|json|xml|txt|css)$/.test(file),
+  )) {
+    const content = fs.readFileSync(file, 'utf8');
+    if (
+      /mailto:|data-copy-email|contact-copy|example\.invalid|SYNTHETIC_FIXTURE|(?:project|experience|certification|award|membership):demo-/i.test(
+        content,
+      )
+    )
+      errors.push(
+        `${path.relative(DIST_DIR, file)}: privacy or demonstration leak`,
+      );
+    if (hiddenTitles.some((title) => content.includes(title)))
+      errors.push(
+        `${path.relative(DIST_DIR, file)}: unpublished publication leaked`,
+      );
+  }
+  const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
+  const sitemap = fs.existsSync(sitemapPath)
+    ? fs.readFileSync(sitemapPath, 'utf8')
+    : '';
+  const actualUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => match[1])
+    .sort();
+  if (
+    JSON.stringify(actualUrls) !==
+    JSON.stringify(getSitemapUrls(portfolio).sort())
+  )
+    errors.push('Sitemap must exactly match public canonical routes');
+  const robotsPath = path.join(DIST_DIR, 'robots.txt');
+  if (
+    !fs.existsSync(robotsPath) ||
+    !fs
+      .readFileSync(robotsPath, 'utf8')
+      .includes(`${EXPECTED_ORIGIN}/sitemap.xml`)
+  )
+    errors.push('Missing or incorrect robots sitemap declaration');
+
   // 1. Custom domain CNAME verification
   const cnamePath = path.join(DIST_DIR, 'CNAME');
   if (!fs.existsSync(cnamePath)) {
@@ -90,9 +137,21 @@ function main(): void {
     );
   }
 
-  // 4. Development-only showcase must never appear in dist/
+  // 4. Development-only showcase & demo project routes must never appear in dist/
   if (fs.existsSync(path.join(DIST_DIR, 'design-system'))) {
     errors.push('Development-only /design-system/ leaked into dist/');
+  }
+  const distProjectsDir = path.join(DIST_DIR, 'projects');
+  if (fs.existsSync(distProjectsDir)) {
+    for (const entry of fs.readdirSync(distProjectsDir, {
+      withFileTypes: true,
+    })) {
+      if (entry.isDirectory() && entry.name.startsWith('demo-')) {
+        errors.push(
+          `Development-only demo route /projects/${entry.name}/ leaked into dist/`,
+        );
+      }
+    }
   }
 
   // 5. Inspect every HTML page for broken internal links/assets, canonicals, and prohibited strings
@@ -111,6 +170,18 @@ function main(): void {
     if (html.includes('TEMPORARY ROUTE SHELL')) {
       errors.push(`${relFile}: contains "TEMPORARY ROUTE SHELL" placeholder`);
     }
+    if (
+      html.includes('LOCAL DEMO DATA') ||
+      html.includes('ILLUSTRATIVE DEMO') ||
+      html.includes('project:demo-') ||
+      html.includes('experience:demo-') ||
+      html.includes('Northstar Cloud Systems') ||
+      html.includes('Veritas Cyber Labs') ||
+      html.includes('Helios Data Platforms') ||
+      html.includes('Meridian Web Technologies')
+    ) {
+      errors.push(`${relFile}: contains development-only demo content`);
+    }
     if (/\b(?:EB-2|NIW|USCIS)\b/i.test(html)) {
       errors.push(`${relFile}: contains prohibited immigration terminology`);
     }
@@ -121,6 +192,10 @@ function main(): void {
       errors.push(`${relFile}: contains dummy href="#" placeholder`);
     }
 
+    for (const tag of ['og:title', 'og:description', 'twitter:card']) {
+      if (!html.includes(`="${tag}"`))
+        errors.push(`${relFile}: missing ${tag}`);
+    }
     // Verify canonical URL on every page except 404.html
     if (relFile !== '404.html') {
       const canonicalMatch = canonicalPattern.exec(html);

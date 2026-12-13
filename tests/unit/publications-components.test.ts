@@ -16,7 +16,12 @@ describe('Publications components and bibliographic helpers', () => {
     const metrics = getPublicationMetrics(portfolio);
     const container = await AstroContainer.create();
     const html = await container.renderToString(PublicationsHero, {
-      props: { metrics },
+      props: {
+        metrics,
+        scholarUrl: portfolio.dataset.social.find(
+          (record) => record.id === 'social:google-scholar',
+        )?.url,
+      },
     });
 
     expect(html).toContain('Research Publications');

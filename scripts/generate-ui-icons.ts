@@ -121,7 +121,9 @@ function renderIcon(
 /**
  * 1. Recognizable academic citation double-quote mark (❝) in electric cyan.
  */
-function renderCitationIcon(): Buffer {
+function renderCitationIcon(
+  color: [number, number, number] = [56, 189, 248],
+): Buffer {
   const quoteMark = (x: number, y: number, ox: number): boolean => {
     // Crisp Lucide-style opening quotation mark: rounded lower square + clean curved upper stem
     const lowerBox = sdRoundedBox(x, y, ox + 3.4, 15.2, 3.0, 3.0, 1.35) <= 0;
@@ -132,7 +134,7 @@ function renderCitationIcon(): Buffer {
     return lowerBox || stem;
   };
   return renderIcon(
-    [56, 189, 248],
+    color,
     (x, y) => quoteMark(x, y, 2.2) || quoteMark(x, y, 12.6),
   );
 }
@@ -140,8 +142,10 @@ function renderCitationIcon(): Buffer {
 /**
  * 2. Recognizable folded-corner document icon for DOI lines in crisp slate-blue.
  */
-function renderDocumentIcon(): Buffer {
-  return renderIcon([148, 163, 184], (x, y) => {
+function renderDocumentIcon(
+  color: [number, number, number] = [148, 163, 184],
+): Buffer {
+  return renderIcon(color, (x, y) => {
     const stroke = 1.05;
     // Outer page outline (4.5..19.5, 2.5..21.5) with top-right fold corner (14.5,2.5 -> 19.5,7.5)
     const left = sdSegment(x, y, 5, 3, 5, 21) <= stroke;
@@ -163,8 +167,10 @@ function renderDocumentIcon(): Buffer {
 /**
  * 3. Recognizable external-link open-box + diagonal arrow icon in electric cyan.
  */
-function renderExternalLinkIcon(): Buffer {
-  return renderIcon([34, 184, 240], (x, y) => {
+function renderExternalLinkIcon(
+  color: [number, number, number] = [34, 184, 240],
+): Buffer {
+  return renderIcon(color, (x, y) => {
     const stroke = 1.15;
     // Open box on left/bottom/partial-top/partial-right
     const left = sdSegment(x, y, 4.5, 6.5, 4.5, 19.5) <= stroke;
@@ -182,8 +188,10 @@ function renderExternalLinkIcon(): Buffer {
 /**
  * 4. Recognizable overlapping dual-sheet clipboard/copy icon in crisp slate-white.
  */
-function renderCopyIcon(): Buffer {
-  return renderIcon([203, 213, 225], (x, y) => {
+function renderCopyIcon(
+  color: [number, number, number] = [203, 213, 225],
+): Buffer {
+  return renderIcon(color, (x, y) => {
     const stroke = 1.05;
     // Front rounded sheet (9..20, 8..20.5)
     const frontSdf = sdRoundedBox(x, y, 14.5, 14.25, 5.5, 6.25, 1.8);
@@ -197,11 +205,17 @@ function renderCopyIcon(): Buffer {
 
 function main(): void {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const lightAccent: [number, number, number] = [3, 105, 161]; // #0369A1
+  const lightSlate: [number, number, number] = [51, 65, 85]; // #334155
   const icons: Record<string, Buffer> = {
     'citation.png': renderCitationIcon(),
+    'citation-light.png': renderCitationIcon(lightAccent),
     'document.png': renderDocumentIcon(),
+    'document-light.png': renderDocumentIcon(lightSlate),
     'external-link.png': renderExternalLinkIcon(),
+    'external-link-light.png': renderExternalLinkIcon(lightAccent),
     'copy.png': renderCopyIcon(),
+    'copy-light.png': renderCopyIcon(lightSlate),
   };
   for (const [name, buf] of Object.entries(icons)) {
     const outPath = path.join(OUTPUT_DIR, name);

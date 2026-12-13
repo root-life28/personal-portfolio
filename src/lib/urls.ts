@@ -98,7 +98,12 @@ export function assetUrl(assetPath: string, basePath: string = '/'): string {
 }
 
 export function canonicalUrl(route: string, site: SiteConfig): string {
-  const path = internalRoute(route, site.basePath);
+  const base = normalizeBasePath(site.basePath);
+  const relativeRoute =
+    base !== '/' && route.startsWith(base)
+      ? `/${route.slice(base.length)}`
+      : route;
+  const path = internalRoute(relativeRoute, base);
   return `${site.canonicalOrigin}${path}`;
 }
 

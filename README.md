@@ -1,6 +1,8 @@
 # Professional and Research Portfolio
 
-A static Astro foundation, validated JSON/Markdown content architecture, midnight-dark design system, shared responsive layout shell (sticky `Header`, 8-route navigation, 4-column `Footer`), and production Homepage (`/`) for Md Muzahidul Islam's professional and research portfolio. The remaining 7 routes currently render minimal temporary route shells; a development-only design-system showcase is available locally at `/design-system/` during `npm run dev` and automatically excluded from production `dist/`. Remaining individual production pages, CI workflows, and deployment belong to subsequent approved phases.
+The current `v0.2.0-preview` candidate implements all eight main pages, a custom 404, dark/light themes, validated JSON content, Markdown detail routes, and static SEO metadata. Projects, employment, and credentials use professional empty states until owner-confirmed records are supplied. Contact is LinkedIn-first; public email actions are disabled. Local fictional demos are excluded from production.
+
+Release status: local validation in progress; production push/deployment requires a new SEC-001 exception. See [release notes](docs/V0.2.0_PREVIEW_RELEASE.md).
 
 ## Prerequisites
 
@@ -20,7 +22,7 @@ npm run dev
 
 Playwright installs a version-matched local browser cache, not a system browser. Where the default user cache is unavailable, set `PLAYWRIGHT_BROWSERS_PATH` to a writable cache directory for both installation and testing. npm likewise supports `--cache /path/to/writable/cache`.
 
-Astro prints the local development URL. Configuration uses static output, directory-style routes, and a trailing slash. No production domain or repository-specific base path is configured.
+Astro prints the local development URL. Configuration uses static output, directory-style routes, and a trailing slash. Production uses `https://muzahidul.xyz`, base `/`, and `public/CNAME`.
 
 The preview script uses Astro's `--ignore-lock` option to run in the foreground even in an agent environment, so Playwright can own and stop the server process. Stop manual preview with Ctrl-C. In a restricted environment, `ASTRO_TELEMETRY_DISABLED=1` avoids Astro trying to create preferences outside the workspace.
 
@@ -54,10 +56,12 @@ npm run preview -- --host 127.0.0.1 --port 4321
 
 The generated `dist/` consists only of static assets and can be served by an ordinary static file host. Astro preview is a local verification tool, not a required production backend. Build artifacts, dependencies, caches, test reports, and local environment files are ignored by Git.
 
-The development layout emits `noindex, nofollow`. Remove that temporary directive only when implementing approved production metadata. The original Phase 0 documents are excluded from blanket Prettier rewrites to preserve their reviewed formatting; maintain their formatting when making targeted updates.
+The production layout emits canonical and social metadata; the development showcase and custom 404 are not indexed. The original Phase 0 documents are excluded from blanket Prettier rewrites to preserve their reviewed formatting; maintain their formatting when making targeted updates.
 
 ## Documentation and status
 
-Read [AGENTS.md](AGENTS.md), the [roadmap](docs/DEVELOPMENT_ROADMAP.md), the [design system](docs/DESIGN_SYSTEM.md), and the [content management guide](docs/CONTENT_MANAGEMENT.md) before changing scope or content. The [decision register](docs/DECISIONS.md) records dependency, typography, layout, visualization, and schema contract choices. Phase 5A (Homepage) is complete locally; Phase 5B (About page) requires separate explicit approval.
+Read [AGENTS.md](AGENTS.md), the [roadmap](docs/DEVELOPMENT_ROADMAP.md), the [design system](docs/DESIGN_SYSTEM.md), and the [content management guide](docs/CONTENT_MANAGEMENT.md) before changing scope or content. The [decision register](docs/DECISIONS.md) records dependency, typography, layout, visualization, and schema contract choices. All eight pages are implemented locally. The existing CI and deployment workflows validate the exact checked-out revision; the deployment job and GitHub environment restrict production to `main`.
 
-See the [Phase 1](docs/PHASE_1_REPORT.md), [Phase 2](docs/PHASE_2_REPORT.md), [Phase 3](docs/PHASE_3_REPORT.md), [Phase 4](docs/PHASE_4_REPORT.md), [Phase 5A](docs/PHASE_5A_REPORT.md) reports and [security exception register](docs/SECURITY_EXCEPTIONS.md) for executed checks, build measurements, and `SEC-001` (three underlying moderate advisories affecting four dependency nodes in the SVG optimizer chain, temporarily accepted for Phase 1–5A local development only — not production deployment approval). The current codebase does not include SVG assets or untrusted content; the findings still require mandatory reassessment before future SVG/asset work, dependency changes, external content ingestion, or production release.
+Content maintenance: edit validated JSON in `src/data/` and optional narratives in `src/content/`. Store raster media relative to `src/assets/` and public CV PDFs relative to `public/`. Keep sensitive documents out of Git. The publication with unresolved authorship remains draft. Historical phase reports describe their original verification runs, not the current release gate.
+
+`SEC-001` remains unresolved. The prior exception covered only `v0.1.0-preview`; it does not authorize this candidate. See the [security register](docs/SECURITY_EXCEPTIONS.md).

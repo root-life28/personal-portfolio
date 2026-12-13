@@ -11,7 +11,7 @@ const site = getSiteConfig(portfolio);
 ---
 
 <PortfolioLayout
-  title="Page Not Found — Md Muzahidul Islam"
+  title={site.titleTemplate.replace('%s', 'Page Not Found')}
   description="The requested page could not be found."
   robots="noindex, nofollow"
   noCanonical={true}
@@ -37,7 +37,7 @@ const site = getSiteConfig(portfolio);
         >
           Page Not Found
         </h1>
-        <p class="prose-measure m-0 text-base leading-relaxed text-[#CBD5E1]">
+        <p class="prose-measure m-0 text-base leading-relaxed text-text-body">
           The requested URL does not match a published page on this portfolio.
         </p>
       </div>

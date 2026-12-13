@@ -1,0 +1,61 @@
+---
+import type { ExperienceTimelineViewItem } from '@/components/experience/ExperienceCard.astro';
+import ExperienceEmptyState from '@/components/experience/ExperienceEmptyState.astro';
+import ExperienceHero from '@/components/experience/ExperienceHero.astro';
+import ExperienceSidebar from '@/components/experience/ExperienceSidebar.astro';
+import ExperienceTimeline from '@/components/experience/ExperienceTimeline.astro';
+import Container from '@/components/ui/Container.astro';
+import {
+  formatExperiencePeriod,
+  getExperienceOverview,
+  getExperienceStats,
+  getExperienceTechnologies,
+  getPublicExperience,
+} from '@/lib/index.ts';
+import type { ValidatedPortfolio } from '@/types/content.ts';
+
+export interface Props {
+  portfolio: ValidatedPortfolio;
+  basePath: string;
+  referenceDate?: Date;
+}
+
+const { portfolio, basePath, referenceDate } = Astro.props;
+
+const overview = getExperienceOverview(portfolio);
+const publicExperience = getPublicExperience(portfolio);
+const hasExperience = publicExperience.length > 0;
+
+const stats = hasExperience
+  ? getExperienceStats(portfolio, publicExperience, referenceDate)
+  : undefined;
+
+const timelineItems: ExperienceTimelineViewItem[] = publicExperience.map(
+  (record) => ({
+    record,
+    periodLabel: formatExperiencePeriod(record),
+    technologies: getExperienceTechnologies(portfolio, record),
+  }),
+);
+---
+
+<ExperienceHero hero={overview.hero} />
+
+<Container size="wide" class="py-7 sm:py-9 lg:py-10">
+  {hasExperience && stats ? (
+    <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[296px_minmax(0,1fr)] xl:gap-9">
+      <ExperienceSidebar
+        stats={stats}
+        heading={overview.sidebarHeading}
+        coreAreasHeading={overview.coreAreasHeading}
+      />
+      <ExperienceTimeline items={timelineItems} />
+    </div>
+  ) : (
+    <ExperienceEmptyState
+      heading={overview.emptyState?.heading}
+      description={overview.emptyState?.description}
+      basePath={basePath}
+    />
+  )}
+</Container>

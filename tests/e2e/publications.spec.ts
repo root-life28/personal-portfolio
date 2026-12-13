@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const RESPONSIVE_WIDTHS = [320, 390, 768, 1280, 1440, 1920] as const;
 
-test('renders Publications page with metrics, 11 cards in relevance order, working search/filters/sort/reset, active nav, and zero SVG/errors', async ({
+test('renders Publications page with metrics, 10 cards in relevance order, working search/filters/sort/reset, active nav, and zero SVG/errors', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -33,21 +33,21 @@ test('renders Publications page with metrics, 11 cards in relevance order, worki
   expect(mainText).not.toContain('TEMPORARY ROUTE SHELL');
   expect(mainText).not.toMatch(/\bEB-2\b|\bNIW\b|\bUSCIS\b/i);
 
-  // All 11 cards rendered, with Memory Forensics Malware Detection first in default Relevance sort
+  // All 10 cards rendered, with Memory Forensics Malware Detection first in default Relevance sort
   const items = page.locator('[data-publication-item]:visible');
-  await expect(items).toHaveCount(11);
+  await expect(items).toHaveCount(10);
   await expect(items.first()).toContainText(
     'A Novel Approach to Malware Detection in Memory Forensics',
   );
   await expect(page.locator('[data-publications-count]')).toContainText(
-    'Showing all 11 publications',
+    'Showing all 10 publications',
   );
 
   // Filter by topic ("Malware Detection")
   await page.locator('[data-filter-topic]').selectOption('Malware Detection');
   await expect(items).toHaveCount(1);
   await expect(page.locator('[data-publications-count]')).toContainText(
-    'Showing 1 of 11 publications',
+    'Showing 1 of 10 publications',
   );
 
   // Combine with incompatible year -> accessible empty state
@@ -55,9 +55,9 @@ test('renders Publications page with metrics, 11 cards in relevance order, worki
   await expect(items).toHaveCount(0);
   await expect(page.locator('[data-publications-empty]')).toBeVisible();
 
-  // Reset filters restores all 11 items
+  // Reset filters restores all 10 items
   await page.locator('[data-publications-empty] [data-filter-reset]').click();
-  await expect(items).toHaveCount(11);
+  await expect(items).toHaveCount(10);
   await expect(page.locator('[data-publications-empty]')).toBeHidden();
 
   // Search by keyword
@@ -67,7 +67,7 @@ test('renders Publications page with metrics, 11 cards in relevance order, worki
     'High-performance computing architectures for training large-scale transformer models',
   );
   await page.locator('[data-filter-search]').fill('');
-  await expect(items).toHaveCount(11);
+  await expect(items).toHaveCount(10);
 
   // Sort by Most Cited -> 57 citations paper first
   await page.locator('[data-filter-sort]').selectOption('most-cited');
@@ -82,7 +82,7 @@ test('renders Publications page with metrics, 11 cards in relevance order, worki
 
   // Reset via toolbar button
   await page.getByRole('button', { name: 'Reset filters' }).click();
-  await expect(items).toHaveCount(11);
+  await expect(items).toHaveCount(10);
   await expect(items.first()).toContainText(
     'Malware Detection in Memory Forensics',
   );
@@ -104,9 +104,9 @@ test('renders Publications page with metrics, 11 cards in relevance order, worki
     await mobileMenu.locator('summary').click();
   }
 
-  // Zero SVGs, at most 1 deferred script, zero errors
+  // Zero SVGs, only theme init/toggle + deferred filter script, zero errors
   await expect(page.locator('svg')).toHaveCount(0);
-  expect(await page.locator('script').count()).toBeLessThanOrEqual(1);
+  expect(await page.locator('script').count()).toBeLessThanOrEqual(3);
   expect(errors).toEqual([]);
 });
 
@@ -131,14 +131,14 @@ test('has zero horizontal overflow across responsive widths from 320px to 1920px
 test.describe('Publications page without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('renders all 11 publications and academic metrics cleanly without JavaScript', async ({
+  test('renders all 10 publications and academic metrics cleanly without JavaScript', async ({
     page,
   }) => {
     await page.goto('/publications/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Research Publications',
     );
-    await expect(page.locator('[data-publication-item]')).toHaveCount(11);
+    await expect(page.locator('[data-publication-item]')).toHaveCount(10);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,

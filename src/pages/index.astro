@@ -4,6 +4,7 @@ import HeroSection from '@/components/home/HeroSection.astro';
 import InfoCardGrid from '@/components/home/InfoCardGrid.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
+  getFeaturedProjects,
   getPortfolio,
   getPublicAwards,
   getPublicCertifications,
@@ -23,7 +24,14 @@ const profile = getPublicProfile(portfolio);
 const site = getSiteConfig(portfolio);
 const interests = getPublicInterests(portfolio);
 const publications = getPublicPublications(portfolio);
-const projects = getPublicProjects(portfolio);
+const featuredProjects = getFeaturedProjects(portfolio);
+const featuredProjectIds = new Set(featuredProjects.map((item) => item.id));
+const projects = [
+  ...featuredProjects,
+  ...getPublicProjects(portfolio).filter(
+    (item) => !featuredProjectIds.has(item.id),
+  ),
+];
 const experience = getPublicExperience(portfolio);
 const education = getPublicEducation(portfolio);
 const certifications = getPublicCertifications(portfolio);
@@ -44,7 +52,7 @@ const pageTitle = site.titleTemplate.replace('%s', 'Home');
   fullBleed
 >
   <HeroSection profile={profile} site={site} githubLink={githubLink} />
-  <FocusAreasStrip />
+  <FocusAreasStrip areas={profile.focusAreas} />
   <InfoCardGrid
     profile={profile}
     interests={interests}

@@ -1,27 +1,9 @@
 ---
-interface PillarItem {
-  title: string;
-  description: string;
-  marker: 'code' | 'research' | 'cloud';
+import type { Profile } from '@/types/content.ts';
+interface Props {
+  pillars?: Profile['pillars'];
 }
-
-const PILLARS: readonly PillarItem[] = [
-  {
-    title: 'Engineering',
-    description: 'Secure and scalable systems.',
-    marker: 'code',
-  },
-  {
-    title: 'Research',
-    description: 'Applied and reproducible methods.',
-    marker: 'research',
-  },
-  {
-    title: 'Impact',
-    description: 'Security, reliability and performance.',
-    marker: 'cloud',
-  },
-];
+const { pillars: PILLARS = [] } = Astro.props;
 ---
 
 <div

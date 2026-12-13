@@ -1,0 +1,169 @@
+---
+import ProjectIcon from '@/components/projects/ProjectIcon.astro';
+import type { ProjectArchitecture } from '@/types/content.ts';
+
+export interface Props {
+  architecture: ProjectArchitecture;
+}
+
+const { architecture } = Astro.props;
+const title = architecture.title ?? 'System Architecture';
+const pipelineCount = architecture.pipeline.length;
+const supportNodes = architecture.supportNodes ?? [];
+const hasSupport = supportNodes.length > 0;
+const leftBridgeIdx = Math.floor((pipelineCount - 1) / 2);
+const rightBridgeIdx = Math.ceil((pipelineCount - 1) / 2);
+
+const supportGridClass =
+  supportNodes.length === 1
+    ? 'sm:grid-cols-1'
+    : supportNodes.length === 2
+      ? 'sm:grid-cols-2'
+      : supportNodes.length === 4
+        ? 'sm:grid-cols-4'
+        : 'sm:grid-cols-3';
+---
+
+<div class="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--color-panel-border)] bg-[var(--color-panel-bg)] p-3.5 sm:p-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p class="m-0 font-sans text-[13px] font-semibold tracking-tight text-text-primary">
+      {title}
+    </p>
+    {architecture.framingLabel && (
+      <span class="font-mono text-[10px] tracking-[0.08em] uppercase text-accent">
+        {architecture.framingLabel}
+      </span>
+    )}
+  </div>
+
+  <!-- Zero-gap wrapper so pipeline boxes, directional arrows, trunk, distribution rail, and support nodes connect flush -->
+  <div class="flex flex-col">
+    <!-- Primary horizontal pipeline: equal-height nodes + flush directional connectors -->
+    <ol
+      aria-label={title}
+      class="m-0 flex list-none flex-col items-stretch p-0 sm:flex-row sm:items-stretch"
+    >
+      {architecture.pipeline.map((node, index) => (
+        <>
+          <li class="flex min-h-[76px] min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-arch-node-border)] bg-[var(--color-arch-node-bg)] px-2 py-2.5 text-center shadow-[inset_0_1px_0_var(--color-accent-muted)]">
+            <ProjectIcon name={node.icon} size="md" />
+            <span class="font-sans text-[11px] leading-tight font-medium text-text-primary">
+              {node.label}
+            </span>
+            {node.sublabel && (
+              <span class="font-mono text-[10px] leading-tight text-text-secondary">
+                {node.sublabel}
+              </span>
+            )}
+          </li>
+          {index < pipelineCount - 1 && (
+            <li
+              aria-hidden="true"
+              class="flex shrink-0 items-center justify-center sm:w-4"
+            >
+              <span class="arch-arrow-right hidden sm:inline-flex" />
+              <span class="arch-arrow-down inline-flex sm:hidden" />
+            </li>
+          )}
+        </>
+      ))}
+    </ol>
+
+    <!-- Flush connector trunk & distribution bus linking pipeline boxes directly into support nodes -->
+    {hasSupport && (
+      <>
+        <!-- Desktop flush double-bus connector (0px air gap at pipeline bottom and support card tops) -->
+        <div aria-hidden="true" class="hidden sm:flex sm:flex-col">
+          <!-- Collector row mirroring exact pipeline flex tracks so vertical stems meet node bottoms at exact centers -->
+          <div class="flex h-2.5 items-stretch">
+            {architecture.pipeline.map((_, index) => (
+              <>
+                <div class="relative min-w-0 flex-1">
+                  {leftBridgeIdx === rightBridgeIdx &&
+                    index === leftBridgeIdx && (
+                      <span class="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[var(--color-arch-connector)]" />
+                    )}
+                  {leftBridgeIdx !== rightBridgeIdx &&
+                    index === leftBridgeIdx && (
+                      <>
+                        <span class="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[var(--color-arch-connector)]" />
+                        <span class="absolute right-0 bottom-0 left-1/2 h-px bg-[var(--color-arch-connector)]" />
+                      </>
+                    )}
+                  {leftBridgeIdx !== rightBridgeIdx &&
+                    index === rightBridgeIdx && (
+                      <>
+                        <span class="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[var(--color-arch-connector)]" />
+                        <span class="absolute right-1/2 bottom-0 left-0 h-px bg-[var(--color-arch-connector)]" />
+                      </>
+                    )}
+                </div>
+                {index < pipelineCount - 1 && (
+                  <div class="relative w-4 shrink-0">
+                    {leftBridgeIdx !== rightBridgeIdx &&
+                      index === leftBridgeIdx && (
+                        <span class="absolute inset-x-0 bottom-0 h-px bg-[var(--color-arch-connector)]" />
+                      )}
+                  </div>
+                )}
+              </>
+            ))}
+          </div>
+
+          <!-- Center vertical trunk -->
+          <span class="mx-auto block h-2.5 w-px bg-[var(--color-arch-connector)]" />
+
+          <!-- Support distribution rail mirroring exact support grid columns (clean ┌─┬─┐ corners, zero overhang) -->
+          <div class:list={['grid gap-2', supportGridClass]}>
+            {supportNodes.map((_, index) => (
+              <div class="relative h-3">
+                <span class="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[var(--color-arch-connector)]" />
+                {supportNodes.length > 1 && index === 0 && (
+                  <span class="absolute top-0 -right-2 left-1/2 h-px bg-[var(--color-arch-connector)]" />
+                )}
+                {supportNodes.length > 1 &&
+                  index > 0 &&
+                  index < supportNodes.length - 1 && (
+                    <span class="absolute top-0 -right-2 -left-2 h-px bg-[var(--color-arch-connector)]" />
+                  )}
+                {supportNodes.length > 1 &&
+                  index === supportNodes.length - 1 && (
+                    <span class="absolute top-0 right-1/2 -left-2 h-px bg-[var(--color-arch-connector)]" />
+                  )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Mobile flush vertical connector from pipeline to support stack -->
+        <div
+          aria-hidden="true"
+          class="flex items-center justify-center sm:hidden"
+        >
+          <span class="arch-arrow-down inline-flex" />
+        </div>
+
+        <ul
+          class:list={[
+            'm-0 grid list-none grid-cols-1 gap-2 p-0',
+            supportGridClass,
+          ]}
+        >
+          {supportNodes.map((node) => (
+            <li class="flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-arch-support-border)] bg-[var(--color-arch-support-bg)] px-2 py-2 text-center">
+              <ProjectIcon name={node.icon} size="sm" />
+              <span class="font-sans text-[11px] leading-tight font-medium text-text-body">
+                {node.label}
+              </span>
+              {node.sublabel && (
+                <span class="font-mono text-[10px] leading-tight text-text-secondary">
+                  {node.sublabel}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+</div>

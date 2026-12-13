@@ -1,0 +1,46 @@
+---
+import ExperienceCard, {
+  type ExperienceTimelineViewItem,
+} from '@/components/experience/ExperienceCard.astro';
+
+export interface Props {
+  items: readonly ExperienceTimelineViewItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section aria-label="Career Timeline" data-experience-timeline class="relative">
+  <!-- Continuous luminous accent vertical timeline line -->
+  <span
+    aria-hidden="true"
+    class="exp-timeline-rail pointer-events-none absolute top-4 bottom-0 left-[9px] w-px lg:left-[11px]"
+  />
+
+  <ol class="m-0 flex list-none flex-col gap-6 p-0 lg:gap-7">
+    {items.map((item) => (
+      <li class="relative grid grid-cols-1 gap-3 pl-7 lg:grid-cols-[24px_156px_minmax(0,1fr)] lg:items-start lg:gap-4 lg:pl-0 xl:grid-cols-[24px_168px_minmax(0,1fr)] xl:gap-5">
+        <!-- Glowing circular timeline marker -->
+        <div
+          aria-hidden="true"
+          class="absolute top-[10px] left-[1px] flex items-center justify-center lg:static lg:pt-[14px]"
+        >
+          <span class="exp-timeline-node" />
+        </div>
+
+        <!-- Separate employment date pill (inline above card on mobile/tablet, aligned beside node on desktop) -->
+        <div class="flex items-center lg:pt-2">
+          <span
+            data-experience-period
+            class="inline-flex w-fit items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-timeline-pill-border)] bg-[var(--color-timeline-pill-bg)] px-3 py-1.5 font-sans text-xs font-medium tracking-tight whitespace-nowrap text-text-primary shadow-sm lg:w-full"
+          >
+            {item.periodLabel}
+          </span>
+        </div>
+
+        <!-- Full employment detail card -->
+        <ExperienceCard item={item} />
+      </li>
+    ))}
+  </ol>
+</section>

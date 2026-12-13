@@ -393,18 +393,38 @@ function sampleContact(x: number, y: number): boolean {
 
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
+const DARK_RGB: readonly [number, number, number] = [241, 245, 249]; // #F1F5F9 on dark mode
+const LIGHT_RGB: readonly [number, number, number] = [15, 23, 42]; // #0F172A on light mode
+
 const icons: Record<string, Buffer> = {
-  'github.png': renderIcon((x, y) =>
-    pointInPolygonsEvenOdd(x, y, GITHUB_POLYGONS),
+  'github.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, GITHUB_POLYGONS),
+    DARK_RGB,
   ),
-  'linkedin.png': renderIcon((x, y) =>
-    pointInPolygonsEvenOdd(x, y, LINKEDIN_POLYGONS),
+  'github-light.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, GITHUB_POLYGONS),
+    LIGHT_RGB,
   ),
-  'google-scholar.png': renderIcon((x, y) =>
-    pointInPolygonsEvenOdd(x, y, SCHOLAR_POLYGONS),
+  'linkedin.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, LINKEDIN_POLYGONS),
+    DARK_RGB,
   ),
-  'email.png': renderIcon(sampleEmail),
-  'contact.png': renderIcon(sampleContact),
+  'linkedin-light.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, LINKEDIN_POLYGONS),
+    LIGHT_RGB,
+  ),
+  'google-scholar.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, SCHOLAR_POLYGONS),
+    DARK_RGB,
+  ),
+  'google-scholar-light.png': renderIcon(
+    (x, y) => pointInPolygonsEvenOdd(x, y, SCHOLAR_POLYGONS),
+    LIGHT_RGB,
+  ),
+  'email.png': renderIcon(sampleEmail, DARK_RGB),
+  'email-light.png': renderIcon(sampleEmail, LIGHT_RGB),
+  'contact.png': renderIcon(sampleContact, DARK_RGB),
+  'contact-light.png': renderIcon(sampleContact, LIGHT_RGB),
 };
 
 for (const [filename, png] of Object.entries(icons)) {

@@ -4,10 +4,16 @@
   "locale": "en-US",
   "canonicalOrigin": "https://muzahidul.xyz",
   "basePath": "/",
-  "titleTemplate": "%s — Md Muzahidul Islam",
+  "titleTemplate": "%s \u2014 Md Muzahidul Islam",
   "defaultDescription": "Personal professional and research portfolio of Md Muzahidul Islam.",
   "contactPreferences": {
     "showEmail": false,
     "showSocial": true
+  },
+  "socialImage": {
+    "src": "images/social-preview.png",
+    "alt": "MI monogram \u2014 Md Muzahidul Islam",
+    "width": 1200,
+    "height": 630
   }
 }

@@ -150,9 +150,9 @@ describe('Footer component', () => {
     expect(html).toContain('href="/cv/example-cv.pdf"');
     expect(html).toContain('href="https://github.com/root-life28"');
     expect(html).toContain('rel="noopener noreferrer"');
-    expect(html).toContain('href="mailto:contact@example.test"');
+    expect(html).not.toContain('mailto:');
     expect(html).toContain('data-social-icon="github"');
-    expect(html).toContain('data-social-icon="email"');
+    expect(html).not.toContain('data-social-icon="email"');
     expect(html).toContain('data-social-icon="contact"');
     expect(html).not.toContain('>GH<');
   });

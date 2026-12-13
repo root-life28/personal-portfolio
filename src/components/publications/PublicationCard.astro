@@ -1,10 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import citationIcon from '@/assets/icons/ui/citation.png';
-import copyIcon from '@/assets/icons/ui/copy.png';
-import documentIcon from '@/assets/icons/ui/document.png';
-import externalLinkIcon from '@/assets/icons/ui/external-link.png';
 import cloudComputingThumb from '@/assets/publications/cloud-computing.png';
 import cybersecurityThumb from '@/assets/publications/cybersecurity.png';
 import explainableAiThumb from '@/assets/publications/explainable-ai.png';
@@ -13,6 +9,7 @@ import malwareThumb from '@/assets/publications/malware.png';
 import predictiveAnalyticsThumb from '@/assets/publications/predictive-analytics.png';
 import softwarePerformanceThumb from '@/assets/publications/software-performance.png';
 import Badge from '@/components/ui/Badge.astro';
+import UiIcon from '@/components/ui/UiIcon.astro';
 import {
   buildBibTeX,
   formatVenueLine,
@@ -116,7 +113,7 @@ const searchHaystack = [
       <!-- 2. Core bibliographic body (natural compact vertical rhythm) -->
       <div class="flex min-w-0 flex-col">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] font-medium tracking-[0.11em] uppercase text-[#94A3B8]">
+          <span class="font-mono text-[11px] font-medium tracking-[0.11em] uppercase text-text-secondary">
             {typeLabel}
           </span>
           {publication.featured && (
@@ -131,11 +128,11 @@ const searchHaystack = [
           )}
         </div>
 
-        <h2 class="mt-1 mb-0 font-sans text-[1.25rem] leading-[1.28] font-semibold tracking-[-0.015em] text-[#F1F5F9] xl:text-[1.3125rem]">
+        <h2 class="mt-1 mb-0 font-sans text-[1.25rem] leading-[1.28] font-semibold tracking-[-0.015em] text-text-primary xl:text-[1.3125rem]">
           {detailHref ? (
             <a
               href={detailHref}
-              class="focus-ring rounded-[2px] text-[#F1F5F9] no-underline transition-colors hover:text-accent"
+              class="focus-ring rounded-[2px] text-text-primary no-underline transition-colors hover:text-accent"
             >
               {publication.title}
             </a>
@@ -145,7 +142,7 @@ const searchHaystack = [
         </h2>
 
         <!-- Ordered authors with Md Muzahidul Islam highlighted -->
-        <p class="mt-1 mb-0 text-[0.875rem] leading-[1.42] text-[#CBD5E1] sm:text-[0.9375rem]">
+        <p class="mt-1 mb-0 text-[0.875rem] leading-[1.42] text-text-body sm:text-[0.9375rem]">
           {publication.authors.map((author, index) => (
             <>
               {index > 0 && ', '}
@@ -161,11 +158,11 @@ const searchHaystack = [
         </p>
 
         {(venueLine || year) && (
-          <p class="mt-1 mb-0 text-[0.875rem] leading-[1.38] text-[#38BDF8] sm:text-[0.9375rem]">
+          <p class="mt-1 mb-0 text-[0.875rem] leading-[1.38] text-accent-soft sm:text-[0.9375rem]">
             <span>{venueLine}</span>
-            {venueLine && year && <span class="px-1.5 text-[#64748B]">·</span>}
+            {venueLine && year && <span class="px-1.5 text-text-muted">·</span>}
             {year && (
-              <span class="font-sans text-[0.875rem] font-medium text-[#CBD5E1]">
+              <span class="font-sans text-[0.875rem] font-medium text-text-body">
                 {year}
               </span>
             )}
@@ -173,32 +170,22 @@ const searchHaystack = [
         )}
 
         {publication.summary && (
-          <p class="mt-1 mb-0 text-[0.875rem] leading-[1.46] text-[#B8C7DA] sm:text-[0.9375rem]">
+          <p class="mt-1 mb-0 text-[0.875rem] leading-[1.46] text-text-secondary sm:text-[0.9375rem]">
             {publication.summary}
           </p>
         )}
       </div>
 
       <!-- 3. Citations, DOI, horizontal topic tags & verified actions -->
-      <div class="flex min-w-0 flex-col gap-3 border-t border-[rgba(148,163,184,0.16)] pt-3.5 md:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+      <div class="flex min-w-0 flex-col gap-3 border-t border-[var(--color-border-subtle)] pt-3.5 md:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
         <div class="flex flex-col gap-2">
           {publication.citationCount !== undefined && (
             <div class="flex items-center gap-2 text-[0.9375rem] leading-tight">
-              <Image
-                src={citationIcon}
-                alt=""
-                width={16}
-                height={16}
-                format="webp"
-                class="h-4 w-4 shrink-0 object-contain"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              />
-              <span class="font-semibold text-[#F8FAFC]">
+              <UiIcon kind="citation" size={16} class="h-4 w-4" />
+              <span class="font-semibold text-[var(--color-text-strong)]">
                 {publication.citationCount}
               </span>
-              <span class="text-[#CBD5E1]">
+              <span class="text-text-body">
                 {publication.citationCount === 1 ? 'Citation' : 'Citations'}
               </span>
             </div>
@@ -206,51 +193,29 @@ const searchHaystack = [
 
           {publication.doi && doiUrl ? (
             <div class="flex items-start gap-2">
-              <Image
-                src={documentIcon}
-                alt=""
-                width={16}
-                height={16}
-                format="webp"
-                class="mt-[3px] h-4 w-4 shrink-0 object-contain"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              />
+              <UiIcon kind="document" size={16} class="mt-[3px] h-4 w-4" />
               <a
                 href={doiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="focus-ring inline min-w-0 break-all rounded-[2px] font-mono text-[0.78125rem] leading-[1.45] text-[#CBD5E1] no-underline transition-colors hover:text-accent"
+                class="focus-ring inline min-w-0 break-all rounded-[2px] font-mono text-[0.78125rem] leading-[1.45] text-text-body no-underline transition-colors hover:text-accent"
               >
                 <span>DOI: {publication.doi}</span>
-                <Image
-                  src={externalLinkIcon}
-                  alt=""
-                  width={13}
-                  height={13}
-                  format="webp"
-                  class="ml-1.5 inline-block h-[13px] w-[13px] align-[-2px] object-contain"
-                  loading="lazy"
-                  decoding="async"
-                  aria-hidden="true"
+                <UiIcon
+                  kind="external-link"
+                  size={13}
+                  class="ml-1.5 inline-block h-[13px] w-[13px] align-[-2px]"
                 />
               </a>
             </div>
           ) : (
             <div class="flex items-center gap-2">
-              <Image
-                src={documentIcon}
-                alt=""
-                width={15}
-                height={15}
-                format="webp"
-                class="h-[15px] w-[15px] shrink-0 object-contain opacity-65"
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
+              <UiIcon
+                kind="document"
+                size={15}
+                class="h-[15px] w-[15px] opacity-65"
               />
-              <p class="m-0 font-mono text-[0.75rem] leading-[1.4] text-[#94A3B8]">
+              <p class="m-0 font-mono text-[0.75rem] leading-[1.4] text-text-secondary">
                 DOI pending publisher confirmation
               </p>
             </div>
@@ -260,7 +225,7 @@ const searchHaystack = [
             <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0 pt-1">
               {publication.topics.map((topic) => (
                 <li>
-                  <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[rgba(148,163,184,0.2)] bg-[#141D2B]/90 px-2.5 py-1.5 font-sans text-[0.78125rem] leading-none font-medium text-[#CBD5E1]">
+                  <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-chip-border)] bg-[var(--color-chip-bg)] px-2.5 py-1.5 font-sans text-[0.78125rem] leading-none font-medium text-[var(--color-chip-text)]">
                     {topic}
                   </span>
                 </li>
@@ -276,19 +241,13 @@ const searchHaystack = [
                 href={publisherUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="focus-ring inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[rgba(148,163,184,0.24)] bg-[#152031]/90 px-3 py-1 font-sans text-[0.78125rem] font-medium text-[#E2E8F0] no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+                class="focus-ring inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-btn-secondary-border)] bg-[var(--color-btn-secondary-bg)] px-3 py-1 font-sans text-[0.78125rem] font-medium text-[var(--color-btn-secondary-text)] no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
               >
                 <span>Publisher</span>
-                <Image
-                  src={externalLinkIcon}
-                  alt=""
-                  width={13}
-                  height={13}
-                  format="webp"
-                  class="h-[13px] w-[13px] shrink-0 object-contain"
-                  loading="lazy"
-                  decoding="async"
-                  aria-hidden="true"
+                <UiIcon
+                  kind="external-link"
+                  size={13}
+                  class="h-[13px] w-[13px]"
                 />
               </a>
             )}
@@ -298,18 +257,12 @@ const searchHaystack = [
                 type="button"
                 data-copy-bibtex={bibtex}
                 data-default-label="Copy BibTeX"
-                class="focus-ring inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[rgba(148,163,184,0.24)] bg-transparent px-3 py-1 font-sans text-[0.78125rem] font-medium text-[#CBD5E1] transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+                class="focus-ring inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-btn-secondary-border)] bg-transparent px-3 py-1 font-sans text-[0.78125rem] font-medium text-text-body transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
               >
-                <Image
-                  src={copyIcon}
-                  alt=""
-                  width={13}
-                  height={13}
-                  format="webp"
-                  class="h-[13px] w-[13px] shrink-0 object-contain opacity-90"
-                  loading="lazy"
-                  decoding="async"
-                  aria-hidden="true"
+                <UiIcon
+                  kind="copy"
+                  size={13}
+                  class="h-[13px] w-[13px] opacity-90"
                 />
                 <span data-copy-label>Copy BibTeX</span>
               </button>

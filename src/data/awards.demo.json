@@ -1,0 +1,72 @@
+[
+  {
+    "id": "award:demo-applied-xai-symposium",
+    "slug": "demo-applied-xai-symposium",
+    "title": "Distinguished Technical Paper Recognition",
+    "awardingOrganization": "Northstar Applied Security Symposium",
+    "date": "2026-04",
+    "category": "Academic Research",
+    "description": "Recognized for methodological clarity and reproducible evaluation in explainable anomaly detection for cloud-hosted applications.",
+    "selectionCriteria": "Evaluated by the symposium technical program committee on experimental reproducibility, interpretability methodology, and clarity of threat modeling.",
+    "image": {
+      "src": "credentials/award-research.png",
+      "alt": "Northstar Applied Security Symposium emblem"
+    },
+    "evidenceUrl": "https://example.invalid/awards/northstar-symposium-2026",
+    "sampleNotice": "Sample Demo Record",
+    "featured": true,
+    "order": 1,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "award:demo-open-security-tooling",
+    "slug": "demo-open-security-tooling",
+    "title": "Open Security Engineering Commendation",
+    "awardingOrganization": "Aegis Open Defense Initiative",
+    "date": "2025-09",
+    "category": "Security Engineering",
+    "description": "Acknowledged for open-source telemetry instrumentation and interpretable feature-attribution benchmarks for containerized workloads.",
+    "selectionCriteria": "Selected based on engineering code quality, transparent benchmark documentation, and community applicability.",
+    "image": {
+      "src": "credentials/award-security.png",
+      "alt": "Aegis Open Defense Initiative emblem"
+    },
+    "evidenceUrl": "https://example.invalid/awards/aegis-open-defense-2025",
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 2,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "award:demo-graduate-computing-merit",
+    "slug": "demo-graduate-computing-merit",
+    "title": "Graduate Systems Research Merit Award",
+    "awardingOrganization": "Meridian Computing Faculty Council",
+    "date": "2024-12",
+    "category": "Academic Achievement",
+    "description": "Awarded for applied research and systems engineering contributions spanning cloud reliability and machine learning workflows.",
+    "image": {
+      "src": "credentials/award-systems.png",
+      "alt": "Meridian Computing Faculty Council emblem"
+    },
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 3,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

@@ -1,0 +1,39 @@
+---
+import CollaborationCard from '@/components/contact/CollaborationCard.astro';
+import type { ContactCollaboration } from '@/types/content.ts';
+
+export interface Props {
+  heading?: string;
+  items: readonly ContactCollaboration[];
+}
+
+const { heading = 'Areas of Collaboration', items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section
+    aria-labelledby="contact-collaboration-heading"
+    class="flex flex-col gap-4"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-divider)] pb-3">
+      <h2
+        id="contact-collaboration-heading"
+        class="m-0 font-sans text-lg font-semibold tracking-tight text-text-primary sm:text-xl"
+      >
+        {heading}
+      </h2>
+      <span class="font-mono text-xs text-text-secondary">
+        {items.length} {items.length === 1 ? 'topic' : 'topics'}
+      </span>
+    </div>
+
+    <ol
+      data-collaboration-grid
+      class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2"
+    >
+      {items.map((item) => (
+        <CollaborationCard item={item} />
+      ))}
+    </ol>
+  </section>
+)}

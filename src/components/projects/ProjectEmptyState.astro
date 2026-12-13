@@ -1,0 +1,60 @@
+---
+import Button from '@/components/ui/Button.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import { internalRoute } from '@/lib/urls.ts';
+
+export interface Props {
+  mode: 'empty-collection' | 'empty-filter';
+  initiallyHidden?: boolean;
+  basePath?: string;
+}
+
+const { mode, initiallyHidden = false, basePath = '/' } = Astro.props;
+---
+
+{mode === 'empty-filter' ? (
+  <div data-projects-empty hidden={initiallyHidden}>
+    <EmptyState
+      label="NO MATCHING PROJECTS"
+      title="No projects match the selected category"
+      description="Reset the active category filter to view all published engineering projects."
+    >
+      <button
+        slot="action"
+        type="button"
+        data-projects-reset
+        data-reset-always-visible="true"
+        class="focus-ring inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg"
+      >
+        Reset filters
+      </button>
+    </EmptyState>
+  </div>
+) : (
+  <section
+    aria-labelledby="projects-empty-heading"
+    class="pub-card flex flex-col items-start gap-4 rounded-[var(--radius-lg)] p-6 sm:p-8"
+  >
+    <h2
+      id="projects-empty-heading"
+      class="m-0 font-sans text-xl font-semibold tracking-tight text-[var(--color-text-strong)] sm:text-2xl"
+    >
+      Engineering Projects — Coming Soon
+    </h2>
+    <p class="prose-measure m-0 text-sm leading-relaxed text-text-body sm:text-base">
+      Selected engineering projects, technical implementations, and research
+      prototypes will be showcased here.
+    </p>
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <Button href={internalRoute('/research/', basePath)} variant="primary">
+        Explore Research
+      </Button>
+      <Button
+        href={internalRoute('/publications/', basePath)}
+        variant="secondary"
+      >
+        View Publications
+      </Button>
+    </div>
+  </section>
+)}

@@ -248,9 +248,14 @@ describe('production build asset & showcase exclusion checks', () => {
 
     expect(files.some((f) => f.includes('design-system'))).toBe(false);
     expect(files.some((f) => f.endsWith('.svg'))).toBe(false);
-    // At most one lightweight deferred Canvas enhancement script for the Homepage wave.
+    // Lightweight deferred scripts only (global theme toggle + homepage wave + page filters).
     const jsFiles = files.filter((f) => f.endsWith('.js'));
-    expect(jsFiles.length).toBeLessThanOrEqual(1);
+    expect(jsFiles.length).toBeLessThanOrEqual(6);
+    const totalJsBytes = jsFiles.reduce(
+      (sum, f) => sum + fs.statSync(path.join(distDir, f)).size,
+      0,
+    );
+    expect(totalJsBytes).toBeLessThan(20_000);
 
     const woff2Files = files.filter((f) => f.endsWith('.woff2'));
     expect(woff2Files).toHaveLength(2);

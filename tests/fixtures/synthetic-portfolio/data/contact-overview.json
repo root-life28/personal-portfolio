@@ -1,0 +1,49 @@
+{
+  "id": "overview:contact",
+  "hero": {
+    "eyebrow": "LET'S CONNECT",
+    "heading": "Get in Touch",
+    "description": "SYNTHETIC_FIXTURE Open to professional opportunities and research collaborations."
+  },
+  "sections": {
+    "contactInfoHeading": "Contact Information",
+    "profilesHeading": "Professional & Academic Profiles",
+    "collaborationHeading": "Areas of Collaboration",
+    "cvHeading": "Curriculum Vitae"
+  },
+  "availability": {
+    "statusLabel": "Open to Collaboration",
+    "summary": "SYNTHETIC_FIXTURE Available for engineering and research discussions.",
+    "visible": true
+  },
+  "preferences": {
+    "showEmail": true,
+    "showLocation": true,
+    "showPhone": false,
+    "showSocial": true,
+    "showCv": true
+  },
+  "collaborations": [
+    {
+      "id": "professional-opportunities",
+      "title": "Professional Opportunities",
+      "description": "SYNTHETIC_FIXTURE Software engineering opportunities.",
+      "icon": "briefcase",
+      "order": 1,
+      "visible": true
+    },
+    {
+      "id": "research-collaboration",
+      "title": "Research Collaboration",
+      "description": "SYNTHETIC_FIXTURE Applied research collaboration.",
+      "icon": "flask",
+      "order": 2,
+      "visible": true
+    }
+  ],
+  "cta": {
+    "heading": "Interested in Working Together?",
+    "description": "SYNTHETIC_FIXTURE Reach out through verified channels.",
+    "visible": true
+  }
+}

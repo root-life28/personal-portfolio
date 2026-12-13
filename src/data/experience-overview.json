@@ -1,0 +1,14 @@
+{
+  "id": "overview:experience",
+  "hero": {
+    "eyebrow": "PROFESSIONAL EXPERIENCE",
+    "heading": "Work Experience",
+    "description": "Building secure, scalable, and data-driven systems at the intersection of software engineering, cloud computing, and applied AI."
+  },
+  "sidebarHeading": "At a Glance",
+  "coreAreasHeading": "Core Areas",
+  "emptyState": {
+    "heading": "Work Experience — Coming Soon",
+    "description": "Verified software engineering roles, system architecture contributions, and professional experience details will be published here."
+  }
+}

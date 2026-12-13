@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import bellLightIcon from '@/assets/icons/projects/bell-light.png';
+import bellIcon from '@/assets/icons/projects/bell.png';
+import chartLightIcon from '@/assets/icons/projects/chart-light.png';
+import chartIcon from '@/assets/icons/projects/chart.png';
+import chipLightIcon from '@/assets/icons/projects/chip-light.png';
+import chipIcon from '@/assets/icons/projects/chip.png';
+import cloudLightIcon from '@/assets/icons/projects/cloud-light.png';
+import cloudIcon from '@/assets/icons/projects/cloud.png';
+import cogLightIcon from '@/assets/icons/projects/cog-light.png';
+import cogIcon from '@/assets/icons/projects/cog.png';
+import cubeLightIcon from '@/assets/icons/projects/cube-light.png';
+import cubeIcon from '@/assets/icons/projects/cube.png';
+import databaseLightIcon from '@/assets/icons/projects/database-light.png';
+import databaseIcon from '@/assets/icons/projects/database.png';
+import layersLightIcon from '@/assets/icons/projects/layers-light.png';
+import layersIcon from '@/assets/icons/projects/layers.png';
+import lockLightIcon from '@/assets/icons/projects/lock-light.png';
+import lockIcon from '@/assets/icons/projects/lock.png';
+import nodesLightIcon from '@/assets/icons/projects/nodes-light.png';
+import nodesIcon from '@/assets/icons/projects/nodes.png';
+import pulseLightIcon from '@/assets/icons/projects/pulse-light.png';
+import pulseIcon from '@/assets/icons/projects/pulse.png';
+import shieldLightIcon from '@/assets/icons/projects/shield-light.png';
+import shieldIcon from '@/assets/icons/projects/shield.png';
+import type { ProjectIconMarker } from '@/types/content.ts';
+
+export interface Props {
+  name: ProjectIconMarker;
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { name, size = 'sm', class: className = '' } = Astro.props;
+
+const ICON_ASSET_MAP: Record<
+  ProjectIconMarker,
+  { dark: ImageMetadata; light: ImageMetadata }
+> = {
+  nodes: { dark: nodesIcon, light: nodesLightIcon },
+  shield: { dark: shieldIcon, light: shieldLightIcon },
+  cloud: { dark: cloudIcon, light: cloudLightIcon },
+  chart: { dark: chartIcon, light: chartLightIcon },
+  chip: { dark: chipIcon, light: chipLightIcon },
+  layers: { dark: layersIcon, light: layersLightIcon },
+  lock: { dark: lockIcon, light: lockLightIcon },
+  database: { dark: databaseIcon, light: databaseLightIcon },
+  pulse: { dark: pulseIcon, light: pulseLightIcon },
+  bell: { dark: bellIcon, light: bellLightIcon },
+  cog: { dark: cogIcon, light: cogLightIcon },
+  cube: { dark: cubeIcon, light: cubeLightIcon },
+};
+
+const px = size === 'sm' ? 18 : 22;
+const sizeClass = size === 'sm' ? 'h-[18px] w-[18px]' : 'h-[22px] w-[22px]';
+const pair = ICON_ASSET_MAP[name];
+---
+
+<Image
+  src={pair.dark}
+  alt=""
+  aria-hidden="true"
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  data-project-icon={name}
+  class:list={[
+    'theme-only-dark inline-block shrink-0 select-none object-contain',
+    sizeClass,
+    className,
+  ]}
+/>
+<Image
+  src={pair.light}
+  alt=""
+  aria-hidden="true"
+  width={px}
+  height={px}
+  widths={[px, px * 2]}
+  sizes={`${px}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  data-project-icon={`${name}-light`}
+  class:list={[
+    'theme-only-light inline-block shrink-0 select-none object-contain',
+    sizeClass,
+    className,
+  ]}
+/>

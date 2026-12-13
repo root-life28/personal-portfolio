@@ -18,6 +18,7 @@ env:
 
 jobs:
   validate_and_build:
+    if: github.ref == 'refs/heads/main'
     name: Validate, Test, and Package Pages Artifact
     runs-on: ubuntu-latest
     permissions:
@@ -68,6 +69,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     name: Deploy to GitHub Pages
     needs: validate_and_build
     runs-on: ubuntu-latest

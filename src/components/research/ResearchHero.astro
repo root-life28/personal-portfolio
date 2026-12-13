@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import heroWaveFallbackLight from '@/assets/images/hero-wave-fallback-light.png';
 import heroWaveFallback from '@/assets/images/hero-wave-fallback.png';
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
@@ -33,10 +34,20 @@ const publicationsHref = internalRoute('/publications/', basePath);
         format="webp"
         loading="eager"
         decoding="async"
-        class="h-full w-full object-cover object-center"
+        class="theme-only-dark h-full w-full object-cover object-center"
+      />
+      <Image
+        src={heroWaveFallbackLight}
+        alt=""
+        widths={[640, 960]}
+        sizes="(min-width: 1024px) 62vw, 100vw"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+        class="theme-only-light h-full w-full object-cover object-center"
       />
     </div>
-    <div class="absolute inset-0 bg-[radial-gradient(48rem_24rem_at_78%_52%,rgba(34,184,240,0.12)_0%,transparent_70%),linear-gradient(90deg,rgba(11,15,23,0.94)_0%,rgba(11,15,23,0.78)_44%,rgba(11,15,23,0.12)_76%,rgba(11,15,23,0.28)_100%),linear-gradient(180deg,rgba(11,15,23,0.28)_0%,transparent_28%,rgba(11,15,23,0.88)_100%)]"></div>
+    <div class="hero-scrim-side absolute inset-0"></div>
   </div>
 
   <Container size="wide" class="relative py-10 sm:py-12 lg:py-14">

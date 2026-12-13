@@ -101,22 +101,53 @@
     "framingLabel": "Conceptual research architecture",
     "inputLayerTitle": "Input Layer",
     "inputs": [
-      { "label": "Application Logs", "icon": "doc" },
-      { "label": "System Metrics", "icon": "pulse" },
-      { "label": "Network Traffic", "icon": "network" },
-      { "label": "Threat Intelligence Data", "icon": "layers" }
+      {
+        "label": "Application Logs",
+        "icon": "doc"
+      },
+      {
+        "label": "System Metrics",
+        "icon": "pulse"
+      },
+      {
+        "label": "Network Traffic",
+        "icon": "network"
+      },
+      {
+        "label": "Threat Intelligence Data",
+        "icon": "layers"
+      }
     ],
     "pipelineTitle": "Security Intelligence Pipeline",
     "pipelineSteps": [
-      { "label": "1. Data Preprocessing", "icon": "cog" },
-      { "label": "2. ML-Based Detection", "icon": "chip" },
-      { "label": "3. Explainability and Interpretation", "icon": "layers" }
+      {
+        "label": "1. Data Preprocessing",
+        "icon": "cog"
+      },
+      {
+        "label": "2. ML-Based Detection",
+        "icon": "chip"
+      },
+      {
+        "label": "3. Explainability and Interpretation",
+        "icon": "layers"
+      }
     ],
     "outputLayerTitle": "Output Layer",
     "outputs": [
-      { "label": "Anomaly Alerts", "icon": "bell" },
-      { "label": "Threat Insights", "icon": "chart" },
-      { "label": "Potential Root-Cause Indicators", "icon": "search" }
-    ]
+      {
+        "label": "Anomaly Alerts",
+        "icon": "bell"
+      },
+      {
+        "label": "Threat Insights",
+        "icon": "chart"
+      },
+      {
+        "label": "Potential Root-Cause Indicators",
+        "icon": "search"
+      }
+    ],
+    "caption": "Conceptual research architecture illustrating planned data flow from cloud telemetry inputs through interpretable detection models to security insights; not an operational production deployment."
   }
 }

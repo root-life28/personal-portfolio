@@ -1,27 +1,28 @@
 ---
-import ComingSoonSection from '@/components/ui/ComingSoonSection.astro';
+import ContactPageContent from '@/components/contact/ContactPageContent.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
+  getContactOverview,
   getPortfolio,
-  getPublicSocialLinks,
   getSiteConfig,
+  loadDevContactDemoOverlay,
 } from '@/lib/index.ts';
 
 const portfolio = getPortfolio();
 const site = getSiteConfig(portfolio);
-const socialLinks = getPublicSocialLinks(portfolio);
+const overview = getContactOverview(portfolio);
+const demoOverlay = loadDevContactDemoOverlay();
+const pageTitle = site.titleTemplate.replace('%s', 'Contact');
 ---
 
 <PortfolioLayout
-  title="Contact — Md Muzahidul Islam"
-  description="Connect with Md Muzahidul Islam through verified professional and academic profiles."
-  robots="noindex, follow"
+  title={pageTitle}
+  description={overview.hero.description}
+  fullBleed
 >
-  <ComingSoonSection
-    eyebrow="Connect"
-    title="Contact"
-    summary="Dedicated contact details and collaboration guidelines are being prepared for an upcoming release. Verified public profiles are available below."
+  <ContactPageContent
+    portfolio={portfolio}
     basePath={site.basePath}
-    socialLinks={socialLinks}
+    demoOverlay={demoOverlay}
   />
 </PortfolioLayout>

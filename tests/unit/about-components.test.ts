@@ -15,7 +15,9 @@ import {
 describe('About page components (data-driven rendering and content integrity)', () => {
   it('renders the three professional focus pillars without SVG or client scripts', async () => {
     const container = await AstroContainer.create();
-    const html = await container.renderToString(ProfessionalPillars);
+    const html = await container.renderToString(ProfessionalPillars, {
+      props: { pillars: loadPortfolioFromDisk().dataset.profile.pillars },
+    });
 
     expect(html).toContain('Engineering');
     expect(html).toContain('Secure and scalable systems.');
@@ -55,30 +57,18 @@ describe('About page components (data-driven rendering and content integrity)', 
     expect(html).not.toContain('<script');
   });
 
-  it('renders an owner-provided portrait image cleanly when profile.portrait is configured', async () => {
-    const fixtureRoot = path.resolve(
-      process.cwd(),
-      'tests/fixtures/synthetic-portfolio',
-    );
-    const portfolio = loadPortfolioFromDisk({
-      dataDir: path.join(fixtureRoot, 'data'),
-      contentDir: path.join(fixtureRoot, 'content'),
-      assetRoot: path.join(fixtureRoot, 'assets'),
-      forbidFixtureMarkers: false,
-    });
-    const container = await AstroContainer.create();
-    const html = await container.renderToString(AboutHero, {
-      props: {
-        profile: getPublicProfile(portfolio),
-        basePath: '/',
+  it('fails visibly when a configured portrait cannot be bundled', async () => {
+    const profile = {
+      ...loadPortfolioFromDisk().dataset.profile,
+      portrait: {
+        src: 'images/missing-portrait.png',
+        alt: 'Synthetic missing portrait',
       },
-    });
-
-    expect(html).toContain('alt="SYNTHETIC_FIXTURE portrait placeholder"');
-    expect(html).toContain('width="400"');
-    expect(html).toContain('height="400"');
-    expect(html).not.toContain('Portrait photograph pending');
-    expect(html).not.toContain('<svg');
+    };
+    const container = await AstroContainer.create();
+    await expect(
+      container.renderToString(AboutHero, { props: { profile } }),
+    ).rejects.toThrow(/portrait.src: cannot bundle/);
   });
 
   it('renders populated production Education, categorized Technical Expertise, and Research Interests cleanly without empty-state messages', async () => {

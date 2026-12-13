@@ -6,8 +6,9 @@ import {
   FOOTER_WORK_ITEMS,
   isRouteActive,
 } from '@/lib/navigation.ts';
+import { getAuthoritativeCvConfig } from '@/lib/contact.ts';
 import { getSupportedSocialLinks } from '@/lib/social.ts';
-import { assetUrl, internalRoute, mailtoUrl } from '@/lib/urls.ts';
+import { internalRoute } from '@/lib/urls.ts';
 import type {
   Profile,
   SiteConfig,
@@ -37,14 +38,8 @@ const basePath = site.basePath;
 const contactHref = internalRoute('/contact/', basePath);
 const contactActive = isRouteActive(currentPath, '/contact/', basePath);
 
-const showEmail =
-  Boolean(profile.publicEmail) && site.contactPreferences?.showEmail === true;
-const emailHref =
-  showEmail && profile.publicEmail ? mailtoUrl(profile.publicEmail) : undefined;
-
-const resumeHref = profile.resumeAsset
-  ? assetUrl(profile.resumeAsset, basePath)
-  : undefined;
+const cvConfig = getAuthoritativeCvConfig(profile, basePath);
+const resumeHref = cvConfig?.href;
 
 const highlightedInterests = interests.slice(0, 4).map((item) => item.label);
 const supportedSocials = getSupportedSocialLinks(socialLinks);
@@ -81,7 +76,7 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
               download
               class="focus-ring inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] px-4 py-2 text-sm font-medium text-accent no-underline transition-colors duration-[var(--duration-fast)] hover:border-accent hover:bg-accent hover:text-accent-fg"
             >
-              <span>Download CV</span>
+              <span>{cvConfig?.label ?? 'Download CV'}</span>
               <span aria-hidden="true" class="font-mono text-xs">
                 ↓
               </span>
@@ -172,22 +167,6 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
               </a>
             </li>
           ))}
-
-          {emailHref && (
-            <li>
-              <a
-                href={emailHref}
-                class="focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm text-text-secondary no-underline transition-colors duration-[var(--duration-fast)] hover:text-text-primary"
-              >
-                <SocialIcon
-                  kind="email"
-                  size={20}
-                  class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
-                />
-                <span>Email</span>
-              </a>
-            </li>
-          )}
 
           <li>
             <a

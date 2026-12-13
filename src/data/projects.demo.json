@@ -1,0 +1,225 @@
+[
+  {
+    "id": "project:demo-xai-cloud-anomaly",
+    "slug": "demo-xai-cloud-anomaly",
+    "title": "Explainable Anomaly Detection in Cloud Applications",
+    "summary": "Explainable machine learning system for detecting and attributing security anomalies in cloud-hosted applications.",
+    "detailedDescription": "An explainable machine learning system for detecting and attributing security anomalies in cloud-hosted applications, combining real-time telemetry ingestion, ensemble anomaly scoring, and interpretable feature explanations.",
+    "stage": "in-progress",
+    "categories": ["ai-ml", "cybersecurity", "cloud-systems"],
+    "topics": ["Explainable AI", "Cloud Security", "Anomaly Detection"],
+    "technologies": ["Python", "PyTorch", "FastAPI", "Docker", "AWS", "SHAP"],
+    "thumbnail": {
+      "src": "projects/ai-ml.png",
+      "alt": "Explainable anomaly detection neural feature attribution graph"
+    },
+    "architecture": {
+      "title": "System Architecture",
+      "framingLabel": "DEMO ARCHITECTURE",
+      "pipeline": [
+        {
+          "id": "cloud-app",
+          "label": "Cloud App",
+          "sublabel": "Testbed",
+          "icon": "cloud"
+        },
+        {
+          "id": "data-pipeline",
+          "label": "Data Pipeline",
+          "icon": "layers"
+        },
+        {
+          "id": "ml-detection",
+          "label": "ML Detection",
+          "sublabel": "Anomaly",
+          "icon": "chip"
+        },
+        {
+          "id": "xai-attribution",
+          "label": "XAI",
+          "sublabel": "Attribution",
+          "icon": "chart"
+        }
+      ],
+      "supportNodes": [
+        {
+          "id": "monitoring",
+          "label": "Monitoring",
+          "icon": "pulse"
+        },
+        {
+          "id": "alerts",
+          "label": "Alerts",
+          "icon": "bell"
+        },
+        {
+          "id": "dashboard",
+          "label": "Dashboard",
+          "icon": "database"
+        }
+      ],
+      "connections": [
+        { "from": "cloud-app", "to": "data-pipeline" },
+        { "from": "data-pipeline", "to": "ml-detection" },
+        { "from": "ml-detection", "to": "xai-attribution" },
+        { "from": "ml-detection", "to": "alerts" },
+        { "from": "xai-attribution", "to": "dashboard" }
+      ]
+    },
+    "results": {
+      "title": "Illustrative Benchmark Metrics",
+      "framingLabel": "ILLUSTRATIVE DEMO",
+      "metrics": [
+        { "value": "0.94", "label": "Sample F1 Score" },
+        { "value": "14 ms", "label": "Sample Latency" },
+        { "value": "1.2%", "label": "Sample FPR" }
+      ],
+      "verifiedAt": "2026-12-01",
+      "evidence": [
+        {
+          "label": "Illustrative Demo Scenario (Sample Only)",
+          "url": "https://example.test/demo-benchmarks/xai-cloud-anomaly"
+        }
+      ],
+      "chartLabel": "Illustrative Anomaly Score Series (Demo Only)",
+      "chartSeries": [18, 22, 16, 25, 21, 19, 31, 20, 96, 24, 21, 18, 23, 20],
+      "highlightIndex": 8
+    },
+    "startDate": "2026-02",
+    "updatedDate": "2026-11",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "project:demo-intelligent-document-processing",
+    "slug": "demo-intelligent-document-processing",
+    "title": "Intelligent Document Processing",
+    "summary": "Automated document parsing pipeline combining layout-aware OCR, entity extraction, and schema validation for semi-structured records.",
+    "detailedDescription": "A modular document intelligence pipeline designed to ingest multi-page technical PDFs, extract key structured fields with confidence scoring, and validate outputs against deterministic JSON schemas.",
+    "stage": "active",
+    "categories": ["ai-ml"],
+    "topics": ["Document AI", "OCR Pipeline", "Structured Extraction"],
+    "technologies": ["Python", "PyTorch", "FastAPI", "PostgreSQL", "Docker"],
+    "thumbnail": {
+      "src": "projects/document-ai.png",
+      "alt": "Structured document extraction and layout parsing visual"
+    },
+    "startDate": "2025-10",
+    "updatedDate": "2026-10",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "project:demo-cloud-infrastructure-monitor",
+    "slug": "demo-cloud-infrastructure-monitor",
+    "title": "Cloud Infrastructure Monitor",
+    "summary": "Lightweight observability collector aggregating container telemetry, latency distributions, and configuration drift signals across cloud workloads.",
+    "stage": "maintained",
+    "categories": ["cloud-systems", "cybersecurity"],
+    "topics": ["Cloud Telemetry", "Observability", "Reliability"],
+    "technologies": ["TypeScript", "Go", "AWS", "Prometheus", "Docker"],
+    "thumbnail": {
+      "src": "projects/cloud-monitor.png",
+      "alt": "Cloud infrastructure telemetry waveform and cluster monitor"
+    },
+    "startDate": "2025-07",
+    "updatedDate": "2026-09",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "project:demo-malware-analysis-engine",
+    "slug": "demo-malware-analysis-engine",
+    "title": "Malware Analysis Engine",
+    "summary": "Static and memory-forensics feature extraction engine evaluating interpretable ensemble classifiers for identifying obfuscated malware behaviors.",
+    "detailedDescription": "A research prototype combining volatile memory artifact extraction, binary entropy analysis, and interpretable ensemble voting to surface transparent threat indicators for security analysts.",
+    "stage": "in-progress",
+    "categories": ["cybersecurity", "ai-ml"],
+    "topics": ["Malware Analysis", "Memory Forensics", "Explainable ML"],
+    "technologies": ["Python", "C++", "Scikit-learn", "Linux", "Docker"],
+    "thumbnail": {
+      "src": "projects/malware-analysis.png",
+      "alt": "Malware memory forensics and binary feature inspection matrix"
+    },
+    "startDate": "2025-05",
+    "updatedDate": "2026-08",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "project:demo-distributed-task-processing",
+    "slug": "demo-distributed-task-processing",
+    "title": "Distributed Task Processing System",
+    "summary": "Fault-tolerant job orchestration platform featuring idempotent worker queues, adaptive backpressure, and deterministic execution telemetry.",
+    "stage": "completed",
+    "categories": ["cloud-systems"],
+    "topics": [
+      "Distributed Systems",
+      "Worker Orchestration",
+      "Fault Tolerance"
+    ],
+    "technologies": ["Go", "TypeScript", "Redis", "Docker", "Kubernetes"],
+    "thumbnail": {
+      "src": "projects/cloud-systems.png",
+      "alt": "Distributed worker queue and task orchestration topology"
+    },
+    "startDate": "2025-02",
+    "endDate": "2025-11",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 5,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "project:demo-quantitative-analytics-platform",
+    "slug": "demo-quantitative-analytics-platform",
+    "title": "Quantitative Analytics Platform",
+    "summary": "Modular time-series research platform for deterministic signal evaluation, risk-constraint simulation, and reproducible multi-asset backtesting.",
+    "stage": "maintained",
+    "categories": ["quant-trading", "ai-ml"],
+    "topics": ["Quantitative Analytics", "Time-Series", "Backtesting"],
+    "technologies": ["Python", "NumPy", "TypeScript", "FastAPI", "SQL"],
+    "thumbnail": {
+      "src": "projects/quant-trading.png",
+      "alt": "Quantitative time-series market structure analytics chart"
+    },
+    "startDate": "2024-09",
+    "updatedDate": "2026-06",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 6,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-01"
+    }
+  }
+]

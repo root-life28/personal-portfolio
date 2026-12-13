@@ -92,18 +92,22 @@ test('renders the production Research page with hero, 4 interest cards, 5 method
   // Hero wave image loaded cleanly
   await page.waitForLoadState('networkidle');
   const imageMetrics = await page.evaluate(() => {
-    const images = Array.from(document.querySelectorAll('img'));
+    const visibleImages = Array.from(document.querySelectorAll('img')).filter(
+      (img) => getComputedStyle(img).display !== 'none',
+    );
     return {
-      count: images.length,
-      allLoaded: images.every((img) => img.complete && img.naturalWidth > 0),
+      count: visibleImages.length,
+      allLoaded: visibleImages.every(
+        (img) => img.complete && img.naturalWidth > 0,
+      ),
     };
   });
   expect(imageMetrics.count).toBeGreaterThanOrEqual(1);
   expect(imageMetrics.allLoaded).toBe(true);
 
-  // Zero SVGs, zero client JS, zero console/page errors
+  // Zero SVGs, only global theme scripts (pre-paint init + toggle), zero console/page errors
   await expect(page.locator('svg')).toHaveCount(0);
-  await expect(page.locator('script')).toHaveCount(0);
+  expect(await page.locator('script').count()).toBeLessThanOrEqual(2);
   expect(errors).toEqual([]);
 });
 

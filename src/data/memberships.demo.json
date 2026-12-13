@@ -1,0 +1,70 @@
+[
+  {
+    "id": "membership:demo-cloud-security-alliance",
+    "slug": "demo-cloud-security-alliance",
+    "organization": "International Cloud Security Guild",
+    "membershipType": "Senior Member",
+    "startDate": "2024-02",
+    "current": true,
+    "description": "Participating in cloud security architecture working groups focused on zero-trust telemetry, multi-tenant isolation, and explainable alert triage.",
+    "logo": {
+      "src": "credentials/org-csa.png",
+      "alt": "International Cloud Security Guild emblem"
+    },
+    "url": "https://example.invalid/members/icsg-directory",
+    "sampleNotice": "Sample Demo Record",
+    "featured": true,
+    "order": 1,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "membership:demo-interpretable-ai-society",
+    "slug": "demo-interpretable-ai-society",
+    "organization": "Society for Interpretable & Trustworthy AI",
+    "membershipType": "Professional Member",
+    "startDate": "2025-01",
+    "endDate": "2028-01",
+    "description": "Contributing to applied explainability reviews and reproducible benchmark standards for machine learning models in security-critical software.",
+    "logo": {
+      "src": "credentials/org-aiml.png",
+      "alt": "Society for Interpretable & Trustworthy AI emblem"
+    },
+    "url": "https://example.invalid/members/sita-verification",
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 2,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "membership:demo-distributed-systems-forum",
+    "slug": "demo-distributed-systems-forum",
+    "organization": "Cloud & Distributed Systems Practitioners Forum",
+    "membershipType": "Associate Member",
+    "startDate": "2021-06",
+    "endDate": "2024-06",
+    "description": "Engaged in peer technical sessions covering high-availability backend design, container orchestration, and observability engineering.",
+    "logo": {
+      "src": "credentials/org-cloud.png",
+      "alt": "Cloud & Distributed Systems Practitioners Forum emblem"
+    },
+    "sampleNotice": "Sample Demo Record",
+    "featured": false,
+    "order": 3,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

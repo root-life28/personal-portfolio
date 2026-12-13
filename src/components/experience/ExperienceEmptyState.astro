@@ -1,0 +1,43 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { internalRoute } from '@/lib/urls.ts';
+
+export interface Props {
+  heading?: string;
+  description?: string;
+  basePath: string;
+}
+
+const {
+  heading = 'Work Experience — Coming Soon',
+  description = 'Verified software engineering roles, system architecture contributions, and professional experience details will be published here.',
+  basePath,
+} = Astro.props;
+---
+
+<section
+  data-experience-empty
+  aria-labelledby="experience-empty-heading"
+  class="surface-card-subtle flex flex-col items-start gap-4 p-6 sm:p-8"
+>
+  <div class="flex flex-col gap-2">
+    <h2 id="experience-empty-heading" class="text-heading-2 m-0">
+      {heading}
+    </h2>
+    <p class="prose-measure m-0 text-sm leading-relaxed text-text-secondary sm:text-base">
+      {description}
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 pt-1">
+    <Button variant="primary" href={internalRoute('/projects/', basePath)}>
+      Explore Projects
+    </Button>
+    <Button
+      variant="secondary"
+      href={internalRoute('/publications/', basePath)}
+    >
+      View Publications
+    </Button>
+  </div>
+</section>

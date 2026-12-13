@@ -5,12 +5,16 @@ import {
   awardsCollectionSchema,
   certificationsCollectionSchema,
   COLLECTION_TO_ID_PREFIX,
+  contactOverviewSchema,
+  credentialsOverviewSchema,
   educationCollectionSchema,
   experienceCollectionSchema,
+  experienceOverviewSchema,
   membershipsCollectionSchema,
   narrativeFrontmatterSchema,
   profileSchema,
   projectsCollectionSchema,
+  projectsOverviewSchema,
   publicationMetricsSchema,
   publicationsCollectionSchema,
   researchCollectionSchema,
@@ -36,6 +40,10 @@ export const DATA_FILE_MAP = {
   site: 'site.json',
   researchOverview: 'research-overview.json',
   publicationMetrics: 'publication-metrics.json',
+  projectsOverview: 'projects-overview.json',
+  experienceOverview: 'experience-overview.json',
+  credentialsOverview: 'credentials-overview.json',
+  contactOverview: 'contact-overview.json',
   education: 'education.json',
   skills: 'skills.json',
   research: 'research.json',
@@ -77,7 +85,8 @@ const ARRAY_COLLECTION_SCHEMAS: Record<ArrayCollectionName, z.ZodType> = {
   social: socialCollectionSchema,
 };
 
-const SYNTHETIC_MARKER_PATTERN = /\bSYNTHETIC_FIXTURE\b|fixture:/i;
+const SYNTHETIC_MARKER_PATTERN =
+  /\bSYNTHETIC_FIXTURE\b|fixture:|project:demo-|experience:demo-|certification:demo-|award:demo-|membership:demo-/i;
 
 function extractRecordIdFromRaw(
   rawValue: unknown,
@@ -433,6 +442,54 @@ export function validatePortfolioDataset(
     );
   }
 
+  const projectsOverviewResult = projectsOverviewSchema.safeParse(
+    rawInput.projectsOverview,
+  );
+  if (!projectsOverviewResult.success) {
+    collectZodIssues(
+      DATA_FILE_MAP.projectsOverview,
+      rawInput.projectsOverview,
+      projectsOverviewResult.error,
+      issues,
+    );
+  }
+
+  const experienceOverviewResult = experienceOverviewSchema.safeParse(
+    rawInput.experienceOverview,
+  );
+  if (!experienceOverviewResult.success) {
+    collectZodIssues(
+      DATA_FILE_MAP.experienceOverview,
+      rawInput.experienceOverview,
+      experienceOverviewResult.error,
+      issues,
+    );
+  }
+
+  const credentialsOverviewResult = credentialsOverviewSchema.safeParse(
+    rawInput.credentialsOverview,
+  );
+  if (!credentialsOverviewResult.success) {
+    collectZodIssues(
+      DATA_FILE_MAP.credentialsOverview,
+      rawInput.credentialsOverview,
+      credentialsOverviewResult.error,
+      issues,
+    );
+  }
+
+  const contactOverviewResult = contactOverviewSchema.safeParse(
+    rawInput.contactOverview,
+  );
+  if (!contactOverviewResult.success) {
+    collectZodIssues(
+      DATA_FILE_MAP.contactOverview,
+      rawInput.contactOverview,
+      contactOverviewResult.error,
+      issues,
+    );
+  }
+
   const parsedArrays: Partial<Record<ArrayCollectionName, AnyArrayRecord[]>> =
     {};
 
@@ -455,7 +512,11 @@ export function validatePortfolioDataset(
     !profileResult.success ||
     !siteResult.success ||
     !researchOverviewResult.success ||
-    !publicationMetricsResult.success
+    !publicationMetricsResult.success ||
+    !projectsOverviewResult.success ||
+    !experienceOverviewResult.success ||
+    !credentialsOverviewResult.success ||
+    !contactOverviewResult.success
   ) {
     throw new ContentValidationError(issues);
   }
@@ -465,6 +526,10 @@ export function validatePortfolioDataset(
     site: siteResult.data,
     researchOverview: researchOverviewResult.data,
     publicationMetrics: publicationMetricsResult.data,
+    projectsOverview: projectsOverviewResult.data,
+    experienceOverview: experienceOverviewResult.data,
+    credentialsOverview: credentialsOverviewResult.data,
+    contactOverview: contactOverviewResult.data,
     education: parsedArrays.education as PortfolioDataset['education'],
     skills: parsedArrays.skills as PortfolioDataset['skills'],
     research: parsedArrays.research as PortfolioDataset['research'],
@@ -499,6 +564,10 @@ export function validatePortfolioDataset(
   registerId(dataset.site.id, DATA_FILE_MAP.site);
   registerId(dataset.researchOverview.id, DATA_FILE_MAP.researchOverview);
   registerId(dataset.publicationMetrics.id, DATA_FILE_MAP.publicationMetrics);
+  registerId(dataset.projectsOverview.id, DATA_FILE_MAP.projectsOverview);
+  registerId(dataset.experienceOverview.id, DATA_FILE_MAP.experienceOverview);
+  registerId(dataset.credentialsOverview.id, DATA_FILE_MAP.credentialsOverview);
+  registerId(dataset.contactOverview.id, DATA_FILE_MAP.contactOverview);
 
   // Stage 3: Per-collection slug uniqueness + Stage 6 public verification rules.
   const arrayCollections = Object.keys(
@@ -671,8 +740,32 @@ export function validatePortfolioDataset(
     });
   }
 
-  // projects -> skills & research
+  // projects -> categories, skills & research
+  const validProjectCategories = new Set(
+    dataset.projectsOverview.categories.map((cat) => cat.id),
+  );
+  const validCategoryList = [...validProjectCategories].join(', ');
+
   for (const record of dataset.projects) {
+    checkDuplicateReferences(
+      DATA_FILE_MAP.projects,
+      record.id,
+      'categories',
+      record.categories,
+      issues,
+    );
+    for (const categoryId of record.categories ?? []) {
+      if (!validProjectCategories.has(categoryId)) {
+        issues.push({
+          file: DATA_FILE_MAP.projects,
+          recordId: record.id,
+          field: 'categories',
+          message: `Unknown project category "${categoryId}" (not configured in projects-overview.json)`,
+          suggestion: `Use one of the configured categories (${validCategoryList}) or add "${categoryId}" to src/data/projects-overview.json.`,
+        });
+      }
+    }
+
     checkDuplicateReferences(
       DATA_FILE_MAP.projects,
       record.id,
@@ -755,6 +848,28 @@ export function validatePortfolioDataset(
     addEdges(record.id, record.skillIds);
   }
 
+  // certifications -> skills
+  for (const record of dataset.certifications) {
+    checkDuplicateReferences(
+      DATA_FILE_MAP.certifications,
+      record.id,
+      'skillIds',
+      record.skillIds,
+      issues,
+    );
+    for (const skillId of record.skillIds ?? []) {
+      if (!skillsById.has(skillId)) {
+        issues.push({
+          file: DATA_FILE_MAP.certifications,
+          recordId: record.id,
+          field: 'skillIds',
+          message: `Referenced skill "${skillId}" does not exist in skills.json`,
+        });
+      }
+    }
+    addEdges(record.id, record.skillIds);
+  }
+
   // Acyclicity guard across the relationship graph.
   const cycle = detectCycles(graph);
   if (cycle) {
@@ -780,15 +895,17 @@ export function validatePortfolioDataset(
       );
     }
     if (dataset.profile.resumeAsset) {
+      const publicRoot = path.resolve(options.assetRoot, '../../public');
       checkLocalAsset(
         DATA_FILE_MAP.profile,
         dataset.profile.id,
         'resumeAsset',
         dataset.profile.resumeAsset,
-        options.assetRoot,
+        publicRoot,
         issues,
       );
     }
+
     if (dataset.site.socialImage) {
       checkLocalAsset(
         DATA_FILE_MAP.site,
@@ -800,6 +917,16 @@ export function validatePortfolioDataset(
       );
     }
     for (const project of dataset.projects) {
+      if (project.thumbnail) {
+        checkLocalAsset(
+          DATA_FILE_MAP.projects,
+          project.id,
+          'thumbnail.src',
+          project.thumbnail.src,
+          options.assetRoot,
+          issues,
+        );
+      }
       project.media?.forEach((item, index) => {
         checkLocalAsset(
           DATA_FILE_MAP.projects,
@@ -810,6 +937,52 @@ export function validatePortfolioDataset(
           issues,
         );
       });
+    }
+    for (const cert of dataset.certifications) {
+      if (cert.logo) {
+        checkLocalAsset(
+          DATA_FILE_MAP.certifications,
+          cert.id,
+          'logo.src',
+          cert.logo.src,
+          options.assetRoot,
+          issues,
+        );
+      }
+      if (cert.thumbnail) {
+        checkLocalAsset(
+          DATA_FILE_MAP.certifications,
+          cert.id,
+          'thumbnail.src',
+          cert.thumbnail.src,
+          options.assetRoot,
+          issues,
+        );
+      }
+    }
+    for (const award of dataset.awards) {
+      if (award.image) {
+        checkLocalAsset(
+          DATA_FILE_MAP.awards,
+          award.id,
+          'image.src',
+          award.image.src,
+          options.assetRoot,
+          issues,
+        );
+      }
+    }
+    for (const membership of dataset.memberships) {
+      if (membership.logo) {
+        checkLocalAsset(
+          DATA_FILE_MAP.memberships,
+          membership.id,
+          'logo.src',
+          membership.logo.src,
+          options.assetRoot,
+          issues,
+        );
+      }
     }
   }
 
@@ -920,6 +1093,31 @@ export function validatePortfolioDataset(
     }
   }
 
+  if (forbidFixtureMarkers && dataset.profile.publicEmail) {
+    issues.push({
+      file: DATA_FILE_MAP.profile,
+      field: 'publicEmail',
+      message:
+        'Public email is disabled by the LinkedIn-first privacy policy. Remove this field.',
+    });
+  }
+  if (
+    dataset.contactOverview.primaryProfileId &&
+    !dataset.social.some(
+      (record) =>
+        record.id === dataset.contactOverview.primaryProfileId &&
+        record.status === 'published' &&
+        record.visibility === 'public' &&
+        record.verification?.state === 'confirmed',
+    )
+  ) {
+    issues.push({
+      file: DATA_FILE_MAP.contactOverview,
+      field: 'primaryProfileId',
+      message:
+        'Primary contact must reference a confirmed public social profile.',
+    });
+  }
   // Stage 9: Synthetic fixture marker leak guard for production datasets.
   if (forbidFixtureMarkers) {
     scanValueForFixtureMarkers(
@@ -947,6 +1145,34 @@ export function validatePortfolioDataset(
       dataset.publicationMetrics,
       DATA_FILE_MAP.publicationMetrics,
       dataset.publicationMetrics.id,
+      '(root)',
+      issues,
+    );
+    scanValueForFixtureMarkers(
+      dataset.projectsOverview,
+      DATA_FILE_MAP.projectsOverview,
+      dataset.projectsOverview.id,
+      '(root)',
+      issues,
+    );
+    scanValueForFixtureMarkers(
+      dataset.experienceOverview,
+      DATA_FILE_MAP.experienceOverview,
+      dataset.experienceOverview.id,
+      '(root)',
+      issues,
+    );
+    scanValueForFixtureMarkers(
+      dataset.credentialsOverview,
+      DATA_FILE_MAP.credentialsOverview,
+      dataset.credentialsOverview.id,
+      '(root)',
+      issues,
+    );
+    scanValueForFixtureMarkers(
+      dataset.contactOverview,
+      DATA_FILE_MAP.contactOverview,
+      dataset.contactOverview.id,
       '(root)',
       issues,
     );

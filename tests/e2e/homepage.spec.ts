@@ -71,7 +71,7 @@ test('renders the production homepage with hero, wave Canvas animation, focus ar
   await toggleBtn.click();
   await expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
 
-  // No horizontal overflow, zero SVGs, at most 1 deferred script, zero errors
+  // No horizontal overflow, zero SVGs, only theme init/toggle + deferred wave script, zero errors
   await page.waitForLoadState('networkidle');
   expect(
     await page.evaluate(
@@ -79,7 +79,7 @@ test('renders the production homepage with hero, wave Canvas animation, focus ar
     ),
   ).toBe(true);
   await expect(page.locator('svg')).toHaveCount(0);
-  expect(await page.locator('script').count()).toBeLessThanOrEqual(1);
+  expect(await page.locator('script').count()).toBeLessThanOrEqual(3);
   expect(errors).toEqual([]);
 });
 
@@ -90,7 +90,7 @@ test.describe('reduced motion on homepage', () => {
     page,
   }) => {
     await page.goto('/');
-    const fallbackImg = page.locator('[data-wave-fallback]');
+    const fallbackImg = page.locator('[data-wave-fallback].theme-only-dark');
     await expect(fallbackImg).toBeVisible();
     expect(await fallbackImg.getAttribute('data-canvas-active')).not.toBe(
       'true',
@@ -113,7 +113,9 @@ test.describe('without JavaScript', () => {
     await expect(
       page.getByRole('heading', { name: 'Md Muzahidul Islam', level: 1 }),
     ).toBeVisible();
-    await expect(page.locator('[data-wave-fallback]')).toBeVisible();
+    await expect(
+      page.locator('[data-wave-fallback].theme-only-dark'),
+    ).toBeVisible();
     await expect(
       page.locator('section[aria-label="Portfolio overview"] article'),
     ).toHaveCount(6);

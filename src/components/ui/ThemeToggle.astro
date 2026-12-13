@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import moonIcon from '@/assets/icons/theme/moon.png';
+import sunIcon from '@/assets/icons/theme/sun.png';
+
+export interface Props {
+  size?: 'sm' | 'md';
+  variant?: 'icon' | 'labeled';
+  class?: string;
+}
+
+const { size = 'sm', variant = 'icon', class: className } = Astro.props;
+const iconPx = size === 'md' ? 22 : 20;
+const iconClass = size === 'md' ? 'h-[22px] w-[22px]' : 'h-5 w-5';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-active-theme="dark"
+  aria-label="Switch to light mode"
+  title="Switch to light mode"
+  aria-pressed="false"
+  class:list={[
+    'focus-ring inline-flex cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface-subtle/80 text-text-primary transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)] hover:bg-bg-surface-hover',
+    variant === 'labeled'
+      ? 'min-h-11 gap-2.5 px-3 text-sm font-medium'
+      : 'h-10 w-10 shrink-0',
+    className,
+  ]}
+>
+  <!-- Sun icon shown in dark mode (click switches to light mode) -->
+  <Image
+    src={sunIcon}
+    alt=""
+    width={iconPx}
+    height={iconPx}
+    widths={[iconPx, iconPx * 2]}
+    sizes={`${iconPx}px`}
+    format="webp"
+    loading="eager"
+    decoding="async"
+    aria-hidden="true"
+    data-theme-icon="sun"
+    class:list={[
+      'theme-only-dark block shrink-0 select-none object-contain',
+      iconClass,
+    ]}
+  />
+
+  <!-- Moon icon shown in light mode (click switches to dark mode) -->
+  <Image
+    src={moonIcon}
+    alt=""
+    width={iconPx}
+    height={iconPx}
+    widths={[iconPx, iconPx * 2]}
+    sizes={`${iconPx}px`}
+    format="webp"
+    loading="eager"
+    decoding="async"
+    aria-hidden="true"
+    data-theme-icon="moon"
+    class:list={[
+      'theme-only-light block shrink-0 select-none object-contain',
+      iconClass,
+    ]}
+  />
+
+  {variant === 'labeled' && (
+    <>
+      <span class="theme-only-dark">Light Mode</span>
+      <span class="theme-only-light">Dark Mode</span>
+    </>
+  )}
+</button>

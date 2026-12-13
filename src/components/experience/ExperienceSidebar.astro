@@ -1,0 +1,122 @@
+---
+import ExperienceIcon from '@/components/experience/ExperienceIcon.astro';
+import type { ExperienceSidebarStats } from '@/lib/experience.ts';
+
+export interface Props {
+  stats: ExperienceSidebarStats;
+  heading?: string;
+  coreAreasHeading?: string;
+}
+
+const {
+  stats,
+  heading = 'At a Glance',
+  coreAreasHeading = 'Core Areas',
+} = Astro.props;
+
+const orgLabel =
+  stats.organizationCount === 1 ? 'Organization' : 'Organizations';
+const projectLabel =
+  stats.projectCount === 1 ? 'Major Project' : 'Major Projects';
+---
+
+<aside
+  aria-label={heading}
+  data-experience-sidebar
+  class="pub-card rounded-[var(--radius-lg)] border-[var(--color-panel-border)] p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
+>
+  <div class="flex items-center gap-2.5 border-b border-[var(--color-divider)] pb-4">
+    <ExperienceIcon name="glance-chart" size="md" />
+    <h2 class="m-0 font-sans text-base font-semibold tracking-tight text-text-primary">
+      {heading}
+    </h2>
+  </div>
+
+  <dl class="m-0 divide-y divide-[var(--color-divider)]">
+    <div class="flex items-center gap-3.5 py-4">
+      <span
+        aria-hidden="true"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-icon-ring-border)] bg-[var(--color-icon-ring-bg)] shadow-[var(--color-icon-ring-shadow)]"
+      >
+        <ExperienceIcon name="duration-badge" size="lg" />
+      </span>
+      <div class="flex flex-col gap-0.5">
+        <dd
+          data-experience-stat="duration"
+          class="m-0 font-sans text-[1.375rem] leading-tight font-bold tracking-tight tabular-nums text-text-primary"
+        >
+          {stats.durationLabel}
+        </dd>
+        <dt class="font-sans text-xs font-medium text-text-secondary">
+          Professional Experience
+        </dt>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3.5 py-4">
+      <span
+        aria-hidden="true"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-icon-ring-border)] bg-[var(--color-icon-ring-bg)] shadow-[var(--color-icon-ring-shadow)]"
+      >
+        <ExperienceIcon name="organization" size="md" />
+      </span>
+      <div class="flex flex-col gap-0.5">
+        <dd
+          data-experience-stat="organizations"
+          class="m-0 font-sans text-[1.375rem] leading-tight font-bold tracking-tight tabular-nums text-text-primary"
+        >
+          {stats.organizationCount}
+        </dd>
+        <dt class="font-sans text-xs font-medium text-text-secondary">
+          {orgLabel}
+        </dt>
+      </div>
+    </div>
+
+    {stats.projectCount > 0 && (
+      <div class="flex items-center gap-3.5 py-4">
+        <span
+          aria-hidden="true"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-icon-ring-border)] bg-[var(--color-icon-ring-bg)] shadow-[var(--color-icon-ring-shadow)]"
+        >
+          <ExperienceIcon name="projects-metric" size="md" />
+        </span>
+        <div class="flex flex-col gap-0.5">
+          <dd
+            data-experience-stat="projects"
+            class="m-0 font-sans text-[1.375rem] leading-tight font-bold tracking-tight tabular-nums text-text-primary"
+          >
+            {stats.projectCount}
+          </dd>
+          <dt class="font-sans text-xs font-medium text-text-secondary">
+            {projectLabel}
+          </dt>
+        </div>
+      </div>
+    )}
+  </dl>
+
+  {stats.coreAreas.length > 0 && (
+    <div class="border-t border-[var(--color-divider)] pt-5">
+      <div class="flex items-center gap-2.5">
+        <ExperienceIcon name="core-areas" size="md" />
+        <h3 class="m-0 font-sans text-base font-semibold tracking-tight text-text-primary">
+          {coreAreasHeading}
+        </h3>
+      </div>
+
+      <ul
+        data-experience-core-areas
+        class="m-0 mt-3.5 flex list-none flex-wrap gap-2 p-0"
+      >
+        {stats.coreAreas.map((area) => (
+          <li>
+            <span class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-chip-border)] bg-[var(--color-chip-bg)] px-2.5 py-1.5 font-sans text-xs leading-none font-medium text-[var(--color-chip-text)]">
+              {area}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</aside>

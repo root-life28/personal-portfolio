@@ -1,39 +1,16 @@
 ---
 import Container from '@/components/ui/Container.astro';
 
-interface FocusArea {
-  readonly title: string;
-  readonly description: string;
-  readonly iconClass: string;
+import type { Profile } from '@/types/content.ts';
+interface Props {
+  areas?: Profile['focusAreas'];
 }
-
-const focusAreas: readonly FocusArea[] = [
-  {
-    title: 'AI for Security',
-    description: 'Threat & Anomaly Detection',
-    iconClass: 'icon-shield',
-  },
-  {
-    title: 'Cloud Computing',
-    description: 'Scalable & Reliable Systems',
-    iconClass: 'icon-layers',
-  },
-  {
-    title: 'Explainable AI',
-    description: 'Interpretable & Trustworthy',
-    iconClass: 'icon-nodes',
-  },
-  {
-    title: 'System Performance',
-    description: 'Optimization & Scalability',
-    iconClass: 'icon-bars',
-  },
-];
+const { areas: focusAreas = [] } = Astro.props;
 ---
 
 <section
   aria-label="Professional focus areas"
-  class="border-b border-[var(--color-divider)] bg-[rgba(11,15,23,0.65)]"
+  class="border-b border-[var(--color-divider)] bg-[var(--color-strip-bg)]"
 >
   <Container size="wide" class="py-7 sm:py-8">
     <ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[var(--color-divider)]">
@@ -45,7 +22,10 @@ const focusAreas: readonly FocusArea[] = [
             index < focusAreas.length - 1 && 'lg:pr-7',
           ]}
         >
-          <span aria-hidden="true" class:list={['line-icon', area.iconClass]} />
+          <span
+            aria-hidden="true"
+            class:list={['line-icon', `icon-${area.icon}`]}
+          />
           <div class="min-w-0">
             <p class="m-0 font-sans text-[0.9375rem] font-semibold tracking-tight text-text-primary">
               {area.title}
