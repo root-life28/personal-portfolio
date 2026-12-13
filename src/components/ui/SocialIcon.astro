@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import contactIcon from '@/assets/icons/contact.png';
+import emailIcon from '@/assets/icons/email.png';
+import githubIcon from '@/assets/icons/github.png';
+import googleScholarIcon from '@/assets/icons/google-scholar.png';
+import linkedinIcon from '@/assets/icons/linkedin.png';
+import type { SocialIconKind } from '@/lib/social.ts';
+
+export interface Props {
+  kind: SocialIconKind;
+  size?: 18 | 20 | 22;
+  class?: string;
+}
+
+const { kind, size = 20, class: className = '' } = Astro.props;
+
+const ICON_ASSET_MAP: Record<SocialIconKind, ImageMetadata> = {
+  github: githubIcon,
+  linkedin: linkedinIcon,
+  'google-scholar': googleScholarIcon,
+  email: emailIcon,
+  contact: contactIcon,
+};
+
+const asset = ICON_ASSET_MAP[kind];
+---
+
+<Image
+  src={asset}
+  alt=""
+  aria-hidden="true"
+  width={size}
+  height={size}
+  widths={[size, size * 2]}
+  sizes={`${size}px`}
+  format="webp"
+  loading="eager"
+  decoding="async"
+  data-social-icon={kind}
+  class:list={['inline-block shrink-0 select-none object-contain', className]}
+/>

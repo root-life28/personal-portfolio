@@ -1,0 +1,51 @@
+---
+export interface Props {
+  variant?: 'default' | 'accent' | 'outline';
+  size?: 'sm' | 'md';
+  href?: string;
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  size = 'md',
+  href,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  default:
+    'bg-bg-surface text-text-primary border-[var(--color-border-subtle)]',
+  accent:
+    'bg-[var(--color-accent-muted)] text-accent border-[var(--color-accent-border)]',
+  outline:
+    'bg-transparent text-text-secondary border-[var(--color-border-default)]',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-2.5 py-1 text-xs rounded-[var(--radius-sm)]',
+  md: 'px-3 py-1.5 text-xs sm:text-sm rounded-[var(--radius-sm)]',
+};
+
+const interactiveClasses = href
+  ? 'focus-ring min-h-11 no-underline transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)] hover:text-accent'
+  : '';
+
+const classes = [
+  'inline-flex items-center justify-center border font-mono font-medium leading-none',
+  variantClasses[variant],
+  sizeClasses[size],
+  interactiveClasses,
+  className,
+];
+---
+
+{href ? (
+  <a href={href} class:list={classes}>
+    <slot />
+  </a>
+) : (
+  <span class:list={classes}>
+    <slot />
+  </span>
+)}

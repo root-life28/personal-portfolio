@@ -1,0 +1,62 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  highlight?: string;
+  description?: string;
+  level?: 1 | 2 | 3;
+  align?: 'left' | 'center';
+  class?: string;
+  id?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  highlight,
+  description,
+  level = 2,
+  align = 'left',
+  class: className = '',
+  id,
+} = Astro.props;
+
+const HeadingTag = level === 1 ? 'h1' : level === 3 ? 'h3' : 'h2';
+const headingClass =
+  level === 1
+    ? 'text-heading-1'
+    : level === 3
+      ? 'text-heading-3'
+      : 'text-heading-2';
+
+const alignClass =
+  align === 'center'
+    ? 'items-center text-center mx-auto'
+    : 'items-start text-left';
+---
+
+<div class:list={['flex flex-col gap-3', alignClass, className]}>
+  {eyebrow && (
+    <div
+      class:list={[
+        'inline-flex items-center gap-3',
+        align === 'center' && 'justify-center',
+      ]}
+    >
+      <span class="text-eyebrow">{eyebrow}</span>
+      <span class="eyebrow-rule" aria-hidden="true" />
+    </div>
+  )}
+
+  <HeadingTag id={id} class={headingClass}>
+    {title} {highlight && <span class="text-accent">{highlight}</span>}
+  </HeadingTag>
+
+  {description && (
+    <p
+      class:list={['text-lead prose-measure', align === 'center' && 'mx-auto']}
+    >
+      {description}
+    </p>
+  )}
+</div>

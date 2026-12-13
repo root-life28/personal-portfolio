@@ -1,0 +1,87 @@
+---
+export interface Props {
+  id: string;
+  name?: string;
+  label: string;
+  rows?: number;
+  value?: string;
+  placeholder?: string;
+  helperText?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  name = id,
+  label,
+  rows = 4,
+  value,
+  placeholder,
+  helperText,
+  error,
+  required = false,
+  disabled = false,
+  readonly = false,
+  class: className = '',
+} = Astro.props;
+
+const helperId = helperText ? `${id}-helper` : undefined;
+const errorId = error ? `${id}-error` : undefined;
+const describedBy = [errorId, helperId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['flex flex-col gap-2', className]}>
+  <label
+    for={id}
+    class:list={[
+      'text-sm font-medium text-text-primary',
+      disabled && 'opacity-60',
+    ]}
+  >
+    {label}
+    {required && (
+      <span aria-hidden="true" class="ml-1 text-accent">
+        *
+      </span>
+    )}
+  </label>
+
+  <textarea
+    id={id}
+    name={name}
+    rows={rows}
+    placeholder={placeholder}
+    required={required}
+    disabled={disabled}
+    readonly={readonly}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={describedBy}
+    class:list={[
+      'focus-ring min-h-28 w-full resize-y rounded-[var(--radius-md)] border bg-bg-surface-subtle px-3.5 py-2.5 text-sm leading-relaxed text-text-primary placeholder:text-text-muted transition-colors duration-[var(--duration-fast)]',
+      error
+        ? 'border-[var(--color-status-error-border)] focus-visible:outline-status-error'
+        : 'border-[var(--color-border-default)] hover:border-[var(--color-border-strong)] focus:border-[var(--color-accent-border-strong)]',
+      disabled && 'cursor-not-allowed opacity-55',
+    ]}
+  >{value}</textarea>
+
+  {error && (
+    <p
+      id={errorId}
+      role="alert"
+      class="text-xs font-medium text-status-error-soft"
+    >
+      {error}
+    </p>
+  )}
+
+  {helperText && (
+    <p id={helperId} class="text-xs text-text-secondary">
+      {helperText}
+    </p>
+  )}
+</div>

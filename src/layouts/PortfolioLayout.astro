@@ -1,0 +1,85 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import Container from '@/components/ui/Container.astro';
+import {
+  canonicalUrl,
+  getPortfolio,
+  getPublicInterests,
+  getPublicProfile,
+  getPublicSocialLinks,
+  getSiteConfig,
+} from '@/lib/index.ts';
+
+export interface Props {
+  title: string;
+  description?: string;
+  fullBleed?: boolean;
+  robots?: string;
+  noCanonical?: boolean;
+}
+
+const {
+  title,
+  description,
+  fullBleed = false,
+  robots = 'index, follow',
+  noCanonical = false,
+} = Astro.props;
+
+// Enforce build-time content validation and consume only validated public selectors.
+const portfolio = getPortfolio();
+const profile = getPublicProfile(portfolio);
+const site = getSiteConfig(portfolio);
+const interests = getPublicInterests(portfolio);
+const socialLinks = getPublicSocialLinks(portfolio);
+const currentPath = Astro.url.pathname;
+const metaDescription = description ?? site.defaultDescription;
+const pageCanonical = noCanonical ? undefined : canonicalUrl(currentPath, site);
+---
+
+<!doctype html>
+<html lang={site.locale} id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content={robots} />
+    <meta name="description" content={metaDescription} />
+    {pageCanonical && <link rel="canonical" href={pageCanonical} />}
+    <title>{title}</title>
+  </head>
+  <body class="bg-midnight-atmosphere flex min-h-dvh flex-col text-text-body antialiased">
+    <a
+      href="#main-content"
+      class="focus-ring sr-only fixed left-4 top-4 z-[var(--z-skip)] rounded-[var(--radius-sm)] bg-accent px-4 py-2 text-sm font-semibold text-accent-fg focus:not-sr-only"
+    >
+      Skip to main content
+    </a>
+
+    <Header
+      ownerName={profile.name}
+      currentPath={currentPath}
+      basePath={site.basePath}
+      socialLinks={socialLinks}
+    />
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      {fullBleed ? (
+        <slot />
+      ) : (
+        <Container size="wide" class="py-12 sm:py-16">
+          <slot />
+        </Container>
+      )}
+    </main>
+
+    <Footer
+      profile={profile}
+      site={site}
+      interests={interests}
+      socialLinks={socialLinks}
+      currentPath={currentPath}
+    />
+  </body>
+</html>

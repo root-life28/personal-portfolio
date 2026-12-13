@@ -1,0 +1,50 @@
+---
+export interface Props {
+  variant?: 'accent' | 'neutral' | 'success' | 'warning' | 'error';
+  size?: 'sm' | 'md';
+  dot?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'neutral',
+  size = 'md',
+  dot = false,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  accent:
+    'bg-[var(--color-accent-muted)] text-accent border-[var(--color-accent-border)]',
+  neutral:
+    'bg-bg-surface text-text-secondary border-[var(--color-border-default)]',
+  success:
+    'bg-[var(--color-status-success-bg)] text-status-success border-[var(--color-status-success-border)]',
+  warning:
+    'bg-[var(--color-status-warning-bg)] text-status-warning border-[var(--color-status-warning-border)]',
+  error:
+    'bg-[var(--color-status-error-bg)] text-status-error-soft border-[var(--color-status-error-border)]',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-2.5 py-0.5 text-[11px]',
+  md: 'px-3 py-1 text-xs',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border font-mono font-medium tracking-wide',
+    variantClasses[variant],
+    sizeClasses[size],
+    className,
+  ]}
+>
+  {dot && (
+    <span
+      aria-hidden="true"
+      class="inline-block h-1.5 w-1.5 rounded-full bg-current"
+    />
+  )}
+  <slot />
+</span>

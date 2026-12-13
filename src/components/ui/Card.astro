@@ -1,0 +1,42 @@
+---
+export interface Props {
+  variant?: 'default' | 'elevated' | 'accent' | 'subtle';
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  interactive?: boolean;
+  as?: 'div' | 'article' | 'section' | 'li';
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  padding = 'md',
+  interactive = false,
+  as: Element = 'div',
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  default: 'surface-card',
+  elevated: 'surface-card-elevated',
+  accent: 'surface-card-accent',
+  subtle: 'surface-card-subtle',
+};
+
+const paddingClasses: Record<NonNullable<Props['padding']>, string> = {
+  none: 'p-0',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-7 sm:p-8',
+};
+---
+
+<Element
+  class:list={[
+    variantClasses[variant],
+    paddingClasses[padding],
+    interactive && 'surface-interactive',
+    className,
+  ]}
+>
+  <slot />
+</Element>

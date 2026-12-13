@@ -1,0 +1,33 @@
+---
+export interface Props {
+  size?: 'narrow' | 'default' | 'wide' | 'full';
+  as?: 'div' | 'section' | 'main' | 'header' | 'footer' | 'article';
+  class?: string;
+  id?: string;
+}
+
+const {
+  size = 'default',
+  as: Element = 'div',
+  class: className = '',
+  id,
+} = Astro.props;
+
+const maxWidthClass: Record<NonNullable<Props['size']>, string> = {
+  narrow: 'max-w-[var(--container-narrow)]',
+  default: 'max-w-[var(--container-default)]',
+  wide: 'max-w-[var(--container-wide)]',
+  full: 'max-w-none',
+};
+---
+
+<Element
+  id={id}
+  class:list={[
+    'mx-auto w-full px-5 sm:px-8 lg:px-12',
+    maxWidthClass[size],
+    className,
+  ]}
+>
+  <slot />
+</Element>

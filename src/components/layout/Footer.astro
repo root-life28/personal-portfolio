@@ -1,0 +1,230 @@
+---
+import Container from '@/components/ui/Container.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import {
+  FOOTER_EXPLORE_ITEMS,
+  FOOTER_WORK_ITEMS,
+  isRouteActive,
+} from '@/lib/navigation.ts';
+import { getSupportedSocialLinks } from '@/lib/social.ts';
+import { assetUrl, internalRoute, mailtoUrl } from '@/lib/urls.ts';
+import type {
+  Profile,
+  SiteConfig,
+  SkillRecord,
+  SocialRecord,
+} from '@/types/content.ts';
+
+export interface Props {
+  profile: Profile;
+  site: SiteConfig;
+  interests?: readonly SkillRecord[];
+  socialLinks?: readonly SocialRecord[];
+  currentPath?: string;
+  year?: number;
+}
+
+const {
+  profile,
+  site,
+  interests = [],
+  socialLinks = [],
+  currentPath = '/',
+  year = new Date().getFullYear(),
+} = Astro.props;
+
+const basePath = site.basePath;
+const contactHref = internalRoute('/contact/', basePath);
+const contactActive = isRouteActive(currentPath, '/contact/', basePath);
+
+const showEmail =
+  Boolean(profile.publicEmail) && site.contactPreferences?.showEmail === true;
+const emailHref =
+  showEmail && profile.publicEmail ? mailtoUrl(profile.publicEmail) : undefined;
+
+const resumeHref = profile.resumeAsset
+  ? assetUrl(profile.resumeAsset, basePath)
+  : undefined;
+
+const highlightedInterests = interests.slice(0, 4).map((item) => item.label);
+const supportedSocials = getSupportedSocialLinks(socialLinks);
+---
+
+<footer class="site-footer mt-auto">
+  <div class="footer-horizon" aria-hidden="true" />
+
+  <Container size="wide" class="py-12 sm:py-14 lg:py-16">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <!-- Column 1: Personal brand and verified identity -->
+      <div class="flex flex-col gap-3 sm:col-span-2 lg:col-span-5">
+        <p class="font-sans text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">
+          {profile.name}
+        </p>
+
+        {profile.headline && (
+          <p class="text-sm leading-relaxed text-text-body sm:text-base">
+            {profile.headline}
+          </p>
+        )}
+
+        {highlightedInterests.length > 0 && (
+          <p class="max-w-[46ch] text-sm leading-relaxed text-text-secondary">
+            <span class="sr-only">Stated areas of interest: </span>
+            {highlightedInterests.join(' · ')}
+          </p>
+        )}
+
+        {resumeHref && (
+          <div class="pt-2">
+            <a
+              href={resumeHref}
+              download
+              class="focus-ring inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] px-4 py-2 text-sm font-medium text-accent no-underline transition-colors duration-[var(--duration-fast)] hover:border-accent hover:bg-accent hover:text-accent-fg"
+            >
+              <span>Download CV</span>
+              <span aria-hidden="true" class="font-mono text-xs">
+                ↓
+              </span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- Column 2: Explore -->
+      <nav aria-label="Footer explore" class="lg:col-span-2">
+        <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
+          Explore
+        </h2>
+        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+          {FOOTER_EXPLORE_ITEMS.map((item) => {
+            const href = internalRoute(item.route, basePath);
+            const active = isRouteActive(currentPath, item.route, basePath);
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'focus-ring inline-flex min-h-11 items-center rounded-[2px] text-sm no-underline transition-colors duration-[var(--duration-fast)]',
+                    active
+                      ? 'font-medium text-accent'
+                      : 'text-text-secondary hover:text-text-primary',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <!-- Column 3: Work -->
+      <nav aria-label="Footer work" class="lg:col-span-2">
+        <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
+          Work
+        </h2>
+        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+          {FOOTER_WORK_ITEMS.map((item) => {
+            const href = internalRoute(item.route, basePath);
+            const active = isRouteActive(currentPath, item.route, basePath);
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'focus-ring inline-flex min-h-11 items-center rounded-[2px] text-sm no-underline transition-colors duration-[var(--duration-fast)]',
+                    active
+                      ? 'font-medium text-accent'
+                      : 'text-text-secondary hover:text-text-primary',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <!-- Column 4: Connect -->
+      <nav aria-label="Footer connect" class="lg:col-span-3">
+        <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
+          Connect
+        </h2>
+        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+          {supportedSocials.map(({ record, platform }) => (
+            <li>
+              <a
+                href={record.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm text-text-secondary no-underline transition-colors duration-[var(--duration-fast)] hover:text-text-primary"
+              >
+                <SocialIcon
+                  kind={platform}
+                  size={20}
+                  class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
+                />
+                <span>{record.label}</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+
+          {emailHref && (
+            <li>
+              <a
+                href={emailHref}
+                class="focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm text-text-secondary no-underline transition-colors duration-[var(--duration-fast)] hover:text-text-primary"
+              >
+                <SocialIcon
+                  kind="email"
+                  size={20}
+                  class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
+                />
+                <span>Email</span>
+              </a>
+            </li>
+          )}
+
+          <li>
+            <a
+              href={contactHref}
+              aria-current={contactActive ? 'page' : undefined}
+              class:list={[
+                'focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm no-underline transition-colors duration-[var(--duration-fast)]',
+                contactActive
+                  ? 'font-medium text-accent'
+                  : 'text-text-secondary hover:text-text-primary',
+              ]}
+            >
+              <SocialIcon
+                kind="contact"
+                size={20}
+                class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
+              />
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Bottom copyright and back-to-top bar -->
+    <div class="mt-12 flex items-center justify-between gap-4 border-t border-[var(--color-divider)] pt-6">
+      <p class="m-0 text-xs text-text-secondary sm:text-sm">
+        © {year} {profile.name}. All rights reserved.
+      </p>
+
+      <a
+        href="#top"
+        aria-label="Back to top"
+        class="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-default)] bg-bg-surface text-text-primary no-underline transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)] hover:bg-bg-surface-hover hover:text-accent"
+      >
+        <span class="chevron-up" aria-hidden="true" />
+      </a>
+    </div>
+  </Container>
+</footer>

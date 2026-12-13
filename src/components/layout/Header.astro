@@ -1,0 +1,160 @@
+---
+import Container from '@/components/ui/Container.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { isRouteActive, PRIMARY_NAV_ITEMS } from '@/lib/navigation.ts';
+import { getSupportedSocialLinks } from '@/lib/social.ts';
+import { internalRoute } from '@/lib/urls.ts';
+import type { SocialRecord } from '@/types/content.ts';
+
+export interface Props {
+  ownerName: string;
+  currentPath: string;
+  basePath?: string;
+  socialLinks?: readonly SocialRecord[];
+}
+
+const {
+  ownerName,
+  currentPath,
+  basePath = '/',
+  socialLinks = [],
+} = Astro.props;
+const homeHref = internalRoute('/', basePath);
+const supportedSocials = getSupportedSocialLinks(socialLinks);
+---
+
+<header class="site-header">
+  <Container
+    size="wide"
+    class="relative flex min-h-[var(--header-height)] items-center justify-between gap-4"
+  >
+    <a
+      href={homeHref}
+      class="focus-ring inline-flex min-h-11 items-center gap-3 rounded-[var(--radius-sm)] py-1 no-underline"
+    >
+      <span
+        aria-hidden="true"
+        class="font-sans text-2xl font-bold tracking-tight text-accent sm:text-[1.625rem]"
+      >
+        MI
+      </span>
+      <span class="font-sans text-[1.0625rem] font-semibold tracking-tight text-text-primary sm:text-[1.1875rem]">
+        {ownerName}
+      </span>
+    </a>
+
+    <!-- Desktop primary navigation + compact social icons when space allows -->
+    <div class="hidden items-center gap-5 lg:flex">
+      <nav aria-label="Primary navigation">
+        <ul class="m-0 flex list-none items-stretch gap-5 p-0 xl:gap-7">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const href = internalRoute(item.route, basePath);
+            const active = isRouteActive(currentPath, item.route, basePath);
+            return (
+              <li class="flex items-stretch">
+                <a
+                  href={href}
+                  data-label={item.label}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'focus-ring relative inline-flex h-[var(--header-height)] flex-col items-center justify-center bg-transparent px-1 text-base no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] after:pointer-events-none after:invisible after:h-0 after:overflow-hidden after:font-semibold after:select-none after:content-[attr(data-label)]',
+                    active
+                      ? 'font-semibold text-accent'
+                      : 'font-medium text-text-secondary hover:text-text-primary',
+                  ]}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      'pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px]',
+                      active ? 'bg-accent' : 'bg-transparent',
+                    ]}
+                  />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {supportedSocials.length > 0 && (
+        <div
+          aria-label="Header social profiles"
+          class="hidden items-center gap-1.5 border-l border-[var(--color-divider)] pl-4 xl:flex"
+        >
+          {supportedSocials.map(({ record, platform }) => (
+            <a
+              href={record.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${record.label} (opens in a new tab)`}
+              class="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] opacity-80 transition-opacity duration-[var(--duration-fast)] hover:opacity-100"
+            >
+              <SocialIcon kind={platform} size={20} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Accessible zero-JS mobile navigation disclosure -->
+    <details class="mobile-nav-details lg:hidden">
+      <summary
+        aria-label="Toggle navigation menu"
+        class="mobile-nav-summary focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-bg-surface-subtle transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)]"
+      >
+        <span aria-hidden="true" class="mobile-nav-icon">
+          <span class="mobile-nav-bar mobile-nav-bar-1" />
+          <span class="mobile-nav-bar mobile-nav-bar-2" />
+          <span class="mobile-nav-bar mobile-nav-bar-3" />
+        </span>
+      </summary>
+
+      <div class="absolute inset-x-0 top-full z-[var(--z-overlay)] border-b border-[var(--color-divider)] bg-[rgba(11,15,23,0.98)] shadow-[0_24px_48px_-16px_rgba(2,6,14,0.95)] backdrop-blur-md">
+        <Container size="wide" class="py-4">
+          <nav aria-label="Mobile navigation">
+            <ul class="m-0 flex list-none flex-col gap-1 p-0">
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const href = internalRoute(item.route, basePath);
+                const active = isRouteActive(currentPath, item.route, basePath);
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'focus-ring flex min-h-11 items-center border-l-2 bg-transparent px-3.5 text-base no-underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]',
+                        active
+                          ? 'border-accent font-semibold text-accent'
+                          : 'border-transparent font-medium text-text-secondary hover:text-text-primary',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {supportedSocials.length > 0 && (
+            <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] pt-3">
+              {supportedSocials.map(({ record, platform }) => (
+                <a
+                  href={record.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="focus-ring inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-sm)] px-2 text-sm text-text-secondary no-underline transition-colors hover:text-text-primary"
+                >
+                  <SocialIcon kind={platform} size={20} />
+                  <span>{record.label}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </Container>
+      </div>
+    </details>
+  </Container>
+</header>

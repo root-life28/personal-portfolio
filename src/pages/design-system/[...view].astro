@@ -1,0 +1,774 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Divider from '@/components/ui/Divider.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Input from '@/components/ui/Input.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import Textarea from '@/components/ui/Textarea.astro';
+
+/**
+ * Strictly development-only route.
+ * Returning an empty path list in production guarantees Astro emits zero
+ * showcase files into dist/.
+ */
+export function getStaticPaths() {
+  if (import.meta.env.PROD) {
+    return [];
+  }
+  return [{ params: { view: undefined } }];
+}
+
+const colorTokens = [
+  {
+    name: 'Canvas',
+    token: '--color-bg-canvas',
+    hex: '#0B0F17',
+    contrast: 'Base canvas',
+    swatch: 'bg-bg-canvas',
+  },
+  {
+    name: 'Surface',
+    token: '--color-bg-surface',
+    hex: '#151B24',
+    contrast: 'Card surface',
+    swatch: 'bg-bg-surface',
+  },
+  {
+    name: 'Elevated',
+    token: '--color-bg-surface-elevated',
+    hex: '#1B2330',
+    contrast: 'Raised panel',
+    swatch: 'bg-bg-surface-elevated',
+  },
+  {
+    name: 'Electric Accent',
+    token: '--color-accent',
+    hex: '#22B8F0',
+    contrast: '8.39:1 on canvas · dark fg',
+    swatch: 'bg-accent',
+  },
+  {
+    name: 'Primary Text',
+    token: '--color-text-primary',
+    hex: '#F1F5F9',
+    contrast: '17.51:1 / 15.79:1 (AAA)',
+    swatch: 'bg-text-primary',
+  },
+  {
+    name: 'Body Text',
+    token: '--color-text-body',
+    hex: '#CBD5E1',
+    contrast: '12.92:1 / 11.65:1 (AAA)',
+    swatch: 'bg-text-body',
+  },
+  {
+    name: 'Secondary Text',
+    token: '--color-text-secondary',
+    hex: '#94A3B8',
+    contrast: '7.48:1 / 6.75:1 (AA+)',
+    swatch: 'bg-text-secondary',
+  },
+  {
+    name: 'Success',
+    token: '--color-status-success',
+    hex: '#34D399',
+    contrast: '9.98:1 / 9.00:1 (AAA)',
+    swatch: 'bg-status-success',
+  },
+  {
+    name: 'Warning',
+    token: '--color-status-warning',
+    hex: '#FBBF24',
+    contrast: '11.49:1 / 10.36:1 (AAA)',
+    swatch: 'bg-status-warning',
+  },
+  {
+    name: 'Error',
+    token: '--color-status-error',
+    hex: '#FB7185',
+    contrast: '6.43:1 on surface (AA)',
+    swatch: 'bg-status-error',
+  },
+];
+
+const spacingSteps = [
+  { label: 'space-2', value: '8px', bar: 'w-2' },
+  { label: 'space-3', value: '12px', bar: 'w-3' },
+  { label: 'space-4', value: '16px', bar: 'w-4' },
+  { label: 'space-6', value: '24px', bar: 'w-6' },
+  { label: 'space-8', value: '32px', bar: 'w-8' },
+  { label: 'space-12', value: '48px', bar: 'w-12' },
+  { label: 'space-16', value: '64px', bar: 'w-16' },
+  { label: 'space-24', value: '96px', bar: 'w-24' },
+];
+
+const demoTags = [
+  'Systems Architecture',
+  'TypeScript',
+  'Distributed Systems',
+  'Explainable AI',
+  'Cloud Security',
+  'Static Verification',
+  'Linux',
+  'Observability',
+];
+
+const demoNavItems = [
+  'Home',
+  'About',
+  'Research',
+  'Publications',
+  'Projects',
+  'Experience',
+  'Credentials',
+  'Contact',
+];
+---
+
+<BaseLayout title="Design System Showcase — Development Only" fullWidth>
+  <a
+    href="#showcase-content"
+    class="focus-ring sr-only fixed left-4 top-4 z-[var(--z-skip)] rounded-[var(--radius-sm)] bg-accent px-4 py-2 text-sm font-semibold text-accent-fg focus:not-sr-only"
+  >
+    Skip to showcase content
+  </a>
+
+  <!-- Development-only banner -->
+  <div
+    role="note"
+    aria-label="Development showcase notice"
+    class="border-b border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] py-2.5"
+  >
+    <Container
+      size="wide"
+      class="flex flex-wrap items-center justify-between gap-2"
+    >
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Badge variant="accent" size="sm" dot>
+          DEV-ONLY SHOWCASE
+        </Badge>
+        <p class="text-xs text-text-primary">
+          Excluded from production builds. All entries below are illustrative UI
+          demonstrations, not portfolio records.
+        </p>
+      </div>
+      <span class="font-mono text-xs text-text-secondary">
+        Phase 3 · Geist + JetBrains Mono · Zero SVG · Zero JS
+      </span>
+    </Container>
+  </div>
+
+  <!-- Illustrative navigation language preview (non-production) -->
+  <div class="border-b border-[var(--color-divider)] bg-[rgba(11,15,23,0.88)]">
+    <Container
+      size="wide"
+      class="flex flex-wrap items-center justify-between gap-4 py-4"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="font-sans text-xl font-bold tracking-tight text-accent"
+        >
+          MI
+        </span>
+        <span class="font-sans text-base font-semibold tracking-tight text-text-primary">
+          Design System Preview
+        </span>
+      </div>
+
+      <nav
+        aria-label="Illustrative navigation token preview"
+        class="overflow-x-auto"
+      >
+        <ul class="m-0 flex list-none items-center gap-5 p-0 text-sm">
+          {demoNavItems.map((item, idx) => (
+            <li>
+              <a
+                href={`#${item.toLowerCase() === 'about' ? 'reference-hero' : 'tokens'}`}
+                aria-current={idx === 1 ? 'page' : undefined}
+                class:list={[
+                  'focus-ring inline-flex min-h-11 items-center border-b-2 px-1 transition-colors duration-[var(--duration-fast)]',
+                  idx === 1
+                    ? 'border-accent font-medium text-accent'
+                    : 'border-transparent text-text-secondary hover:text-text-primary',
+                ]}
+              >
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Container>
+  </div>
+
+  <!-- Reference-inspired visual composition preview -->
+  <section
+    id="showcase-content"
+    aria-labelledby="reference-hero"
+    class="bg-tech-wave-backdrop border-b border-[var(--color-divider)] py-12 sm:py-16 lg:py-20"
+  >
+    <Container size="wide">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="flex flex-col gap-6 lg:col-span-7">
+          <div class="inline-flex items-center gap-3">
+            <span class="text-eyebrow">VISUAL LANGUAGE DEMO</span>
+            <span class="eyebrow-rule" aria-hidden="true" />
+          </div>
+
+          <h1 id="reference-hero" class="text-display">
+            Midnight Precision and{' '}
+            <span class="text-accent">Restrained Depth</span>
+          </h1>
+
+          <p class="text-lead prose-measure">
+            Demonstration of the extracted visual hierarchy: deep midnight
+            canvas, graphite cards with restrained electric-blue borders, fluid
+            Geist typography, JetBrains Mono technical labels, and CSS-only
+            atmospheric depth.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <Button variant="primary" href="#primitives">
+              Inspect UI Primitives
+            </Button>
+            <Button variant="secondary" href="#tokens">
+              Explore Color Tokens
+            </Button>
+            <Button variant="ghost" href="#forms">
+              Form Controls
+            </Button>
+          </div>
+
+          <!-- 3-column compact pillar row matching reference aesthetic -->
+          <div class="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-3">
+            <Card variant="subtle" padding="sm" interactive>
+              <div class="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs font-semibold text-accent"
+                >
+                  &lt;/&gt;
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-text-primary">
+                    Architecture
+                  </p>
+                  <p class="mt-0.5 text-xs text-text-secondary">
+                    Static &amp; Typed
+                  </p>
+                </div>
+              </div>
+            </Card>
+
+            <Card variant="subtle" padding="sm" interactive>
+              <div class="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs font-semibold text-accent"
+                >
+                  01
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-text-primary">
+                    Research Tone
+                  </p>
+                  <p class="mt-0.5 text-xs text-text-secondary">
+                    Calm &amp; Verifiable
+                  </p>
+                </div>
+              </div>
+            </Card>
+
+            <Card variant="subtle" padding="sm" interactive>
+              <div class="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  class="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs font-semibold text-accent"
+                >
+                  AA
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-text-primary">
+                    Accessibility
+                  </p>
+                  <p class="mt-0.5 text-xs text-text-secondary">
+                    Contrast · Keyboard
+                  </p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+
+        <!-- Asymmetric CSS portrait framing placeholder (zero images/SVG) -->
+        <div class="lg:col-span-5">
+          <div class="portrait-frame portrait-frame-asymmetric bg-tech-dot-grid flex aspect-[4/3] flex-col items-center justify-center p-8 text-center lg:aspect-[5/4]">
+            <Badge variant="accent" size="sm" dot>
+              PORTRAIT FRAME PATTERN
+            </Badge>
+            <p class="mt-4 font-sans text-lg font-semibold text-text-primary">
+              Asymmetric Framed Media Slot
+            </p>
+            <p class="mt-2 max-w-[28ch] text-xs leading-relaxed text-text-secondary">
+              Pure CSS geometry and electric-blue rim glow. Placeholder only —
+              owner portrait will be integrated in an approved page phase.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-column reference bento pattern preview -->
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Card variant="accent" padding="md">
+          <div class="mb-5 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs text-accent"
+            >
+              TL
+            </span>
+            <h2 class="text-heading-3">Timeline Pattern</h2>
+          </div>
+          <ol class="timeline-rail m-0 flex list-none flex-col gap-5 p-0">
+            <li class="timeline-item">
+              <p class="text-sm font-semibold text-text-primary">
+                Illustrative Milestone One
+              </p>
+              <p class="mt-0.5 text-xs text-text-secondary">
+                Demonstration Institution · Demo
+              </p>
+              <p class="mt-1 font-mono text-xs text-text-muted">YYYY-MM</p>
+            </li>
+            <li class="timeline-item">
+              <p class="text-sm font-semibold text-text-primary">
+                Illustrative Milestone Two
+              </p>
+              <p class="mt-0.5 text-xs text-text-secondary">
+                Demonstration Program · Demo
+              </p>
+              <p class="mt-1 font-mono text-xs text-text-muted">YYYY</p>
+            </li>
+          </ol>
+        </Card>
+
+        <Card variant="accent" padding="md">
+          <div class="mb-5 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs text-accent"
+            >
+              TG
+            </span>
+            <h2 class="text-heading-3">Tag Cluster Pattern</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {demoTags.map((tag) => (
+              <Tag variant="default">{tag}</Tag>
+            ))}
+          </div>
+        </Card>
+
+        <Card variant="accent" padding="md">
+          <div class="mb-5 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] font-mono text-xs text-accent"
+            >
+              LS
+            </span>
+            <h2 class="text-heading-3">Accent List Pattern</h2>
+          </div>
+          <ul class="accent-bullet-list m-0 flex list-none flex-col gap-3 p-0 text-sm text-text-body">
+            <li>Illustrative topic row with subtle cyan dot indicator</li>
+            <li>Consistent vertical rhythm across narrow and wide viewports</li>
+            <li>Zero SVG assets required for crisp technical list markers</li>
+            <li>Readable contrast verified against WCAG 2.2 AA standards</li>
+          </ul>
+        </Card>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Section 1: Color Tokens -->
+  <section id="tokens" class="section-space-md">
+    <Container size="wide">
+      <SectionHeading
+        eyebrow="FOUNDATION 01"
+        title="Color Palette &"
+        highlight="Contrast Tokens"
+        description="Semantic CSS custom properties mapped to Tailwind v4 theme tokens. Primary accent buttons use dark #0B0F17 foreground text (8.39:1 AAA) instead of white text (2.09:1 fail)."
+      />
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {colorTokens.map((item) => (
+          <Card variant="default" padding="sm">
+            <div
+              class:list={[
+                'h-16 w-full rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)]',
+                item.swatch,
+              ]}
+            />
+            <div class="mt-3 flex flex-col gap-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-sm font-semibold text-text-primary">
+                  {item.name}
+                </span>
+                <span class="font-mono text-xs text-accent">{item.hex}</span>
+              </div>
+              <code class="text-[11px] text-text-muted">{item.token}</code>
+              <span class="text-xs text-text-secondary">{item.contrast}</span>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <Container size="wide">
+    <Divider variant="gradient" spacing="none" decorative />
+  </Container>
+
+  <!-- Section 2: Typography & Spacing -->
+  <section class="section-space-md">
+    <Container size="wide">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <SectionHeading
+            eyebrow="FOUNDATION 02"
+            title="Typography"
+            highlight="Hierarchy"
+            description="Self-hosted Latin variable WOFF2 subsets for Geist (primary sans) and JetBrains Mono (technical labels) with font-display: swap and system fallbacks."
+          />
+
+          <Card variant="default" padding="md" class="mt-6">
+            <div class="flex flex-col gap-5">
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --text-display · Geist 700
+                </span>
+                <p class="text-display mt-1">Display Headline</p>
+              </div>
+              <Divider variant="subtle" spacing="none" decorative />
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --text-h1 · Geist 700
+                </span>
+                <p class="text-heading-1 mt-1">Page Heading Level One</p>
+              </div>
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --text-h2 · Geist 650
+                </span>
+                <p class="text-heading-2 mt-1">Section Heading Level Two</p>
+              </div>
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --text-h3 · Geist 600
+                </span>
+                <p class="text-heading-3 mt-1">Card Heading Level Three</p>
+              </div>
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --text-body · 16px / 1.62 line-height
+                </span>
+                <p class="prose-measure mt-1 text-base text-text-body">
+                  Body copy maintains comfortable line measure (65–75ch), calm
+                  vertical cadence, and high legibility on dark midnight
+                  surfaces without glare.
+                </p>
+              </div>
+              <div>
+                <span class="font-mono text-xs text-text-muted">
+                  --font-mono · JetBrains Mono
+                </span>
+                <p class="mt-1 font-mono text-sm text-accent">
+                  recordId: project:example-static-system · SHA-256 · WCAG 2.2
+                  AA
+                </p>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="FOUNDATION 03"
+            title="Spacing"
+            highlight="Scale"
+            description="4px base rhythm scaling cleanly from compact chip gaps to generous section breathing room."
+          />
+
+          <Card variant="default" padding="md" class="mt-6">
+            <ul class="m-0 flex list-none flex-col gap-3.5 p-0">
+              {spacingSteps.map((step) => (
+                <li class="flex items-center gap-4">
+                  <span class="w-20 font-mono text-xs text-text-secondary">
+                    {step.label}
+                  </span>
+                  <span class="w-10 font-mono text-xs text-text-muted">
+                    {step.value}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class:list={['h-3 rounded-[3px] bg-accent/80', step.bar]}
+                  />
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <Container size="wide">
+    <Divider variant="gradient" spacing="none" decorative />
+  </Container>
+
+  <!-- Section 3: Buttons, Links, Cards, Badges, Tags -->
+  <section id="primitives" class="section-space-md">
+    <Container size="wide">
+      <SectionHeading
+        eyebrow="UI PRIMITIVES"
+        title="Interactive &"
+        highlight="Surface Components"
+        description="Accessible semantic HTML primitives built in Astro with zero client-side JavaScript and minimum 44px touch targets."
+      />
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card variant="default" padding="md">
+          <h3 class="text-heading-3">Buttons</h3>
+          <p class="mt-1 text-sm text-text-secondary">
+            Variants, sizes, and disabled state with verified focus visibility.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <Button variant="primary">Primary Action</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger">Danger</Button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <Button variant="primary" size="sm">
+              Small
+            </Button>
+            <Button variant="primary" size="md">
+              Medium
+            </Button>
+            <Button variant="primary" size="lg">
+              Large
+            </Button>
+            <Button variant="secondary" disabled>
+              Disabled
+            </Button>
+          </div>
+
+          <Divider variant="subtle" spacing="md" decorative />
+
+          <h3 class="text-heading-3">Text Links</h3>
+          <div class="mt-3 flex flex-wrap items-center gap-5 text-sm">
+            <TextLink href="#tokens" variant="accent" underline="always">
+              Accent underlined
+            </TextLink>
+            <TextLink href="#primitives" variant="primary">
+              Primary link
+            </TextLink>
+            <TextLink href="#forms" variant="muted">
+              Muted link
+            </TextLink>
+            <TextLink href="https://muzahidul.xyz" external>
+              External destination
+            </TextLink>
+          </div>
+        </Card>
+
+        <Card variant="default" padding="md">
+          <h3 class="text-heading-3">Badges &amp; Tags</h3>
+          <p class="mt-1 text-sm text-text-secondary">
+            Semantic status badges and compact technical tags.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <Badge variant="accent" dot>
+              Active
+            </Badge>
+            <Badge variant="neutral">Metadata</Badge>
+            <Badge variant="success" dot>
+              Verified
+            </Badge>
+            <Badge variant="warning" dot>
+              Pending
+            </Badge>
+            <Badge variant="error" dot>
+              Error
+            </Badge>
+          </div>
+
+          <Divider variant="subtle" spacing="md" decorative />
+
+          <div class="flex flex-wrap items-center gap-2">
+            <Tag variant="default">Default Tag</Tag>
+            <Tag variant="accent">Accent Tag</Tag>
+            <Tag variant="outline">Outline Tag</Tag>
+            <Tag variant="default" size="sm">
+              Compact Tag
+            </Tag>
+            <Tag variant="accent" href="#primitives">
+              Interactive Tag Link
+            </Tag>
+          </div>
+        </Card>
+      </div>
+
+      <!-- Card variants -->
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Card variant="default" padding="md">
+          <Badge variant="neutral" size="sm">
+            default
+          </Badge>
+          <h3 class="text-heading-3 mt-3">Default Card</h3>
+          <p class="mt-1.5 text-sm text-text-secondary">
+            Subtle graphite surface gradient and hairline border.
+          </p>
+        </Card>
+        <Card variant="elevated" padding="md">
+          <Badge variant="neutral" size="sm">
+            elevated
+          </Badge>
+          <h3 class="text-heading-3 mt-3">Elevated Card</h3>
+          <p class="mt-1.5 text-sm text-text-secondary">
+            Raised container tone for nested panels and callouts.
+          </p>
+        </Card>
+        <Card variant="accent" padding="md">
+          <Badge variant="accent" size="sm">
+            accent
+          </Badge>
+          <h3 class="text-heading-3 mt-3">Accent Card</h3>
+          <p class="mt-1.5 text-sm text-text-secondary">
+            Restrained electric-blue rim glow matching reference cards.
+          </p>
+        </Card>
+        <Card variant="default" padding="md" interactive>
+          <Badge variant="accent" size="sm">
+            interactive
+          </Badge>
+          <h3 class="text-heading-3 mt-3">Interactive Hover</h3>
+          <p class="mt-1.5 text-sm text-text-secondary">
+            Smooth border and elevation transition; respects reduced motion.
+          </p>
+        </Card>
+      </div>
+    </Container>
+  </section>
+
+  <Container size="wide">
+    <Divider variant="gradient" spacing="none" decorative />
+  </Container>
+
+  <!-- Section 4: Form Controls & Empty State -->
+  <section id="forms" class="section-space-md">
+    <Container size="wide">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <SectionHeading
+            eyebrow="FORM PRIMITIVES"
+            title="Accessible"
+            highlight="Inputs & States"
+            description="Demonstration controls only (no form submission backend). Explicit label association, aria-invalid, aria-describedby, and visible focus/error boundaries."
+          />
+
+          <Card variant="default" padding="md" class="mt-6">
+            <form
+              action="#forms"
+              method="get"
+              class="grid grid-cols-1 gap-5 sm:grid-cols-2"
+            >
+              <Input
+                id="demo-search"
+                label="Filter keyword"
+                type="search"
+                placeholder="e.g., distributed systems"
+                helperText="Uses native HTML input with 44px minimum height."
+              />
+              <Input
+                id="demo-required"
+                label="Required identifier"
+                required
+                value="project:demo-item"
+                helperText="Required marker and clear value contrast."
+              />
+              <Input
+                id="demo-error"
+                label="Invalid URL example"
+                type="url"
+                value="http://insecure.example"
+                error="URL must use the https:// scheme."
+              />
+              <Input
+                id="demo-disabled"
+                label="Disabled field"
+                value="Read-only preview"
+                disabled
+                helperText="Communicates disabled state without losing contrast."
+              />
+              <Textarea
+                id="demo-notes"
+                label="Demonstration notes"
+                placeholder="Enter illustrative notes..."
+                helperText="Resizable vertical textarea sharing input border and focus tokens."
+                class="sm:col-span-2"
+              />
+              <Textarea
+                id="demo-notes-error"
+                label="Textarea error state"
+                rows={3}
+                error="Please provide at least 20 characters for demonstration validation."
+                class="sm:col-span-2"
+              />
+            </form>
+          </Card>
+        </div>
+
+        <div class="flex flex-col gap-6 lg:col-span-5">
+          <SectionHeading
+            eyebrow="EMPTY & EFFECTS"
+            title="Empty States &"
+            highlight="Responsive Grid"
+            description="Factual empty-state containers prevent placeholder achievements when a collection has no published entries."
+          />
+
+          <EmptyState
+            label="EMPTY COLLECTION"
+            title="No published publications yet"
+            description="Verified bibliographic entries will appear here automatically once confirmed JSON records are added."
+          >
+            <Button slot="action" variant="secondary" size="sm" href="#tokens">
+              Review Token Spec
+            </Button>
+          </EmptyState>
+
+          <Card variant="subtle" padding="md" class="bg-tech-dot-grid">
+            <Badge variant="neutral" size="sm">
+              CSS DOT-GRID &amp; REDUCED MOTION
+            </Badge>
+            <p class="mt-3 text-sm text-text-body">
+              All decorative patterns (dot grid, ambient midnight blooms,
+              luminous wave backdrop, and asymmetric framing) are pure CSS with
+              zero SVG assets and automatic motion disabling under{' '}
+              <code class="text-accent">prefers-reduced-motion: reduce</code>.
+            </p>
+          </Card>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

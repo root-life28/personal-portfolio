@@ -1,0 +1,77 @@
+---
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  external?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  external = false,
+  ariaLabel,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'bg-accent text-accent-fg border border-accent font-semibold hover:bg-accent-hover hover:border-accent-hover active:bg-accent-active shadow-[0_0_24px_-8px_rgba(34,184,240,0.55)]',
+  secondary:
+    'bg-bg-surface text-text-primary border border-[var(--color-border-default)] font-medium hover:border-[var(--color-accent-border)] hover:bg-bg-surface-hover active:bg-bg-surface-elevated',
+  ghost:
+    'bg-transparent text-text-primary border border-transparent font-medium hover:bg-[var(--color-accent-muted)] hover:text-accent active:bg-bg-surface',
+  danger:
+    'bg-status-error text-accent-fg border border-status-error font-semibold hover:bg-status-error-soft hover:border-status-error-soft',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'min-h-11 px-4 py-2 text-sm rounded-[var(--radius-sm)]',
+  md: 'min-h-11 px-5 py-2.5 text-sm rounded-[var(--radius-md)]',
+  lg: 'min-h-12 px-6 py-3 text-base rounded-[var(--radius-md)]',
+};
+
+const baseClasses =
+  'focus-ring inline-flex items-center justify-center gap-2 no-underline select-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]';
+
+const disabledClasses = disabled
+  ? 'opacity-50 pointer-events-none cursor-not-allowed'
+  : 'cursor-pointer';
+
+const classes = [
+  baseClasses,
+  variantClasses[variant],
+  sizeClasses[size],
+  disabledClasses,
+  className,
+];
+---
+
+{href && !disabled ? (
+  <a
+    href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    aria-label={ariaLabel}
+    class:list={classes}
+  >
+    <slot />
+    {external && <span class="sr-only"> (opens in a new tab)</span>}
+  </a>
+) : (
+  <button
+    type={type}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    class:list={classes}
+  >
+    <slot />
+  </button>
+)}

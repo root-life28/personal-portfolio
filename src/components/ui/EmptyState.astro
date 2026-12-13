@@ -1,0 +1,34 @@
+---
+import Badge from './Badge.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  label?: string;
+  class?: string;
+}
+
+const { title, description, label, class: className = '' } = Astro.props;
+---
+
+<section
+  class:list={[
+    'surface-card-subtle flex flex-col items-start gap-3 border-dashed p-6 sm:p-8',
+    className,
+  ]}
+>
+  {label && (
+    <Badge variant="neutral" size="sm">
+      {label}
+    </Badge>
+  )}
+  <h3 class="text-heading-3">{title}</h3>
+  <p class="prose-measure text-sm leading-relaxed text-text-secondary">
+    {description}
+  </p>
+  {Astro.slots.has('action') && (
+    <div class="mt-2">
+      <slot name="action" />
+    </div>
+  )}
+</section>

@@ -1,0 +1,38 @@
+---
+export interface Props {
+  variant?: 'subtle' | 'accent' | 'gradient';
+  spacing?: 'none' | 'sm' | 'md' | 'lg';
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'subtle',
+  spacing = 'md',
+  decorative = false,
+  class: className = '',
+} = Astro.props;
+
+const spacingClass: Record<NonNullable<Props['spacing']>, string> = {
+  none: 'my-0',
+  sm: 'my-4',
+  md: 'my-8',
+  lg: 'my-12',
+};
+
+const variantStyle: Record<NonNullable<Props['variant']>, string> = {
+  subtle: 'h-px border-0 bg-[var(--color-divider)]',
+  accent: 'h-px border-0 bg-[var(--color-accent-border)]',
+  gradient: 'h-px border-0 bg-[image:var(--gradient-divider)]',
+};
+---
+
+<hr
+  aria-hidden={decorative ? 'true' : undefined}
+  class:list={[
+    'w-full',
+    spacingClass[spacing],
+    variantStyle[variant],
+    className,
+  ]}
+/>

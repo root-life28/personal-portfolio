@@ -1,27 +1,37 @@
 # Design system
 
-Status: provisional visual specification. Referenced visual images and the portrait were not supplied. Review them before approving high-fidelity composition; do not claim fidelity to unseen references.
+Status: Phase 3 design system implemented (2026-12-13) based on the owner-supplied visual design reference (`media_1797142825742_c358b2ee.jpg`). Production pages, navigation, footer, and owner portrait integration remain deferred to subsequent approved page phases.
 
 ## Visual direction and tokens
 
 Premium, dark, technical, modern, and composed. Favor legible typography, generous space, subtle borders, and a restrained blue accent. Avoid decorative complexity competing with research or engineering evidence.
 
-| Token | Proposed value | Purpose |
+| Token | Value | Purpose / Measured WCAG 2.2 AA contrast |
 | --- | --- | --- |
-| Background | `#0B0F17` | Main canvas |
-| Surface | `#151B24` | Cards and raised areas |
-| Accent | `#22B8F0` | Focus, active links, selective emphasis |
-| Primary text | `#F1F5F9` | Body and headings |
-| Secondary text | `#94A3B8` | Supporting text; never invisible labels |
-| Border | Low-opacity secondary text | Decorative separation; controls need verified contrast |
+| `--color-bg-canvas` | `#0B0F17` | Main midnight canvas (`#060911` deep vignette) |
+| `--color-bg-surface` | `#151B24` | Cards and raised surfaces (`#101622` subtle, `#1B2330` elevated) |
+| `--color-accent` | `#22B8F0` | Focus, active indicators, selective emphasis (`8.39:1` on canvas, `7.56:1` on surface; hover `#38C6FA`, active `#0EA5E9`) |
+| `--color-accent-fg` | `#0B0F17` | Dark foreground text on accent buttons (`8.39:1` AAA; white text fails at `2.09:1` and is forbidden) |
+| `--color-text-primary` | `#F1F5F9` | Headings and emphasis (`17.51:1` canvas, `15.79:1` surface) |
+| `--color-text-body` | `#CBD5E1` | Body prose (`12.92:1` canvas, `11.65:1` surface) |
+| `--color-text-secondary` | `#94A3B8` | Supporting labels (`7.48:1` canvas, `6.75:1` surface) |
+| `--color-text-muted` | `#8599B2` | Compact metadata/placeholders (`6.57:1` canvas, `5.93:1` surface) |
+| Semantic status | `#34D399` / `#FBBF24` / `#FB7185` (`#FDA4AF`) | Success (`9.00:1`), Warning (`10.36:1`), Error (`6.43:1` / `9.15:1` on surface) |
+| Borders & glows | `rgba(148,163,184,0.16–0.48)` / `rgba(34,184,240,0.42)` | Hairline borders, dividers, and restrained electric-blue card/frame rim glow |
 
-Use semantic CSS tokens shared with Tailwind. Evaluate actual foreground/background pairs, including hover, disabled, translucent, and focus states; hex choices alone do not establish accessibility. Use dark text on bright accent buttons subject to measured contrast. Never communicate state solely through blue versus gray.
+Semantic CSS custom properties live in `src/styles/tokens.css` integrated with Tailwind CSS v4 (`@theme`). Contrast ratios are enforced automatically in `tests/unit/design-system.test.ts`. Never communicate state solely through color.
 
 ## Typography and spacing
 
-Propose Inter as the initial primary family, with Geist as an owner-review alternative; use JetBrains Mono for compact technical labels. Self-host licensed, subset WOFF2 files with system fallbacks and swap behavior. Limit weights and preloads. Final font choice awaits visual review.
+**Approved self-hosted fonts:** **Geist** (`@fontsource-variable/geist@5.3.1`, SIL OFL-1.1) for primary typography and **JetBrains Mono** (`@fontsource-variable/jetbrains-mono@5.3.1`, SIL OFL-1.1) for technical labels, eyebrows, and code. `src/styles/fonts.css` imports exclusively the Latin normal variable WOFF2 subsets (`29.4 KB` Geist + `40.4 KB` JetBrains Mono) with `font-display: swap` and system fallbacks to minimize layout shifts and avoid bundling unused scripts.
 
-Use a 4 px base spacing scale, typically 8/12/16/24/32/48/64/96 px. Body text begins at 16–18 px with roughly 1.6 line height; article width is about 65–75 characters. Headings use a restrained fluid scale and semantic levels. Main content max-width is approximately 1200 px, with responsive gutters around 20–48 px. These are proposed tokens, not fixed implementation constraints.
+A 4 px base spacing scale (`--space-1` through `--space-24`: 4/8/12/16/24/32/48/64/96 px) pairs with fluid heading tokens (`--text-display` through `--text-h3`), body text at 16 px / 1.62 line-height, 68ch prose measure, and container widths (`--container-narrow: 46rem`, `--container-default: 75rem`, `--container-wide: 85rem`).
+
+## Reusable UI primitives (`src/components/ui/`)
+
+Implemented in Phase 3 as zero-JavaScript, zero-SVG Astro components: `Button`, `TextLink`, `Card`, `Badge`, `Tag`, `Container`, `SectionHeading`, `Divider`, `EmptyState`, `Input`, and `Textarea`. CSS-only visual foundations (`src/styles/effects.css`) provide `.bg-midnight-atmosphere`, `.bg-tech-dot-grid`, `.bg-tech-wave-backdrop`, `.surface-card*`, `.portrait-frame` / `.portrait-frame-asymmetric`, `.eyebrow-rule`, `.timeline-rail`, `.accent-bullet-list`, `.focus-ring`, and `@media (prefers-reduced-motion: reduce)` fallbacks. Under `SEC-001`, zero `.svg` assets or SVGO invocations are permitted.
+
+A development-only showcase lives at `src/pages/design-system/[...view].astro` and returns an empty `getStaticPaths()` list in production builds so it is guaranteed excluded from `dist/`.
 
 ## Layout and reusable patterns
 

@@ -1,0 +1,99 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { getSupportedSocialLinks } from '@/lib/social.ts';
+import { internalRoute } from '@/lib/urls.ts';
+import type { SocialRecord } from '@/types/content.ts';
+
+export interface Props {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  basePath?: string;
+  socialLinks?: readonly SocialRecord[];
+}
+
+const {
+  eyebrow,
+  title,
+  summary,
+  basePath = '/',
+  socialLinks = [],
+} = Astro.props;
+
+const confirmedSocials = getSupportedSocialLinks(socialLinks);
+---
+
+<section
+  aria-labelledby="coming-soon-heading"
+  class="mx-auto max-w-3xl py-6 sm:py-10"
+>
+  <Card variant="subtle" padding="lg" class="pub-card space-y-6">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="font-mono text-xs tracking-[0.14em] uppercase text-accent">
+        {eyebrow}
+      </span>
+      <Badge variant="accent" size="sm">
+        {' '}
+        Coming Soon{' '}
+      </Badge>
+    </div>
+
+    <div class="space-y-3">
+      <h1
+        id="coming-soon-heading"
+        class="m-0 font-sans text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl"
+      >
+        {title}
+      </h1>
+      <p class="prose-measure m-0 text-base leading-relaxed text-[#CBD5E1]">
+        {summary}
+      </p>
+      <p class="prose-measure m-0 text-sm leading-relaxed text-text-secondary">
+        This section is scheduled for an upcoming portfolio release. In the
+        meantime, you can explore the published research overview, academic
+        publications, and background profile.
+      </p>
+    </div>
+
+    {confirmedSocials.length > 0 && (
+      <div class="space-y-3 border-t border-[var(--color-divider)] pt-5">
+        <p class="m-0 font-mono text-xs tracking-[0.12em] uppercase text-text-muted">
+          Verified Public Profiles
+        </p>
+        <ul class="m-0 flex list-none flex-wrap gap-3 p-0">
+          {confirmedSocials.map((item) => (
+            <li>
+              <a
+                href={item.record.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="focus-ring inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-bg-surface px-4 py-2 text-sm font-medium text-text-primary no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
+              >
+                <SocialIcon kind={item.platform} size={18} />
+                <span>{item.record.platform}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] pt-5">
+      <Button
+        href={internalRoute('/publications/', basePath)}
+        variant="primary"
+      >
+        View Publications
+      </Button>
+      <Button href={internalRoute('/research/', basePath)} variant="secondary">
+        Explore Research
+      </Button>
+      <Button href={internalRoute('/about/', basePath)} variant="ghost">
+        About Me
+      </Button>
+    </div>
+  </Card>
+</section>
