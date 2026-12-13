@@ -27,9 +27,11 @@ Only `AGENTS.md` and the seven files under `docs/` are created in Phase 0. Every
 │   ├── ci.yml
 │   └── deploy.yml
 ├── public/
-│   ├── fonts/
-│   ├── icons/
-│   └── CNAME                    # confirmed domain only, deployment phase
+│   ├── icons/                  # future approved favicon/brand icons (post-SEC-001 reassessment)
+│   └── CNAME                   # confirmed domain only, deployment phase
+# Self-hosted fonts are package-managed via exact-pinned @fontsource-variable/*
+# packages (Geist + JetBrains Mono, SIL OFL-1.1) and bundled into dist/_astro/
+# as Latin-only WOFF2 subsets by Vite/Astro (src/styles/fonts.css).
 ├── src/
 │   ├── assets/images/          # optimized portrait and approved media
 │   ├── data/

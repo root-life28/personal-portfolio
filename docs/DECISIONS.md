@@ -111,6 +111,68 @@ Source/output inspection confirms that the current foundation exposes no SVG opt
 
 Final verification found Tailwind scanning documentation for class candidates. Scope its CSS source discovery to `src/` with `source('../')` so documentation-only changes cannot inflate application CSS. The complete validation suite passed after this one-line foundation correction; dependencies and exception scope were unchanged.
 
+## Phase 2 resolutions — 2026-12-13
+
+Phase 2 local implementation is explicitly approved. The Phase 1 staged snapshot (30 files), local `origin` remote, and deferred Git noreply email/initial commit hold are preserved unchanged; all Phase 2 changes remain unstaged until the owner later provides the noreply address and authorizes committing.
+
+- **Direct Zod dependency (`zod@4.6.7`):** Added as an exact-pinned `devDependency` matching Astro `7.5.1`'s declared `^4.6.7` range and `astro/zod` (`zod/v4`) export. Resolves as a single deduplicated package with zero additional transitive dependencies and zero new audit advisories.
+- **MDX deferred:** `@astrojs/mdx` is not installed in Phase 2. Astro's native Markdown content collections (`src/content.config.ts` with `glob()` loaders) cover research, publication, and project narratives without adding unnecessary dependencies or build-time MDX execution surface.
+- **`SEC-001` Phase 2 extension (Decision 1):** Owner explicitly extended `SEC-001` to Phase 2 local development only (same 3 moderate `css-what` advisories affecting 4 dependency nodes; genuine audit exit 1; no SVG processing, no untrusted external content ingestion, no production deployment, all reassessment/revocation rules preserved). See [SECURITY_EXCEPTIONS.md](SECURITY_EXCEPTIONS.md).
+- **Experience-to-skills contract extension (Decision 2):** Approved optional `skillIds` directly on `experience.json` alongside `projectIds`. `getSkillsForExperience()` exposes `{ direct, projectDerived, all }`, preserving the distinction, deduplicating by immutable ID, enforcing public visibility on both paths, sorting deterministically, and supporting roles without public projects.
+- **Professional interests seeding (Decision 3):** Seeded the eight owner-stated professional interests in `src/data/skills.json` with `category: "interest"` linked via `profile.json`'s `interestSkillIds`, strictly excluded from `getPublicDemonstratedSkills()`. All unavailable collections remain valid empty arrays `[]` with zero fabricated facts.
+- **Build-time validation enforcement:** Added `npm run validate:content` (`node scripts/validate-content.ts`) integrated into `npm run validate`, plus build-time `getPortfolio()` invocation in `src/pages/index.astro` so `npm run build` fails visibly on invalid JSON, schema violations, broken references, invalid narrative joins, or synthetic fixture markers while still emitting 0 bytes of client JavaScript.
+
+## Phase 3 resolutions — 2026-12-13
+
+Phase 3 (Design System) local implementation is explicitly approved. The Phase 1 staged snapshot (30 files), Phase 2 unstaged layer, local `origin` remote, and deferred Git noreply email/initial commit hold remain preserved unchanged.
+
+- **`SEC-001` Phase 3 extension:** Owner explicitly extended `SEC-001` to Phase 3 local development only, with zero `.svg` assets, zero SVGO processing, no untrusted external content, no production deployment, and all reassessment/revocation rules intact. Re-verified `npm audit --json` before and after font installation: identical 4 moderate nodes / 3 `css-what` advisories (genuine exit 1). See [SECURITY_EXCEPTIONS.md](SECURITY_EXCEPTIONS.md).
+- **Package-managed self-hosted fonts (Option A, resolves D10):** Approved exact-pinned `@fontsource-variable/geist@5.3.1` and `@fontsource-variable/jetbrains-mono@5.3.1` in `devDependencies` (SIL OFL-1.1, 0 transitive dependencies). `src/styles/fonts.css` imports exclusively the Latin normal variable WOFF2 subsets (`29.4 KB` Geist + `40.4 KB` JetBrains Mono) with `font-display: swap` and system fallbacks, avoiding unused Cyrillic/Greek/Vietnamese subsets. Replaces manual `public/fonts/` binaries in [ARCHITECTURE.md](ARCHITECTURE.md).
+- **Accessible primary button contrast:** Verified `#F1F5F9` on `#22B8F0` fails WCAG AA (`2.09:1`), whereas dark `#0B0F17` on `#22B8F0` passes AAA (`8.39:1`). Primary accent and danger buttons strictly enforce `--color-accent-fg: #0B0F17`, verified programmatically in `tests/unit/design-system.test.ts`.
+- **CSS-only visual language & zero-SVG primitives:** Extracted the uploaded visual reference's midnight atmosphere, dot-grid, luminous wave backdrop, glowing accent borders, asymmetric portrait frame, timeline rail, and cyan bullet lists into pure CSS (`src/styles/effects.css`) and 11 semantic zero-JS Astro primitives (`src/components/ui/`). Three.js, React, Motion, SVG icon files, and production pages remain deferred to subsequent approved phases.
+- **Dev-only showcase exclusion:** Implemented `src/pages/design-system/[...view].astro` with `getStaticPaths()` returning `[]` when `import.meta.env.PROD` is true, verified by both Vitest (`dist/` inspection) and Playwright (HTTP 404 on production preview).
+
+## Phase 4 resolutions — 2026-12-13
+
+Phase 4 (Global Layout, Header, Navigation, and Footer) local implementation is explicitly approved under `SEC-001` Phase 4 extension (zero new dependencies, zero `.svg` assets, zero client JS).
+
+- **1440px shared shell container:** Expanded `--container-wide` to `90rem` (`1440px`) with responsive horizontal padding (`px-5 sm:px-8 lg:px-12`) applied identically across `Header.astro`, `PortfolioLayout.astro` main content, and `Footer.astro`, guaranteeing pixel-exact horizontal alignment verified by Playwright.
+- **Zero-JavaScript accessible mobile navigation:** Implemented the mobile menu using native HTML `<details>`/`<summary>` disclosure with pure-CSS animated hamburger-to-close icon bars, preserving full keyboard (`Tab`/`Enter`/`Space`), no-JavaScript navigation, `44×44 px` touch targets, and the `0 bytes` client JS baseline.
+- **Footer visual reference fidelity with content integrity:** Recreated the luminous electric-blue top horizon separator, subtle bottom-right cyan dotted atmosphere, 4 desktop columns (Brand, Explore, Work, Connect), dynamic copyright, and circular `#top` back-to-top anchor purely in CSS/HTML without SVGs, while omitting unverified CV downloads, social profiles, email, and unapproved Blog links until confirmed in `src/data/`.
+- **Individual page phases:** Production pages will be designed and approved one at a time in subsequent phases, starting with the Homepage after Phase 4 visual review.
+
+## Phase 5A resolutions — 2026-12-13
+
+Phase 5A (Homepage Implementation) is explicitly approved under `SEC-001` Phase 5A extension (zero new dependencies, zero `.svg` assets).
+
+- **Hybrid dotted-wave visualization (Approach 2, refines D03):** Selected a build-time procedurally generated high-DPI static raster (`scripts/generate-hero-wave.ts` → `src/assets/images/hero-wave-fallback.png`, emitted as optimized responsive WebPs by Astro) paired with a lightweight zero-dependency Canvas 2D enhancement (`src/scripts/hero-wave.ts`, `1,811 bytes` gzip, DPR `<= 1.5`, `<= 30 fps`, `IntersectionObserver` + `visibilitychange` auto-pause, accessible Pause/Resume toggle, and automatic disable under `prefers-reduced-motion: reduce`). Avoids ~150 KB+ Three.js dependency overhead while delivering identical 3D perspective wave fidelity in both animated and static states.
+- **Confirmed Homepage JSON content:** Added owner-approved `headline`, `bioSummary`, and public GitHub social entry (`https://github.com/root-life28`) to `src/data/profile.json` and `src/data/social.json`; unavailable collections remain `[]` and render factual empty states.
+- **Pure-CSS line markers:** Focus-area and summary-card icons use pure-CSS geometric line art to maintain strict zero-SVG compliance under `SEC-001`.
+
+## Phase 5B resolutions — 2026-12-13
+
+Phase 5B (About Page Implementation) is explicitly approved under `SEC-001` Phase 5B extension (zero new dependencies, zero `.svg` assets, zero client JavaScript on `/about/`).
+
+- **Additive About schema extensions:** Extended `educationSchema` (`src/schemas/entities.ts`) with optional `location`, optional `startDate` (avoiding fabricated dates when unconfirmed), and optional `completionStatus`; added optional `bioParagraphs` to `profileSchema`; added `'database'` to `SKILL_CATEGORIES`; and added pure timezone-safe `formatPartialDate()` (`src/schemas/common.ts`).
+- **Populated About content & neutral portrait placeholder:** Populated `profile.json`, `education.json`, and `skills.json` with the owner's 3-paragraph cybersecurity/explainable-ML biography, 2 completed reverse-chronological degrees (Lamar University and Jiangxi Normal University, both showing `Completed` with graduation dates omitted per owner direction), 6 prioritized ongoing research interests (`category: "interest"`), and 27 categorized technical skills rendered locally for owner confirmation prior to production publication. Zero immigration/petition language; neutral non-AI `MI` portrait placeholder preserved until the actual photograph is supplied.
+- **Zero-JS / zero-SVG visual fidelity:** Reused the static procedural WebP dotted-wave backdrop behind the 60/40 hero, used a two-layer CSS clip-path portrait shell for a continuous 1px diagonal cyan border, and implemented all pillar and card icons in pure CSS.
+
+## Phase 5C resolutions — 2026-12-13
+
+Phase 5C (Research Page Implementation) is explicitly approved under `SEC-001` Phase 5C extension (zero new dependencies, zero `.svg` assets, zero client JavaScript on `/research/`).
+
+- **Structured Research overview & direction hierarchy:** Added validated `src/data/research-overview.json` (`researchOverviewSchema` + `getResearchOverview()`) for the Research hero, 4 interest area cards, 5 proposed methodology stages, and conceptual architecture diagram; populated `src/data/research.json` with 3 `stage: "interest"` research directions (`Primary Direction` for Explainable Anomaly Detection in Cloud Applications, `Complementary Area` for ML-Based Malware Detection, `Exploratory Direction` for Adaptive Threat Detection) linked via immutable `topicSkillIds` plus optional display `tags`.
+- **Dynamic detail route foundation:** Added `src/pages/research/[slug].astro` backed by `getPublicDetailEntries(portfolio, 'research')` and Astro Markdown content collections (`src/content/research/`), emitting `0` detail routes and zero dead links until verified narratives are added.
+- **Pure HTML/CSS technical visualization:** Reused the static WebP dotted-wave hero landscape and built all technical icons, 5-stage workflow arrows, and the responsive conceptual Research Architecture diagram in pure HTML and CSS without SVGs or client JS.
+
+## Phase 5D resolutions — 2026-12-13
+
+Phase 5D (Publications Page Implementation) is explicitly approved under `SEC-001` Phase 5D extension (zero new dependencies, zero `.svg` assets, no Scholar scraping or runtime API calls).
+
+- **Dated metrics singleton & additive publication fields:** Added strict `src/data/publication-metrics.json` (`publicationMetricsSchema` + `getPublicationMetrics()`) for owner-supplied Google Scholar snapshot metrics (`11` publications, `180` citations, `h-index: 5`, `i10-index: 5`, snapshot `2026-12-13`) and extended `publicationSchema` with optional `publicationType`, `topics`, `citationCount`, `volume`, `issue`, `pages`, `summary`, `thumbnailCategory`, and `relevanceRank`.
+- **Bibliographic integrity & gap tracking:** Included 7 directly confirmed DOIs (`published`), classified *ASRC Procedia* as `conference-paper` after publisher verification, left 4 unresolved IEEE DOIs unset (`accepted`, BibTeX export suppressed), left 3 unconfirmed citation counts unset (`undefined`, never `0`), and omitted the unverified Google Scholar profile URL until supplied. All pending metadata is tracked in [PUBLICATIONS_VERIFICATION.md](PUBLICATIONS_VERIFICATION.md).
+- **Lightweight vanilla TS progressive enhancement:** Implemented search, type/topic/year filtering, 4-mode sorting (defaulting to cybersecurity/XAI/malware relevance with Memory Forensics featured first), reset, live status announcements, and BibTeX copy in `1.05 KB` gzip (`src/scripts/publications-filter.ts`), preserving full static readability without JavaScript.
+
 ## Source and verification notes
 
 Reviewed official architectural references during Phase 0: [Astro content collections](https://docs.astro.build/en/guides/content-collections/), [Astro loader API](https://docs.astro.build/en/reference/content-loader-reference/), and [GitHub deploy-pages](https://github.com/actions/deploy-pages). They support the chosen content/static-route model and Pages artifact/permissions approach. They do not verify the complete dependency matrix; recheck selected versions, runtime requirements, and action SHAs in the implementation phase.

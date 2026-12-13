@@ -1,0 +1,58 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import { getPortfolio, getSiteConfig } from '@/lib/index.ts';
+import { internalRoute } from '@/lib/urls.ts';
+
+const portfolio = getPortfolio();
+const site = getSiteConfig(portfolio);
+---
+
+<PortfolioLayout
+  title="Page Not Found — Md Muzahidul Islam"
+  description="The requested page could not be found."
+  robots="noindex, nofollow"
+  noCanonical={true}
+>
+  <section
+    aria-labelledby="not-found-heading"
+    class="mx-auto max-w-2xl py-8 sm:py-12"
+  >
+    <Card variant="subtle" padding="lg" class="pub-card space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs tracking-[0.14em] uppercase text-accent">
+          HTTP 404
+        </span>
+        <Badge variant="neutral" size="sm">
+          Not Found
+        </Badge>
+      </div>
+
+      <div class="space-y-3">
+        <h1
+          id="not-found-heading"
+          class="m-0 font-sans text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl"
+        >
+          Page Not Found
+        </h1>
+        <p class="prose-measure m-0 text-base leading-relaxed text-[#CBD5E1]">
+          The requested URL does not match a published page on this portfolio.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] pt-5">
+        <Button href={internalRoute('/', site.basePath)} variant="primary">
+          Return Home
+        </Button>
+        <Button
+          href={internalRoute('/publications/', site.basePath)}
+          variant="secondary"
+        >
+          View Publications
+        </Button>
+      </div>
+    </Card>
+  </section>
+</PortfolioLayout>

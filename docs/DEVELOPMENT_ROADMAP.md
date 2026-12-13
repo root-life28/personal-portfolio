@@ -53,4 +53,63 @@ The Phase 1 request authorizes local Git initialization on `main`, local `origin
 - [ ] Pending administrative task — Git author email & initial commit: configure owner-supplied GitHub noreply `user.email` locally (never use personal Gmail; do not guess/generate an address) and create `chore: initialize portfolio engineering foundation`. Deferred by owner; does not block local Phase 2 development once Phase 2 is authorized.
 - [ ] Phase 2 authorization: intentionally pending; no content data layer or production features implemented.
 
-Phase 1 technical implementation and validation are complete and approved under `SEC-001` (mandatory reassessment conditions preserved). Git noreply email configuration and the initial local commit remain deferred administrative tasks until the owner supplies the noreply address. See [PHASE_1_REPORT.md](PHASE_1_REPORT.md) for verified results. Phase 2 remains unapproved.
+Phase 1 technical implementation and validation are complete and approved under `SEC-001` (mandatory reassessment conditions preserved). Git noreply email configuration and the initial local commit remain deferred administrative tasks until the owner supplies the noreply address. See [PHASE_1_REPORT.md](PHASE_1_REPORT.md) for verified results.
+
+## Phase 2 implementation status — 2026-12-13
+
+- [x] Reassessed `SEC-001` before and after installing exact-pinned `zod@4.6.7` (`devDependencies`, deduplicated with Astro `7.5.1`); owner explicitly extended `SEC-001` to Phase 2 local development only (Decision 1). Deferred MDX (`@astrojs/mdx`) in favor of Astro native Markdown collections.
+- [x] Implemented authoritative strict Zod schemas (`src/schemas/`), derived TypeScript types (`src/types/content.ts`), actionable validation engine (`src/lib/validation.ts`, `src/lib/errors.ts`), base-aware URL helpers (`src/lib/urls.ts`), pure deterministic selectors (`src/lib/selectors.ts`), and build-time loader (`src/lib/content.ts`).
+- [x] Implemented Decision 2 (`experience.skillIds` + direct/project-derived `getSkillsForExperience()`) and Decision 3 (8 owner-stated interests seeded in `src/data/skills.json` as `category: "interest"`, linked from `src/data/profile.json`, excluded from `getPublicDemonstratedSkills()`). All other unavailable datasets remain valid empty arrays `[]`.
+- [x] Configured Astro native Markdown content collections (`src/content.config.ts`) for `research`, `publications`, and `projects` joined solely by immutable `recordId`, with zero fabricated production narratives.
+- [x] Added isolated synthetic test fixtures (`tests/fixtures/synthetic-portfolio/`) and comprehensive Vitest unit suites covering schemas, validation errors, relationships, privacy/visibility exclusion, URL helpers, empty collections, and build artifact isolation while preserving Phase 1 tests.
+- [x] Documented content management, contract extensions, security exception extension, and verification results ([CONTENT_MANAGEMENT.md](CONTENT_MANAGEMENT.md), [PHASE_2_REPORT.md](PHASE_2_REPORT.md), [DATA_ARCHITECTURE.md](DATA_ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [SECURITY_EXCEPTIONS.md](SECURITY_EXCEPTIONS.md), `README.md`).
+- [x] Preserved the Phase 1 staged Git snapshot (30 files) and configured `origin` remote without committing, staging Phase 2 over Phase 1, pushing, or deploying.
+- [ ] Pending administrative task — Git author email & initial commit: still deferred until the owner supplies the GitHub noreply email.
+- [ ] Phase 3 authorization: intentionally pending; no production page designs, navigation, footer, animations, GitHub Actions, or deployment implemented.
+
+Phase 2 local implementation and validation are complete under `SEC-001` Phase 2 extension. See [PHASE_2_REPORT.md](PHASE_2_REPORT.md) for full verification details.
+
+## Phase 3 implementation status — 2026-12-13 (Design System)
+
+- [x] Reassessed `SEC-001` before and after installing exact-pinned `@fontsource-variable/geist@5.3.1` and `@fontsource-variable/jetbrains-mono@5.3.1` (`devDependencies`, SIL OFL-1.1, 0 transitive deps); owner explicitly extended `SEC-001` to Phase 3 local development only.
+- [x] Implemented semantic CSS custom properties integrated with Tailwind v4 (`src/styles/tokens.css`), Latin-only self-hosted variable WOFF2 font declarations (`src/styles/fonts.css`), and CSS-only visual effects (`src/styles/effects.css`) faithful to the owner-supplied visual design reference, with zero `.svg` assets and reduced-motion compliance.
+- [x] Implemented all 11 accessible, zero-JS Astro UI primitives under `src/components/ui/` (`Button`, `TextLink`, `Card`, `Badge`, `Tag`, `Container`, `SectionHeading`, `Divider`, `EmptyState`, `Input`, `Textarea`), using `#0B0F17` dark foreground text on `#22B8F0` primary accent buttons (`8.39:1` AAA).
+- [x] Built development-only showcase (`src/pages/design-system/[...view].astro`) excluded from production `dist/`, audited keyboard focus, touch targets (`>= 44px`), reduced motion, and zero overflow across 320/390/768/1440 px, and captured desktop/tablet/mobile screenshots for owner review.
+- [x] Added Vitest component/contrast/exclusion tests (`tests/unit/design-system.test.ts`) and Playwright production checks (`tests/e2e/design-system.spec.ts`); preserved Phase 1 & Phase 2 tests and Git snapshot boundaries.
+- [x] Updated `DESIGN_SYSTEM.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `SECURITY_EXCEPTIONS.md`, `DEVELOPMENT_ROADMAP.md`, `README.md`, and created [PHASE_3_REPORT.md](PHASE_3_REPORT.md).
+- [ ] Pending administrative task — Git author email & initial commit: still deferred until owner supplies the GitHub noreply email.
+- [ ] Production pages (shell, navigation, footer, Home, About, Research, Publications, Projects, Experience, Credentials, Contact, 404): intentionally deferred; each production page will be designed and approved in subsequent phases.
+
+Phase 3 design system implementation and validation are complete under `SEC-001` Phase 3 extension. See [PHASE_3_REPORT.md](PHASE_3_REPORT.md) for full details.
+
+## Phase 4 implementation status — 2026-12-13 (Global Layout, Header, Navigation & Footer)
+
+- [x] Reassessed `SEC-001` before implementation and received explicit owner extension for Phase 4 local development only (zero new dependencies, zero `.svg` assets, zero client JS).
+- [x] Completed pending Phase 3 mobile visual review (`390×844`).
+- [x] Implemented `src/lib/navigation.ts` (`PRIMARY_NAV_ITEMS`, `FOOTER_EXPLORE_ITEMS`, `FOOTER_WORK_ITEMS`, base-aware `isRouteActive()` supporting nested detail routes).
+- [x] Implemented sticky `Header.astro` (cyan `MI` monogram, owner name, thin bottom border, 8-route desktop nav with active cyan underline + `aria-current="page"`, accessible zero-JS `<details>` mobile menu).
+- [x] Implemented 4-column `Footer.astro` matching the uploaded footer reference via pure CSS (luminous electric-blue top horizon separator, bottom-right dotted mist, Brand + Explore + Work + Connect columns, dynamic copyright year, circular `#top` back-to-top anchor, conditional Download CV and verified JSON social links).
+- [x] Implemented `PortfolioLayout.astro` with aligned `1440px` (`90rem`) container width across Header, Main, and Footer, plus minimal clearly labeled temporary route shells for all 8 routes.
+- [x] Verified with 39 passing Vitest unit tests, 16 passing Playwright desktop/mobile browser tests (covering 8-route nav, sticky header, keyboard access, mobile menu, 320–1920px reflow, and no-JS navigation), and desktop/tablet/mobile visual review screenshots (`phase4_visual_review.md`).
+- [x] Documented results in [PHASE_4_REPORT.md](PHASE_4_REPORT.md), [DECISIONS.md](DECISIONS.md), and [SECURITY_EXCEPTIONS.md](SECURITY_EXCEPTIONS.md); preserved Phase 1 staged Git snapshot (`30` files), `origin` remote, and deferred Git noreply email/initial commit.
+
+## Updated roadmap for individual page implementation phases
+
+Per owner direction, each production page will be designed, reviewed, and approved individually before implementation:
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 4 — Global Layout, Header, Navigation & Footer | Shared `PortfolioLayout`, `Header`, `Footer`, 1440px container alignment, minimal temporary route shells. | Complete & approved locally. |
+| 5A — Homepage (`/`) | Production Home page two-column hero, hybrid Canvas 2D + static WebP 3D dotted-wave visualization, 4 focus areas, 6 data-driven summary cards, Header/Footer refinements. | Complete & approved locally. |
+| 5B — About (`/about/`) | 60/40 introduction with static dotted-wave backdrop, asymmetric portrait frame (neutral placeholder ready for Astro `<Image>`), 3 professional pillars, populated 3-paragraph biography, Education timeline, 6 categorized Technical Expertise groups, and 6 prioritized Research Interests. | Complete & approved locally. |
+| 5C — Research (`/research/` & `/research/[slug]/`) | Luminous dotted-wave Research hero, 4 interest area cards, 5-stage proposed methodology workflow, 3 prioritized research directions (`stage: "interest"`), pure HTML/CSS conceptual Research Architecture diagram, and `/research/[slug].astro` Markdown detail route foundation. | Complete & approved locally. |
+| 5D — Publications (`/publications/` & `/publications/[slug]/`) | Dotted-wave Publications hero, dated Google Scholar metrics (`publication-metrics.json`), 11 verified records (`publications.json`), vanilla TS search/filter/sort/BibTeX (`1.05 KB` gzip), pure-CSS category thumbnails, and `/publications/[slug].astro` detail route foundation. | Complete locally (awaiting visual approval). |
+| 5E — Projects (`/projects/` & `/projects/[slug]/`) | Verified project listings, tags, external links, and Markdown case study detail pages. | Pending Phase 5D visual approval & Phase 5E authorization. |
+| 5F — Experience (`/experience/`) | Chronological roles, organization details, and direct/project-derived skill associations. | Pending separate approval. |
+| 5G — Credentials (`/credentials/`) | Education links, certifications, awards, and memberships. | Pending separate approval. |
+| 5H — Contact & 404 (`/contact/` & `404.astro`) | Verified public contact/social channels and custom GitHub Pages `404.html`. | Pending separate approval. |
+| 6 — Enhancements, Release Hardening & CI | Justified interactive filters, optional deferred Three.js hero visualization, separate `ci.yml` / `deploy.yml` workflows, full accessibility/performance/link/security release gates. | Pending separate approval. |
+| 7 — Authorized Production Launch | GitHub Pages environment/custom domain HTTPS setup, authorized deployment from `main`, post-deploy smoke checks. | Pending separate approval. |
+| 8 — Optional Expansion | Technical blog, additional case studies, or static browser-only research demonstrations. | Pending separate approval. |
+
+Phase 5D (Publications Page) is complete locally under `SEC-001` Phase 5D extension. See [PHASE_5D_REPORT.md](PHASE_5D_REPORT.md) and [PUBLICATIONS_VERIFICATION.md](PUBLICATIONS_VERIFICATION.md) for verification details. Stop here and await visual approval before beginning **Phase 5E — Projects**.

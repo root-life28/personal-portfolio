@@ -1,0 +1,27 @@
+---
+import ComingSoonSection from '@/components/ui/ComingSoonSection.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import {
+  getPortfolio,
+  getPublicSocialLinks,
+  getSiteConfig,
+} from '@/lib/index.ts';
+
+const portfolio = getPortfolio();
+const site = getSiteConfig(portfolio);
+const socialLinks = getPublicSocialLinks(portfolio);
+---
+
+<PortfolioLayout
+  title="Contact — Md Muzahidul Islam"
+  description="Connect with Md Muzahidul Islam through verified professional and academic profiles."
+  robots="noindex, follow"
+>
+  <ComingSoonSection
+    eyebrow="Connect"
+    title="Contact"
+    summary="Dedicated contact details and collaboration guidelines are being prepared for an upcoming release. Verified public profiles are available below."
+    basePath={site.basePath}
+    socialLinks={socialLinks}
+  />
+</PortfolioLayout>

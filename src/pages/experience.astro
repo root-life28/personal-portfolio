@@ -1,0 +1,21 @@
+---
+import ComingSoonSection from '@/components/ui/ComingSoonSection.astro';
+import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
+import { getPortfolio, getSiteConfig } from '@/lib/index.ts';
+
+const portfolio = getPortfolio();
+const site = getSiteConfig(portfolio);
+---
+
+<PortfolioLayout
+  title="Experience — Md Muzahidul Islam"
+  description="Professional software engineering and research experience of Md Muzahidul Islam — coming soon."
+  robots="noindex, follow"
+>
+  <ComingSoonSection
+    eyebrow="Career History"
+    title="Experience"
+    summary="Verified software engineering roles, system architecture contributions, and industry experience details are being finalized for publication."
+    basePath={site.basePath}
+  />
+</PortfolioLayout>
