@@ -5,12 +5,13 @@ import { DEV_PROJECTS_DEMO_CONFIG } from '@/config/dev-demo.ts';
 import Badge from '@/components/ui/Badge.astro';
 import Card from '@/components/ui/Card.astro';
 import Container from '@/components/ui/Container.astro';
+import SampleDataLabel from '@/components/ui/SampleDataLabel.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import TextLink from '@/components/ui/TextLink.astro';
 import UiIcon from '@/components/ui/UiIcon.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
-  getPortfolio,
+  getPagePreview,
   getProjectStageMeta,
   getProjectTechnologies,
   getPublicDetailEntries,
@@ -30,7 +31,9 @@ export interface Props {
 }
 
 export async function getStaticPaths() {
-  const portfolio = getPortfolio();
+  // Real projects normally; fictional sample case studies only while
+  // src/data/preview-mode.json previews the projects dataset.
+  const { portfolio } = getPagePreview('/projects/');
   const site = getSiteConfig(portfolio);
   const entries = getPublicDetailEntries(portfolio, 'projects', site.basePath);
 
@@ -46,9 +49,23 @@ export async function getStaticPaths() {
 }
 
 const { record, technologies, relatedResearch, basePath } = Astro.props;
-const portfolio = getPortfolio();
+const preview = getPagePreview('/projects/');
+const { portfolio } = preview;
 const site = getSiteConfig(portfolio);
-const isDemoMode = isUsingDevProjectsDemo();
+const isDemoMode = !preview.isSample && isUsingDevProjectsDemo();
+const pageNotice = preview.isSample
+  ? {
+      ariaLabel: 'Sample data notice',
+      label: preview.label,
+      message: preview.notice,
+    }
+  : isDemoMode
+    ? {
+        ariaLabel: 'Local demo data notice',
+        label: DEV_PROJECTS_DEMO_CONFIG.noticeLabel,
+        message: DEV_PROJECTS_DEMO_CONFIG.noticeMessage,
+      }
+    : undefined;
 const projectEntries = await getCollection('projects');
 const matchedEntry = projectEntries.find(
   (entry) => entry.data.recordId === record.id,
@@ -125,7 +142,14 @@ const demoBlocks = demoNarrativeBody
   : [];
 
 const stageMeta = getProjectStageMeta(record.stage);
-const pageTitle = site.titleTemplate.replace('%s', record.title);
+// Sample case studies never put fictional project details into SEO metadata.
+const pageTitle = site.titleTemplate.replace(
+  '%s',
+  preview.isSample ? `${preview.label}: Project Case Study` : record.title,
+);
+const metaDescription = preview.isSample
+  ? preview.notice
+  : (record.detailedDescription ?? record.summary);
 const dateTimeline = [
   record.startDate ? `Started ${formatPartialDate(record.startDate)}` : null,
   record.endDate ? `Completed ${formatPartialDate(record.endDate)}` : null,
@@ -139,21 +163,21 @@ const dateTimeline = [
 
 <PortfolioLayout
   title={pageTitle}
-  description={record.detailedDescription ?? record.summary}
+  description={metaDescription}
+  robots={preview.robots}
 >
   <Container size="narrow" class="flex flex-col gap-7 py-4">
-    {isDemoMode && (
+    {pageNotice && (
       <div
         role="note"
-        aria-label="Local demo data notice"
+        aria-label={pageNotice.ariaLabel}
+        data-sample-data-notice={preview.isSample ? '' : undefined}
         class="flex flex-wrap items-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] px-4 py-2.5"
       >
         <Badge variant="accent" size="sm" dot>
-          {DEV_PROJECTS_DEMO_CONFIG.noticeLabel}
+          {pageNotice.label}
         </Badge>
-        <p class="m-0 text-xs text-text-primary">
-          {DEV_PROJECTS_DEMO_CONFIG.noticeMessage}
-        </p>
+        <p class="m-0 text-xs text-text-primary">{pageNotice.message}</p>
       </div>
     )}
 
@@ -170,6 +194,7 @@ const dateTimeline = [
       </TextLink>
 
       <div class="flex flex-wrap items-center gap-2">
+        {preview.isSample && <SampleDataLabel label={preview.label} />}
         {record.featured && (
           <Badge variant="accent" size="sm">
             Featured

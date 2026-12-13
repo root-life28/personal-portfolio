@@ -5,6 +5,7 @@ import ExperienceHero from '@/components/experience/ExperienceHero.astro';
 import ExperienceSidebar from '@/components/experience/ExperienceSidebar.astro';
 import ExperienceTimeline from '@/components/experience/ExperienceTimeline.astro';
 import Container from '@/components/ui/Container.astro';
+import SampleDataNotice from '@/components/ui/SampleDataNotice.astro';
 import {
   formatExperiencePeriod,
   getExperienceOverview,
@@ -18,9 +19,14 @@ export interface Props {
   portfolio: ValidatedPortfolio;
   basePath: string;
   referenceDate?: Date;
+  /** Per-record label when every role is a fictional sample (design-preview mode). */
+  sampleLabel?: string;
+  /** Page notice shown above the hero while sample records are displayed. */
+  sampleNotice?: string;
 }
 
-const { portfolio, basePath, referenceDate } = Astro.props;
+const { portfolio, basePath, referenceDate, sampleLabel, sampleNotice } =
+  Astro.props;
 
 const overview = getExperienceOverview(portfolio);
 const publicExperience = getPublicExperience(portfolio);
@@ -35,9 +41,14 @@ const timelineItems: ExperienceTimelineViewItem[] = publicExperience.map(
     record,
     periodLabel: formatExperiencePeriod(record),
     technologies: getExperienceTechnologies(portfolio, record),
+    sampleLabel,
   }),
 );
 ---
+
+{sampleLabel && sampleNotice && (
+  <SampleDataNotice label={sampleLabel} notice={sampleNotice} />
+)}
 
 <ExperienceHero hero={overview.hero} />
 
@@ -48,6 +59,7 @@ const timelineItems: ExperienceTimelineViewItem[] = publicExperience.map(
         stats={stats}
         heading={overview.sidebarHeading}
         coreAreasHeading={overview.coreAreasHeading}
+        sampleLabel={sampleLabel}
       />
       <ExperienceTimeline items={timelineItems} />
     </div>

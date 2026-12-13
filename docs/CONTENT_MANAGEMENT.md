@@ -12,6 +12,8 @@ This document is the single central owner reference for managing every editable 
 
 ## 1. Architecture Overview & Global Rules
 
+> **Design-preview mode:** `src/data/preview-mode.json` can temporarily show labelled, noindexed sample records on Projects, Experience, and Credentials. See [PREVIEW_MODE.md](PREVIEW_MODE.md).
+
 The portfolio is 100% static (Astro static build, zero backend or external CMS). All structured data lives in **18 validated JSON files** under `src/data/` (**8 singletons** + **10 array collections**), plus **3 optional Markdown narrative collections** under `src/content/`.
 
 ### Universal Publishing & Visibility Gate (All 10 Array Collections)

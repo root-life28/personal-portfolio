@@ -1,17 +1,21 @@
 ---
 import ExperienceIcon from '@/components/experience/ExperienceIcon.astro';
+import SampleDataLabel from '@/components/ui/SampleDataLabel.astro';
 import type { ExperienceSidebarStats } from '@/lib/experience.ts';
 
 export interface Props {
   stats: ExperienceSidebarStats;
   heading?: string;
   coreAreasHeading?: string;
+  /** Set when the stats are computed from fictional sample records. */
+  sampleLabel?: string;
 }
 
 const {
   stats,
   heading = 'At a Glance',
   coreAreasHeading = 'Core Areas',
+  sampleLabel,
 } = Astro.props;
 
 const orgLabel =
@@ -31,6 +35,11 @@ const projectLabel =
       {heading}
     </h2>
   </div>
+  {sampleLabel && (
+    <div class="pt-3">
+      <SampleDataLabel label={sampleLabel} />
+    </div>
+  )}
 
   <dl class="m-0 divide-y divide-[var(--color-divider)]">
     <div class="flex items-center gap-3.5 py-4">

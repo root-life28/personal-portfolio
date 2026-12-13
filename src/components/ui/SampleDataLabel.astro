@@ -1,0 +1,22 @@
+---
+/**
+ * Small per-record label marking a fictional sample record. Matches the
+ * existing credential-card sample chip styling.
+ */
+export interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<span
+  data-sample-label
+  class:list={[
+    'rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-panel-bg)] px-1.5 py-0.5 font-mono text-[10px] tracking-[0.04em] uppercase text-text-muted',
+    className,
+  ]}
+>
+  {label}
+</span>

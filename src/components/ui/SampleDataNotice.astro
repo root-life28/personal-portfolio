@@ -1,0 +1,30 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Container from '@/components/ui/Container.astro';
+
+/**
+ * Full-width page notice shown above pages that render fictional sample
+ * records (public design-preview mode or dev-only fixture previews).
+ */
+export interface Props {
+  label: string;
+  notice: string;
+  ariaLabel?: string;
+}
+
+const { label, notice, ariaLabel = 'Sample data notice' } = Astro.props;
+---
+
+<div
+  role="note"
+  aria-label={ariaLabel}
+  data-sample-data-notice
+  class="border-b border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] py-2.5"
+>
+  <Container size="wide" class="flex flex-wrap items-center gap-2.5">
+    <Badge variant="accent" size="sm" dot>
+      {label}
+    </Badge>
+    <p class="m-0 text-xs text-text-primary">{notice}</p>
+  </Container>
+</div>

@@ -1,8 +1,14 @@
 import { expect, test } from '@playwright/test';
+import {
+  expectLabelledSamplePage,
+  isPreviewRoute,
+} from './support/preview-mode.ts';
 
 const RESPONSIVE_WIDTHS = [1920, 1440, 1280, 768, 390, 320] as const;
 
-test('renders production Credentials page hero, Coming Soon state, active nav, canonical URL, dark/light themes, and zero demo leaks', async ({
+const PREVIEW = isPreviewRoute('/credentials/');
+
+test('renders Credentials page (Coming Soon in production, labelled noindexed samples in preview mode) with hero, active nav, canonical URL, and dark/light themes', async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
@@ -25,15 +31,29 @@ test('renders production Credentials page hero, Coming Soon state, active nav, c
     'Professional certifications, academic achievements, and industry affiliations.',
   );
 
-  // Production empty state renders cleanly without fabricated overview counts or demo records
-  await expect(page.locator('main')).toContainText(
-    'Credentials & Recognition — Coming Soon',
-  );
-  await expect(page.locator('[data-credentials-overview]')).toHaveCount(0);
   const mainText = (await page.locator('main').textContent()) ?? '';
-  expect(mainText).not.toContain('Nimbus Cloud Institute');
-  expect(mainText).not.toContain('Veridian AI Consortium');
-  expect(mainText).not.toContain('Sample Demo Record');
+  if (PREVIEW) {
+    // Explicit preview mode: every certification, award, membership and summary count is labelled
+    await expectLabelledSamplePage(
+      page,
+      '[data-certification-card], [data-award-card], [data-membership-card], [data-credential-summary]',
+    );
+    expect(mainText).not.toContain('Sample Demo Record');
+    expect(mainText).not.toContain('Coming Soon');
+  } else {
+    // Production empty state renders cleanly without fabricated overview counts or demo records
+    await expect(page.locator('main')).toContainText(
+      'Credentials & Recognition — Coming Soon',
+    );
+    await expect(page.locator('[data-credentials-overview]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow',
+    );
+    expect(mainText).not.toContain('Nimbus Cloud Institute');
+    expect(mainText).not.toContain('Veridian AI Consortium');
+    expect(mainText).not.toContain('Sample Demo Record');
+  }
 
   // Canonical URL points cleanly to /credentials/
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

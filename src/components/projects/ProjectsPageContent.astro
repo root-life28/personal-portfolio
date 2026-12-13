@@ -7,8 +7,8 @@ import ProjectFilters from '@/components/projects/ProjectFilters.astro';
 import ProjectGrid from '@/components/projects/ProjectGrid.astro';
 import ProjectsHero from '@/components/projects/ProjectsHero.astro';
 import type { ProjectCardViewItem } from '@/components/projects/ProjectCard.astro';
-import Badge from '@/components/ui/Badge.astro';
 import Container from '@/components/ui/Container.astro';
+import SampleDataNotice from '@/components/ui/SampleDataNotice.astro';
 import {
   detailRoute,
   getFeaturedProjects,
@@ -24,6 +24,8 @@ export interface Props {
   basePath: string;
   previewNotice?: string;
   previewBadgeLabel?: string;
+  /** Per-record label when every project is a fictional sample (design-preview mode). */
+  sampleLabel?: string;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   basePath,
   previewNotice,
   previewBadgeLabel = 'DEV-ONLY SYNTHETIC PREVIEW',
+  sampleLabel,
 } = Astro.props;
 
 const overview = getProjectsOverview(portfolio);
@@ -60,6 +63,7 @@ const featuredItems: FeaturedProjectViewItem[] = featuredProjects.map(
     project,
     technologies: getProjectTechnologies(portfolio, project),
     detailHref: resolveDetailHref(project.id, project.slug),
+    sampleLabel,
   }),
 );
 
@@ -70,22 +74,12 @@ const gridItems: ProjectCardViewItem[] = remainingProjects.map((project) => ({
     .map((id) => categoryLabelMap.get(id))
     .filter((label): label is string => Boolean(label)),
   detailHref: resolveDetailHref(project.id, project.slug),
+  sampleLabel,
 }));
 ---
 
 {previewNotice && (
-  <div
-    role="note"
-    aria-label="Development fixture preview notice"
-    class="border-b border-[var(--color-accent-border)] bg-[var(--color-accent-muted)] py-2.5"
-  >
-    <Container size="wide" class="flex flex-wrap items-center gap-2.5">
-      <Badge variant="accent" size="sm" dot>
-        {previewBadgeLabel}
-      </Badge>
-      <p class="m-0 text-xs text-text-primary">{previewNotice}</p>
-    </Container>
-  </div>
+  <SampleDataNotice label={previewBadgeLabel} notice={previewNotice} />
 )}
 
 <ProjectsHero hero={overview.hero} />

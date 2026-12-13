@@ -13,6 +13,7 @@ import {
 } from '../config/dev-demo.ts';
 import { contactDemoOverlaySchema } from '../schemas/index.ts';
 import { NARRATIVE_COLLECTIONS } from '../schemas/narratives.ts';
+import type { PreviewDataset as SampleDatasetKey } from '../types/content.ts';
 import type {
   ContactDemoOverlay,
   NarrativeCollection,
@@ -56,27 +57,36 @@ const DEFAULT_DATA_DIR = path.resolve(process.cwd(), 'src/data');
 const DEFAULT_CONTENT_DIR = path.resolve(process.cwd(), 'src/content');
 const DEFAULT_ASSET_ROOT = path.resolve(process.cwd(), 'src/assets');
 
+type DataFileOverrides = Partial<Record<DataKey, string>>;
+
+function devDemoOverrides(
+  useDevProjectsDemo: boolean,
+  useDevExperienceDemo: boolean,
+  useDevCredentialsDemo: boolean,
+): DataFileOverrides {
+  return {
+    ...(useDevProjectsDemo && {
+      projects: DEV_PROJECTS_DEMO_CONFIG.demoDataFile,
+    }),
+    ...(useDevExperienceDemo && {
+      experience: DEV_EXPERIENCE_DEMO_CONFIG.demoDataFile,
+    }),
+    ...(useDevCredentialsDemo && {
+      certifications: DEV_CREDENTIALS_DEMO_CONFIG.certificationsDemoFile,
+      awards: DEV_CREDENTIALS_DEMO_CONFIG.awardsDemoFile,
+      memberships: DEV_CREDENTIALS_DEMO_CONFIG.membershipsDemoFile,
+    }),
+  };
+}
+
 function readJsonDataDirectory(
   dataDir: string,
-  useDevProjectsDemo = false,
-  useDevExperienceDemo = false,
-  useDevCredentialsDemo = false,
+  overrides: DataFileOverrides = {},
 ): RawPortfolioInput {
   const raw: Partial<RawPortfolioInput> = {};
 
   for (const key of Object.keys(DATA_FILE_MAP) as DataKey[]) {
-    const fileName =
-      useDevProjectsDemo && key === 'projects'
-        ? DEV_PROJECTS_DEMO_CONFIG.demoDataFile
-        : useDevExperienceDemo && key === 'experience'
-          ? DEV_EXPERIENCE_DEMO_CONFIG.demoDataFile
-          : useDevCredentialsDemo && key === 'certifications'
-            ? DEV_CREDENTIALS_DEMO_CONFIG.certificationsDemoFile
-            : useDevCredentialsDemo && key === 'awards'
-              ? DEV_CREDENTIALS_DEMO_CONFIG.awardsDemoFile
-              : useDevCredentialsDemo && key === 'memberships'
-                ? DEV_CREDENTIALS_DEMO_CONFIG.membershipsDemoFile
-                : DATA_FILE_MAP[key];
+    const fileName = overrides[key] ?? DATA_FILE_MAP[key];
     const fullPath = path.join(dataDir, fileName);
     if (!fs.existsSync(fullPath)) {
       throw new ContentValidationError([
@@ -193,15 +203,68 @@ export function loadPortfolioFromDisk(
 
   const rawData = readJsonDataDirectory(
     dataDir,
-    useDevProjectsDemo,
-    useDevExperienceDemo,
-    useDevCredentialsDemo,
+    devDemoOverrides(
+      useDevProjectsDemo,
+      useDevExperienceDemo,
+      useDevCredentialsDemo,
+    ),
   );
   const rawNarratives = readMarkdownNarratives(contentDir, useDevProjectsDemo);
 
   return validatePortfolioDataset(rawData, rawNarratives, {
     assetRoot,
     forbidFixtureMarkers,
+  });
+}
+
+/**
+ * Loads the portfolio with the given datasets replaced by their `*.demo.json`
+ * sample files (and, for projects, the `projects-demo` narratives). Every
+ * record of a replaced credential dataset gets `sampleNotice = sampleLabel`.
+ *
+ * Only `src/lib/preview-mode.ts` calls this, and only when
+ * `src/data/preview-mode.json` enables public preview mode. Production pages
+ * other than the explicit preview pages keep using `getPortfolio()`.
+ */
+export function loadSampleDatasetPortfolio(
+  datasets: readonly SampleDatasetKey[],
+  sampleLabel: string,
+  options: Pick<
+    LoadPortfolioOptions,
+    'dataDir' | 'contentDir' | 'assetRoot'
+  > = {},
+): ValidatedPortfolio {
+  const dataDir = options.dataDir ?? DEFAULT_DATA_DIR;
+  const contentDir = options.contentDir ?? DEFAULT_CONTENT_DIR;
+  const assetRoot = options.assetRoot ?? DEFAULT_ASSET_ROOT;
+  const has = (key: SampleDatasetKey) => datasets.includes(key);
+
+  const overrides: DataFileOverrides = {
+    ...devDemoOverrides(has('projects'), has('experience'), false),
+    ...(has('certifications') && {
+      certifications: DEV_CREDENTIALS_DEMO_CONFIG.certificationsDemoFile,
+    }),
+    ...(has('awards') && {
+      awards: DEV_CREDENTIALS_DEMO_CONFIG.awardsDemoFile,
+    }),
+    ...(has('memberships') && {
+      memberships: DEV_CREDENTIALS_DEMO_CONFIG.membershipsDemoFile,
+    }),
+  };
+
+  const rawData = readJsonDataDirectory(dataDir, overrides);
+  for (const key of ['certifications', 'awards', 'memberships'] as const) {
+    if (has(key) && Array.isArray(rawData[key])) {
+      rawData[key] = (rawData[key] as Record<string, unknown>[]).map(
+        (record) => ({ ...record, sampleNotice: sampleLabel }),
+      );
+    }
+  }
+  const rawNarratives = readMarkdownNarratives(contentDir, has('projects'));
+
+  return validatePortfolioDataset(rawData, rawNarratives, {
+    assetRoot,
+    forbidFixtureMarkers: false,
   });
 }
 

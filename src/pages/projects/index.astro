@@ -2,12 +2,13 @@
 import ProjectsPageContent from '@/components/projects/ProjectsPageContent.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
-  getPortfolio,
+  getPagePreview,
   getProjectsOverview,
   getSiteConfig,
 } from '@/lib/index.ts';
 
-const portfolio = getPortfolio();
+const preview = getPagePreview('/projects/');
+const { portfolio } = preview;
 const site = getSiteConfig(portfolio);
 const overview = getProjectsOverview(portfolio);
 const pageTitle = site.titleTemplate.replace('%s', 'Projects');
@@ -16,7 +17,14 @@ const pageTitle = site.titleTemplate.replace('%s', 'Projects');
 <PortfolioLayout
   title={pageTitle}
   description={overview.hero.description}
+  robots={preview.robots}
   fullBleed
 >
-  <ProjectsPageContent portfolio={portfolio} basePath={site.basePath} />
+  <ProjectsPageContent
+    portfolio={portfolio}
+    basePath={site.basePath}
+    previewNotice={preview.isSample ? preview.notice : undefined}
+    previewBadgeLabel={preview.isSample ? preview.label : undefined}
+    sampleLabel={preview.isSample ? preview.label : undefined}
+  />
 </PortfolioLayout>

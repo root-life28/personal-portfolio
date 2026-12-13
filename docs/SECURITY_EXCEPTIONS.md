@@ -93,3 +93,13 @@ Live registry metadata still reports Astro 7.5.1 requiring SVGO ^4.1.0; SVGO 4.1
 Exposure is build-time selector/SVG processing; the static site has no server or visitor-supplied processing. No SVG source/output or affected parser code is intended for the browser. Repository contributions remain a build-input trust boundary. The current artifact and privacy checks must pass before release.
 
 Approved exception (2026-12-13, owner directed deployment in response to the explicit exception request): accept only this unchanged advisory/version set for the v0.2.0-preview static artifact, with no SVG processing, no untrusted content ingestion, no new dependencies, unsuppressed audit output, complete functional validation, and mandatory reassessment before any subsequent release or changed exposure. Owner approval received for this bounded release only.
+
+## Design-preview deployment reassessment — 2026-12-13
+
+Change under review: public design-preview mode (`docs/PREVIEW_MODE.md`) rendering owner-committed sample JSON on `/projects/`, `/experience/`, `/credentials/` and three sample case-study pages.
+
+Fresh `npm audit --json` reproduces exactly the four moderate findings (astro 7.5.1, svgo 4.1.0, css-select 6.0.0, css-what 7.0.0) from GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff; no new findings. Live registry metadata unchanged (astro → svgo ^4.1.0 → css-what ^7.0.0 / css-select ^6.0.0); no compatible upstream fix. No dependency, lockfile, override, or audit-suppression changes. Zero SVG files in source or `dist/`, zero inline `<svg>`, no affected package code in `dist/`.
+
+Exposure is unchanged: the new content is static, repository-controlled JSON/Markdown already validated by Zod, not untrusted external input, and is processed without SVG optimization.
+
+Approved exception (2026-12-13, owner approval in response to the explicit reassessment request): accept only this unchanged advisory/version set for the design-preview static deployment, under the same conditions as v0.2.0-preview (no SVG processing, no untrusted content ingestion, no new dependencies, unsuppressed audit output, complete functional validation). Mandatory reassessment before any subsequent release or changed exposure; approval does not renew automatically.

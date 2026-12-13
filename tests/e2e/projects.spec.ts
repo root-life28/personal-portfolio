@@ -1,8 +1,14 @@
 import { expect, test } from '@playwright/test';
+import {
+  expectLabelledSamplePage,
+  isPreviewRoute,
+} from './support/preview-mode.ts';
 
 const RESPONSIVE_WIDTHS = [320, 390, 768, 1280, 1440, 1920] as const;
 
-test('renders production /projects/ page with hero, hidden filters when empty, Coming Soon state, active nav, canonical URL, and zero SVG/synthetic leaks', async ({
+const PREVIEW = isPreviewRoute('/projects/');
+
+test('renders /projects/ (Coming Soon in production, labelled noindexed samples in preview mode) with hero, active nav, canonical URL, and zero SVG/synthetic leaks', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -24,16 +30,33 @@ test('renders production /projects/ page with hero, hidden filters when empty, C
   await expect(h1).toHaveCount(1);
   await expect(h1).toContainText('Engineering Projects');
 
-  // Empty database behavior: hide category filters and sorting controls when no public projects exist
-  await expect(page.locator('[data-project-category]')).toHaveCount(0);
-  await expect(page.locator('[data-projects-sort]')).toHaveCount(0);
-
-  // Production Option A empty state: zero synthetic records or illustrative metrics
   const mainText = (await page.locator('main').textContent()) ?? '';
-  expect(mainText).toContain('Engineering Projects — Coming Soon');
-  expect(mainText).toContain(
-    'Selected engineering projects, technical implementations, and research prototypes will be showcased here.',
-  );
+  if (PREVIEW) {
+    // Explicit preview mode: full populated layout, every sample card labelled
+    await expectLabelledSamplePage(page, '[data-project-item]');
+    await expect(page.locator('[data-featured-projects-section]')).toHaveCount(
+      1,
+    );
+    expect(
+      await page.locator('[data-project-category]').count(),
+    ).toBeGreaterThan(0);
+    expect(mainText).not.toContain('Coming Soon');
+  } else {
+    // Empty database behavior: hide category filters and sorting controls when no public projects exist
+    await expect(page.locator('[data-project-category]')).toHaveCount(0);
+    await expect(page.locator('[data-projects-sort]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow',
+    );
+
+    // Production Option A empty state: zero synthetic records or illustrative metrics
+    expect(mainText).toContain('Engineering Projects — Coming Soon');
+    expect(mainText).toContain(
+      'Selected engineering projects, technical implementations, and research prototypes will be showcased here.',
+    );
+    await expect(page.locator('[data-sample-label]')).toHaveCount(0);
+  }
   expect(mainText).not.toContain('AWAITING VERIFIED ENTRIES');
   expect(mainText).not.toContain('TEMPORARY ROUTE SHELL');
   expect(mainText).not.toContain('SYNTHETIC_FIXTURE');
@@ -87,18 +110,25 @@ test('has zero horizontal overflow across responsive widths from 320px to 1920px
 test.describe('Projects page without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('renders Projects page hero and Coming Soon state cleanly without JavaScript', async ({
+  test('renders Projects page hero and its content cleanly without JavaScript', async ({
     page,
   }) => {
     await page.goto('/projects/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Engineering Projects',
     );
-    await expect(
-      page.getByRole('heading', { name: 'Engineering Projects — Coming Soon' }),
-    ).toBeVisible();
-    await expect(page.locator('[data-project-category]')).toHaveCount(0);
-    await expect(page.locator('[data-projects-sort]')).toHaveCount(0);
+    if (PREVIEW) {
+      await expect(page.locator('[data-sample-data-notice]')).toBeVisible();
+      await expect(page.locator('[data-project-item]').first()).toBeVisible();
+    } else {
+      await expect(
+        page.getByRole('heading', {
+          name: 'Engineering Projects — Coming Soon',
+        }),
+      ).toBeVisible();
+      await expect(page.locator('[data-project-category]')).toHaveCount(0);
+      await expect(page.locator('[data-projects-sort]')).toHaveCount(0);
+    }
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,

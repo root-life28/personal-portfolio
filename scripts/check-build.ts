@@ -1,6 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadPortfolioFromDisk } from '../src/lib/content.ts';
+import {
+  activePreviewDatasets,
+  buildPreviewPortfolio,
+  getPreviewRoutes,
+  loadPreviewModeConfig,
+} from '../src/lib/preview-mode.ts';
+import {
+  getPublicAwards,
+  getPublicCertifications,
+  getPublicDetailEntries,
+  getPublicExperience,
+  getPublicMemberships,
+  getPublicProjects,
+} from '../src/lib/selectors.ts';
 import { getSitemapUrls } from '../src/lib/sitemap.ts';
 
 /**
@@ -64,6 +78,38 @@ function main(): void {
   const htmlFiles = allFiles.filter((file) => file.endsWith('.html'));
 
   const portfolio = loadPortfolioFromDisk();
+
+  // Design-preview mode (src/data/preview-mode.json). When disabled, every
+  // demonstration marker is forbidden everywhere, exactly as before. When
+  // enabled, sample content is allowed ONLY on the preview pages, which must
+  // be noindexed, carry the page notice, and label every sample record.
+  const previewConfig = loadPreviewModeConfig();
+  const previewRoutes = getPreviewRoutes(previewConfig);
+  const previewPortfolio = buildPreviewPortfolio(previewConfig, portfolio);
+  const projectsPreviewed = previewRoutes.includes('/projects/');
+  const sampleDetailFiles = projectsPreviewed
+    ? getPublicDetailEntries(previewPortfolio, 'projects').map(
+        (entry) => `projects/${entry.record.slug}/index.html`,
+      )
+    : [];
+  const expectedSampleLabels: Record<string, number> = {
+    'projects/index.html': getPublicProjects(previewPortfolio).length,
+    'experience/index.html': getPublicExperience(previewPortfolio).length,
+    'credentials/index.html':
+      getPublicCertifications(previewPortfolio).length +
+      getPublicAwards(previewPortfolio).length +
+      getPublicMemberships(previewPortfolio).length,
+  };
+  const previewFiles = new Set([
+    ...previewRoutes.map((route) => `${route.replace(/^\//, '')}index.html`),
+    ...sampleDetailFiles,
+  ]);
+  const isPreviewFile = (relFile: string) => previewFiles.has(relFile);
+  console.log(
+    previewFiles.size > 0
+      ? `Preview mode ENABLED (${activePreviewDatasets(previewConfig).join(', ')}): sample content permitted only on ${[...previewFiles].join(', ')}`
+      : 'Preview mode disabled: production isolation rules apply to every file.',
+  );
   const hiddenTitles = portfolio.dataset.publications
     .filter(
       (record) =>
@@ -74,14 +120,16 @@ function main(): void {
     /\.(html|js|json|xml|txt|css)$/.test(file),
   )) {
     const content = fs.readFileSync(file, 'utf8');
+    const relFile = path.relative(DIST_DIR, file);
+    if (/mailto:|data-copy-email|contact-copy|SYNTHETIC_FIXTURE/i.test(content))
+      errors.push(`${relFile}: privacy or fixture leak`);
     if (
-      /mailto:|data-copy-email|contact-copy|example\.invalid|SYNTHETIC_FIXTURE|(?:project|experience|certification|award|membership):demo-/i.test(
+      !isPreviewFile(relFile) &&
+      /example\.(?:invalid|test)|(?:project|experience|certification|award|membership):demo-/i.test(
         content,
       )
     )
-      errors.push(
-        `${path.relative(DIST_DIR, file)}: privacy or demonstration leak`,
-      );
+      errors.push(`${relFile}: demonstration leak outside preview pages`);
     if (hiddenTitles.some((title) => content.includes(title)))
       errors.push(
         `${path.relative(DIST_DIR, file)}: unpublished publication leaked`,
@@ -96,9 +144,11 @@ function main(): void {
     .sort();
   if (
     JSON.stringify(actualUrls) !==
-    JSON.stringify(getSitemapUrls(portfolio).sort())
+    JSON.stringify(getSitemapUrls(portfolio, previewRoutes).sort())
   )
-    errors.push('Sitemap must exactly match public canonical routes');
+    errors.push(
+      'Sitemap must exactly match public canonical routes (minus noindexed preview pages)',
+    );
   const robotsPath = path.join(DIST_DIR, 'robots.txt');
   if (
     !fs.existsSync(robotsPath) ||
@@ -146,7 +196,11 @@ function main(): void {
     for (const entry of fs.readdirSync(distProjectsDir, {
       withFileTypes: true,
     })) {
-      if (entry.isDirectory() && entry.name.startsWith('demo-')) {
+      if (
+        entry.isDirectory() &&
+        entry.name.startsWith('demo-') &&
+        !isPreviewFile(`projects/${entry.name}/index.html`)
+      ) {
         errors.push(
           `Development-only demo route /projects/${entry.name}/ leaked into dist/`,
         );
@@ -170,7 +224,26 @@ function main(): void {
     if (html.includes('TEMPORARY ROUTE SHELL')) {
       errors.push(`${relFile}: contains "TEMPORARY ROUTE SHELL" placeholder`);
     }
-    if (
+    if (isPreviewFile(relFile)) {
+      if (!/<meta name="robots" content="noindex[^"]*"/.test(html))
+        errors.push(
+          `${relFile}: preview page with sample records must be noindex`,
+        );
+      if (!html.includes('data-sample-data-notice'))
+        errors.push(`${relFile}: preview page missing sample data notice`);
+      if (!html.includes(previewConfig.label))
+        errors.push(
+          `${relFile}: preview page missing "${previewConfig.label}" label`,
+        );
+      const labelCount = html.match(/data-sample-label/g)?.length ?? 0;
+      const expected = expectedSampleLabels[relFile] ?? 1;
+      if (labelCount < expected)
+        errors.push(
+          `${relFile}: ${labelCount} sample labels for ${expected} sample record(s)`,
+        );
+      if (html.includes('LOCAL DEMO DATA'))
+        errors.push(`${relFile}: dev-only demo banner in preview build`);
+    } else if (
       html.includes('LOCAL DEMO DATA') ||
       html.includes('ILLUSTRATIVE DEMO') ||
       html.includes('project:demo-') ||

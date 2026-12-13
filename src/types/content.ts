@@ -50,9 +50,13 @@ import type {
   verificationSchema,
   verificationStateSchema,
   visibilitySchema,
+  previewDatasetSchema,
+  previewModeConfigSchema,
 } from '../schemas/index.ts';
 
 // Derived persisted record types (sole source of truth: Zod schemas in src/schemas/).
+export type PreviewDataset = z.infer<typeof previewDatasetSchema>;
+export type PreviewModeConfig = z.infer<typeof previewModeConfigSchema>;
 export type RecordStatus = z.infer<typeof statusSchema>;
 export type RecordVisibility = z.infer<typeof visibilitySchema>;
 export type VerificationState = z.infer<typeof verificationStateSchema>;

@@ -7,6 +7,7 @@ import cybersecurityThumb from '@/assets/projects/cybersecurity.png';
 import quantTradingThumb from '@/assets/projects/quant-trading.png';
 import ProjectArchitectureDiagram from '@/components/projects/ProjectArchitectureDiagram.astro';
 import Badge from '@/components/ui/Badge.astro';
+import SampleDataLabel from '@/components/ui/SampleDataLabel.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
 import UiIcon from '@/components/ui/UiIcon.astro';
 import { getProjectSortDate, getProjectStageMeta } from '@/lib/projects.ts';
@@ -17,6 +18,8 @@ export interface FeaturedProjectViewItem {
   project: ProjectRecord;
   technologies: readonly string[];
   detailHref?: string;
+  /** Set when the record is a fictional sample shown in design-preview mode. */
+  sampleLabel?: string;
 }
 
 export interface Props {
@@ -62,7 +65,7 @@ function resolveThumbnail(project: ProjectRecord): {
     aria-label={heading}
     class="flex flex-col gap-4"
   >
-    {items.map(({ project, technologies, detailHref }) => {
+    {items.map(({ project, technologies, detailHref, sampleLabel }) => {
       const stageMeta = getProjectStageMeta(project.stage);
       const hasArchitecture = project.architecture !== undefined;
       const hasResults = project.results !== undefined;
@@ -106,6 +109,7 @@ function resolveThumbnail(project: ProjectRecord): {
                 <Badge variant={stageMeta.badgeVariant} size="sm">
                   {stageMeta.label}
                 </Badge>
+                {sampleLabel && <SampleDataLabel label={sampleLabel} />}
               </div>
 
               <h2 class="m-0 font-sans text-[1.375rem] leading-[1.2] font-bold tracking-[-0.02em] text-[var(--color-text-strong)] sm:text-[1.5rem] xl:text-[1.625rem]">

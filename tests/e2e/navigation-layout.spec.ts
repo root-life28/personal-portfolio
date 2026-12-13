@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { isPreviewRoute } from './support/preview-mode.ts';
 
 const ROUTES = [
   { label: 'Home', path: '/' },
@@ -204,7 +205,8 @@ test('renders professional Coming Soon states on unfinished routes and custom 40
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     const bodyText = (await page.locator('main').textContent()) ?? '';
-    expect(bodyText).toContain('Coming Soon');
+    // In explicit preview mode these routes show labelled samples instead (see their specs).
+    if (!isPreviewRoute(path)) expect(bodyText).toContain('Coming Soon');
     expect(bodyText).not.toContain('TEMPORARY ROUTE SHELL');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

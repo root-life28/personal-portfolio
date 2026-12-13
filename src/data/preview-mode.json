@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "label": "Sample Data — Design Preview",
+  "notice": "This page shows fictional sample records so the page design can be reviewed before real information is added. The organizations, roles, projects, credentials, and metrics shown are not Md Muzahidul Islam's real information.",
+  "datasets": [
+    "projects",
+    "experience",
+    "certifications",
+    "awards",
+    "memberships"
+  ]
+}

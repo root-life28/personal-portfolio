@@ -3,11 +3,12 @@ import ExperiencePageContent from '@/components/experience/ExperiencePageContent
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
   getExperienceOverview,
-  getPortfolio,
+  getPagePreview,
   getSiteConfig,
 } from '@/lib/index.ts';
 
-const portfolio = getPortfolio();
+const preview = getPagePreview('/experience/');
+const { portfolio } = preview;
 const site = getSiteConfig(portfolio);
 const overview = getExperienceOverview(portfolio);
 const pageTitle = site.titleTemplate.replace('%s', 'Experience');
@@ -16,7 +17,13 @@ const pageTitle = site.titleTemplate.replace('%s', 'Experience');
 <PortfolioLayout
   title={pageTitle}
   description={overview.hero.description}
+  robots={preview.robots}
   fullBleed
 >
-  <ExperiencePageContent portfolio={portfolio} basePath={site.basePath} />
+  <ExperiencePageContent
+    portfolio={portfolio}
+    basePath={site.basePath}
+    sampleLabel={preview.isSample ? preview.label : undefined}
+    sampleNotice={preview.isSample ? preview.notice : undefined}
+  />
 </PortfolioLayout>
