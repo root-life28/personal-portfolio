@@ -1,0 +1,16 @@
+[
+  {
+    "id": "education:ms-cs",
+    "slug": "ms-cs",
+    "institution": "SYNTHETIC_FIXTURE State University",
+    "qualification": "M.S. in Computer Science",
+    "location": "Fixture City, USA",
+    "fieldOfStudy": "Distributed Systems",
+    "startDate": "2022-09",
+    "endDate": "2024-05",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

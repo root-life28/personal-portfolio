@@ -1,0 +1,23 @@
+{
+  "id": "profile:md-muzahidul-islam",
+  "name": "Md Muzahidul Islam",
+  "headline": "Software Engineer · Independent Researcher",
+  "bioSummary": "I am a software engineer and independent researcher focused on artificial intelligence, cybersecurity, and cloud computing.",
+  "bioParagraphs": [
+    "I am a software engineer and independent researcher focused on artificial intelligence, cybersecurity, and cloud computing.",
+    "My research focuses on developing explainable machine learning methods for detecting security anomalies in cloud-hosted applications, with an emphasis on threat detection, model interpretability, system reliability, and practical cybersecurity applications.",
+    "I aim to bridge academic research and software engineering through secure, scalable, and reproducible technical solutions."
+  ],
+  "verification": {
+    "state": "confirmed",
+    "confirmedAt": "2026-12-13"
+  },
+  "interestSkillIds": [
+    "skill:interest-explainable-ai-cybersecurity",
+    "skill:interest-ml-malware-detection",
+    "skill:interest-cloud-security-anomaly-detection",
+    "skill:interest-cloud-security-threat-detection",
+    "skill:interest-interpretable-ml-security",
+    "skill:interest-cloud-security-reliability-scalability"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "social:github",
+    "slug": "github",
+    "platform": "GitHub",
+    "label": "SYNTHETIC_FIXTURE GitHub",
+    "url": "https://example.test/github",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 1,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

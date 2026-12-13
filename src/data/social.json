@@ -1,0 +1,47 @@
+[
+  {
+    "id": "social:github",
+    "slug": "github",
+    "platform": "GitHub",
+    "label": "GitHub",
+    "url": "https://github.com/root-life28",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "social:linkedin",
+    "slug": "linkedin",
+    "platform": "LinkedIn",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/muzahidul28/",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "social:google-scholar",
+    "slug": "google-scholar",
+    "platform": "Google Scholar",
+    "label": "Google Scholar",
+    "url": "https://scholar.google.com/citations?user=tl-6nl0AAAAJ&hl=en",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

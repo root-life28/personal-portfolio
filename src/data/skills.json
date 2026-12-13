@@ -1,0 +1,464 @@
+[
+  {
+    "id": "skill:interest-explainable-ai-cybersecurity",
+    "slug": "interest-explainable-ai-cybersecurity",
+    "label": "Explainable AI for Cybersecurity",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:interest-ml-malware-detection",
+    "slug": "interest-ml-malware-detection",
+    "label": "Machine Learning-Based Malware Detection",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:interest-cloud-security-anomaly-detection",
+    "slug": "interest-cloud-security-anomaly-detection",
+    "label": "Security Anomaly Detection in Cloud-Hosted Applications",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:interest-cloud-security-threat-detection",
+    "slug": "interest-cloud-security-threat-detection",
+    "label": "Cloud Security and Threat Detection",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:interest-interpretable-ml-security",
+    "slug": "interest-interpretable-ml-security",
+    "label": "Interpretable Machine Learning for Security Applications",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 5,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:interest-cloud-security-reliability-scalability",
+    "slug": "interest-cloud-security-reliability-scalability",
+    "label": "Security, Reliability, and Scalability of Cloud Systems",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 6,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:cpp",
+    "slug": "cpp",
+    "label": "C++",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 10,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:c",
+    "slug": "c-language",
+    "label": "C",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 11,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:python",
+    "slug": "python",
+    "label": "Python",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 12,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:javascript",
+    "slug": "javascript",
+    "label": "JavaScript",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 13,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:typescript",
+    "slug": "typescript",
+    "label": "TypeScript",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 14,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:sql",
+    "slug": "sql",
+    "label": "SQL",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 15,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:react",
+    "slug": "react",
+    "label": "React",
+    "category": "framework",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 20,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:nextjs",
+    "slug": "nextjs",
+    "label": "Next.js",
+    "category": "framework",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 21,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:nodejs",
+    "slug": "nodejs",
+    "label": "Node.js",
+    "category": "framework",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 22,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:expressjs",
+    "slug": "expressjs",
+    "label": "Express.js",
+    "category": "framework",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 23,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:system-design",
+    "slug": "system-design",
+    "label": "System Design",
+    "category": "framework",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 24,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:machine-learning",
+    "slug": "machine-learning",
+    "label": "Machine Learning",
+    "category": "domain",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 30,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:explainable-ai",
+    "slug": "explainable-ai",
+    "label": "Explainable AI",
+    "category": "domain",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 31,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:ensemble-learning",
+    "slug": "ensemble-learning",
+    "label": "Ensemble Learning",
+    "category": "domain",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 32,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:anomaly-detection",
+    "slug": "anomaly-detection",
+    "label": "Anomaly Detection",
+    "category": "domain",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 33,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:malware-detection",
+    "slug": "malware-detection",
+    "label": "Malware Detection",
+    "category": "security",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 40,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:threat-detection",
+    "slug": "threat-detection",
+    "label": "Threat Detection",
+    "category": "security",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 41,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:cloud-security",
+    "slug": "cloud-security",
+    "label": "Cloud Security",
+    "category": "security",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 42,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:security-anomaly-detection",
+    "slug": "security-anomaly-detection",
+    "label": "Security Anomaly Detection",
+    "category": "security",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 43,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:aws",
+    "slug": "aws",
+    "label": "AWS (EC2, S3, Lambda, RDS)",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 50,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:docker",
+    "slug": "docker",
+    "label": "Docker",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 51,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:kubernetes",
+    "slug": "kubernetes",
+    "label": "Kubernetes",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 52,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:linux",
+    "slug": "linux",
+    "label": "Linux",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 53,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:git",
+    "slug": "git",
+    "label": "Git",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 54,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:cicd",
+    "slug": "ci-cd",
+    "label": "CI/CD",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 55,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:mysql",
+    "slug": "mysql",
+    "label": "MySQL",
+    "category": "database",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 60,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "skill:mongodb",
+    "slug": "mongodb",
+    "label": "MongoDB",
+    "category": "database",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 61,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

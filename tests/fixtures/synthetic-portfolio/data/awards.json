@@ -1,0 +1,13 @@
+[
+  {
+    "id": "award:best-demo",
+    "slug": "best-demo",
+    "title": "SYNTHETIC_FIXTURE Best Systems Demo",
+    "awardingOrganization": "SYNTHETIC_FIXTURE Conference",
+    "date": "2025",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

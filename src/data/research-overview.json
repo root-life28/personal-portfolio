@@ -1,0 +1,122 @@
+{
+  "id": "overview:research",
+  "hero": {
+    "eyebrow": "Research",
+    "headline": "Explainable Security Intelligence for Cloud-Hosted Applications",
+    "description": "Developing practical and interpretable machine learning methods for detecting security anomalies, malware, and emerging threats in modern cloud environments.",
+    "overviewCtaLabel": "Research Overview",
+    "publicationsCtaLabel": "Publications"
+  },
+  "interestsSection": {
+    "title": "Research Interests",
+    "areas": [
+      {
+        "id": "area:ai-for-security",
+        "title": "AI for Security",
+        "description": "Machine learning-based anomaly, malware, and threat detection.",
+        "icon": "shield"
+      },
+      {
+        "id": "area:cloud-security",
+        "title": "Cloud Security",
+        "description": "Security, scalability, and reliability of cloud-hosted applications.",
+        "icon": "cloud"
+      },
+      {
+        "id": "area:explainable-ai",
+        "title": "Explainable AI (XAI)",
+        "description": "Interpretable machine learning and transparent security decisions.",
+        "icon": "layers"
+      },
+      {
+        "id": "area:system-performance",
+        "title": "System Performance",
+        "description": "Efficiency, scalability, and resilience of distributed systems.",
+        "icon": "bars"
+      }
+    ]
+  },
+  "methodology": {
+    "title": "Research Methodology",
+    "framingLabel": "Proposed research methodology",
+    "stages": [
+      {
+        "stageNumber": 1,
+        "title": "Data & Threat Modeling",
+        "icon": "database",
+        "points": [
+          "Public security datasets",
+          "Controlled cloud application environments",
+          "Threat scenarios and feature identification"
+        ]
+      },
+      {
+        "stageNumber": 2,
+        "title": "Method Development",
+        "icon": "cog",
+        "points": [
+          "Data preprocessing",
+          "Feature engineering",
+          "Machine learning model development"
+        ]
+      },
+      {
+        "stageNumber": 3,
+        "title": "Experimentation & Evaluation",
+        "icon": "flask",
+        "points": [
+          "Baseline model comparisons",
+          "Precision, recall, F1-score, and false-positive rate",
+          "Computational performance evaluation"
+        ]
+      },
+      {
+        "stageNumber": 4,
+        "title": "Interpretability & Analysis",
+        "icon": "chart",
+        "points": [
+          "Explainable AI techniques",
+          "Feature attribution",
+          "Analysis of security predictions and model limitations"
+        ]
+      },
+      {
+        "stageNumber": 5,
+        "title": "Prototype & Validation",
+        "icon": "cube",
+        "points": [
+          "Controlled application testing",
+          "Reproducible experiments",
+          "Practical feasibility and scalability assessment"
+        ]
+      }
+    ]
+  },
+  "directionsSection": {
+    "title": "Research Directions",
+    "framingLabel": "Proposed & exploratory research directions"
+  },
+  "architecture": {
+    "title": "Research Architecture",
+    "framingLabel": "Conceptual research architecture",
+    "inputLayerTitle": "Input Layer",
+    "inputs": [
+      { "label": "Application Logs", "icon": "doc" },
+      { "label": "System Metrics", "icon": "pulse" },
+      { "label": "Network Traffic", "icon": "network" },
+      { "label": "Threat Intelligence Data", "icon": "layers" }
+    ],
+    "pipelineTitle": "Security Intelligence Pipeline",
+    "pipelineSteps": [
+      { "label": "1. Data Preprocessing", "icon": "cog" },
+      { "label": "2. ML-Based Detection", "icon": "chip" },
+      { "label": "3. Explainability and Interpretation", "icon": "layers" }
+    ],
+    "outputLayerTitle": "Output Layer",
+    "outputs": [
+      { "label": "Anomaly Alerts", "icon": "bell" },
+      { "label": "Threat Insights", "icon": "chart" },
+      { "label": "Potential Root-Cause Indicators", "icon": "search" }
+    ]
+  }
+}

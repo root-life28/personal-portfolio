@@ -1,0 +1,75 @@
+[
+  {
+    "id": "skill:interest-xai",
+    "slug": "interest-xai",
+    "label": "SYNTHETIC_FIXTURE Explainable AI Interest",
+    "category": "interest",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 1,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "skill:interest-draft",
+    "slug": "interest-draft",
+    "label": "SYNTHETIC_FIXTURE Draft Interest",
+    "category": "interest",
+    "status": "draft",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "pending" }
+  },
+  {
+    "id": "skill:typescript",
+    "slug": "typescript",
+    "label": "TypeScript",
+    "category": "language",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 2,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "skill:distributed-tracing",
+    "slug": "distributed-tracing",
+    "label": "Distributed Tracing",
+    "category": "infrastructure",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "skill:zero-trust",
+    "slug": "zero-trust",
+    "label": "Zero Trust Architecture",
+    "category": "security",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "skill:unlisted-internal",
+    "slug": "unlisted-internal",
+    "label": "SYNTHETIC_FIXTURE Unlisted Skill",
+    "category": "tooling",
+    "status": "published",
+    "visibility": "unlisted",
+    "featured": true,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "skill:archived-legacy",
+    "slug": "archived-legacy",
+    "label": "SYNTHETIC_FIXTURE Archived Skill",
+    "category": "tooling",
+    "status": "archived",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "experience:current-role",
+    "slug": "current-role",
+    "organization": "SYNTHETIC_FIXTURE Labs",
+    "role": "Senior Systems Engineer",
+    "startDate": "2024-06",
+    "current": true,
+    "roleType": "full-time",
+    "summary": "SYNTHETIC_FIXTURE current employment record.",
+    "projectIds": ["project:telemetry-engine", "project:draft-secret"],
+    "skillIds": [
+      "skill:typescript",
+      "skill:zero-trust",
+      "skill:archived-legacy"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "experience:no-projects-role",
+    "slug": "no-projects-role",
+    "organization": "SYNTHETIC_FIXTURE Advisory Group",
+    "role": "Security Engineer",
+    "startDate": "2022-01",
+    "endDate": "2024-05",
+    "roleType": "full-time",
+    "skillIds": ["skill:zero-trust"],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "experience:archived-role",
+    "slug": "archived-role",
+    "organization": "SYNTHETIC_FIXTURE Old Corp",
+    "role": "Junior Developer",
+    "startDate": "2020",
+    "endDate": "2021",
+    "status": "archived",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

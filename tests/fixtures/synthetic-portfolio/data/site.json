@@ -1,0 +1,13 @@
+{
+  "id": "site:synthetic",
+  "siteName": "SYNTHETIC_FIXTURE Portfolio",
+  "locale": "en-US",
+  "canonicalOrigin": "https://example.test",
+  "basePath": "/",
+  "titleTemplate": "%s — SYNTHETIC_FIXTURE",
+  "defaultDescription": "SYNTHETIC_FIXTURE site description for tests only.",
+  "contactPreferences": {
+    "showEmail": true,
+    "showSocial": true
+  }
+}

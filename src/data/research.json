@@ -1,0 +1,69 @@
+[
+  {
+    "id": "research:explainable-cloud-anomaly-detection",
+    "slug": "explainable-anomaly-detection-cloud-applications",
+    "title": "Explainable Anomaly Detection in Cloud Applications",
+    "summary": "Investigating interpretable machine learning methods for identifying security anomalies in cloud-hosted systems.",
+    "stage": "interest",
+    "directionRole": "Primary Direction",
+    "tags": ["XAI", "Cloud Security", "Anomaly Detection"],
+    "topicSkillIds": [
+      "skill:explainable-ai",
+      "skill:cloud-security",
+      "skill:anomaly-detection",
+      "skill:security-anomaly-detection"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "research:ml-malware-detection",
+    "slug": "ml-based-malware-detection",
+    "title": "Machine Learning-Based Malware Detection",
+    "summary": "Exploring machine learning approaches for identifying malicious software and improving the interpretability of detection decisions.",
+    "stage": "interest",
+    "directionRole": "Complementary Area",
+    "tags": ["Machine Learning", "Malware Analysis", "Cybersecurity"],
+    "topicSkillIds": [
+      "skill:machine-learning",
+      "skill:malware-detection",
+      "skill:explainable-ai"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "research:adaptive-threat-detection",
+    "slug": "adaptive-threat-detection",
+    "title": "Adaptive Threat Detection",
+    "summary": "Exploring detection methods that respond to evolving threat patterns and changes in application behavior.",
+    "stage": "interest",
+    "directionRole": "Exploratory Direction",
+    "tags": ["Threat Detection", "Concept Drift", "Cloud Security"],
+    "topicSkillIds": [
+      "skill:threat-detection",
+      "skill:cloud-security",
+      "skill:machine-learning"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

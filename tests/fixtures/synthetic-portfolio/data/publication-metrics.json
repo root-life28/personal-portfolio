@@ -1,0 +1,14 @@
+{
+  "id": "metrics:publications-fixture",
+  "hero": {
+    "eyebrow": "Publications",
+    "heading": "SYNTHETIC_FIXTURE Publications",
+    "description": "SYNTHETIC_FIXTURE description for unit testing."
+  },
+  "source": "SYNTHETIC_FIXTURE source",
+  "snapshotDate": "2026-12-01",
+  "publicationCount": 1,
+  "citationCount": 10,
+  "hIndex": 1,
+  "i10Index": 1
+}

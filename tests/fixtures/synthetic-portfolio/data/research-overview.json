@@ -1,0 +1,47 @@
+{
+  "id": "overview:research-fixture",
+  "hero": {
+    "eyebrow": "Research",
+    "headline": "SYNTHETIC_FIXTURE Research Hero",
+    "description": "SYNTHETIC_FIXTURE description for unit testing.",
+    "overviewCtaLabel": "Research Overview",
+    "publicationsCtaLabel": "Publications"
+  },
+  "interestsSection": {
+    "title": "Research Interests",
+    "areas": [
+      {
+        "id": "area:fixture-ai-sec",
+        "title": "AI for Security",
+        "description": "SYNTHETIC_FIXTURE focus area.",
+        "icon": "shield"
+      }
+    ]
+  },
+  "methodology": {
+    "title": "Research Methodology",
+    "framingLabel": "Proposed research methodology",
+    "stages": [
+      {
+        "stageNumber": 1,
+        "title": "Stage One",
+        "icon": "database",
+        "points": ["Fixture point one"]
+      }
+    ]
+  },
+  "directionsSection": {
+    "title": "Research Directions",
+    "framingLabel": "Proposed & exploratory research directions"
+  },
+  "architecture": {
+    "title": "Research Architecture",
+    "framingLabel": "Conceptual research architecture",
+    "inputLayerTitle": "Input Layer",
+    "inputs": [{ "label": "Fixture Logs", "icon": "doc" }],
+    "pipelineTitle": "Security Intelligence Pipeline",
+    "pipelineSteps": [{ "label": "1. Preprocessing", "icon": "cog" }],
+    "outputLayerTitle": "Output Layer",
+    "outputs": [{ "label": "Fixture Alerts", "icon": "bell" }]
+  }
+}

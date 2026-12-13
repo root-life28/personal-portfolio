@@ -1,0 +1,15 @@
+[
+  {
+    "id": "membership:acm-synthetic",
+    "slug": "acm-synthetic",
+    "organization": "SYNTHETIC_FIXTURE Computing Society",
+    "membershipType": "Professional Member",
+    "startDate": "2023-01",
+    "current": true,
+    "url": "https://example.test/society",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  }
+]

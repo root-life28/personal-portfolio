@@ -1,0 +1,47 @@
+[
+  {
+    "id": "project:telemetry-engine",
+    "slug": "telemetry-engine",
+    "title": "SYNTHETIC_FIXTURE Telemetry Engine",
+    "summary": "SYNTHETIC_FIXTURE distributed telemetry project.",
+    "stage": "active",
+    "skillIds": [
+      "skill:typescript",
+      "skill:distributed-tracing",
+      "skill:unlisted-internal"
+    ],
+    "researchIds": ["research:explainable-ids", "research:draft-topic"],
+    "repositoryUrl": "https://example.test/repos/telemetry-engine",
+    "startDate": "2024-06",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:listing-only",
+    "slug": "listing-only",
+    "title": "SYNTHETIC_FIXTURE Listing-Only Utility",
+    "summary": "SYNTHETIC_FIXTURE public project without a Markdown narrative.",
+    "stage": "completed",
+    "skillIds": ["skill:typescript"],
+    "startDate": "2023",
+    "endDate": "2023-11",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "project:draft-secret",
+    "slug": "draft-secret",
+    "title": "SYNTHETIC_FIXTURE Draft Project",
+    "summary": "SYNTHETIC_FIXTURE draft project that must never leak.",
+    "stage": "concept",
+    "skillIds": ["skill:zero-trust"],
+    "status": "draft",
+    "visibility": "unlisted",
+    "featured": true,
+    "verification": { "state": "pending" }
+  }
+]

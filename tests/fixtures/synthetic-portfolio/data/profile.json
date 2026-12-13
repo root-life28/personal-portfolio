@@ -1,0 +1,19 @@
+{
+  "id": "profile:synthetic-owner",
+  "name": "SYNTHETIC_FIXTURE Example Researcher",
+  "headline": "SYNTHETIC_FIXTURE Systems Researcher",
+  "bioSummary": "SYNTHETIC_FIXTURE biography summary for unit tests only.",
+  "location": "SYNTHETIC_FIXTURE City",
+  "publicEmail": "synthetic@example.test",
+  "portrait": {
+    "src": "synthetic-portrait.png",
+    "alt": "SYNTHETIC_FIXTURE portrait placeholder",
+    "width": 400,
+    "height": 400
+  },
+  "interestSkillIds": ["skill:interest-xai", "skill:interest-draft"],
+  "verification": {
+    "state": "confirmed",
+    "confirmedAt": "2026-12-01"
+  }
+}

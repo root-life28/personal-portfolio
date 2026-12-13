@@ -1,0 +1,13 @@
+{
+  "id": "site:portfolio",
+  "siteName": "Md Muzahidul Islam",
+  "locale": "en-US",
+  "canonicalOrigin": "https://muzahidul.xyz",
+  "basePath": "/",
+  "titleTemplate": "%s — Md Muzahidul Islam",
+  "defaultDescription": "Personal professional and research portfolio of Md Muzahidul Islam.",
+  "contactPreferences": {
+    "showEmail": false,
+    "showSocial": true
+  }
+}

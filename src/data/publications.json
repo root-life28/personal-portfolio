@@ -1,0 +1,375 @@
+[
+  {
+    "id": "publication:memory-forensics-malware-awv-ecc-2025",
+    "slug": "memory-forensics-malware-detection-awv-ecc",
+    "title": "A Novel Approach to Malware Detection in Memory Forensics via Adaptive Weighted Voting with Error Correlation Correction",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Aminul Islam Miraz" },
+      { "name": "Adnan Shafi" },
+      { "name": "Tahmedur Rahman" },
+      { "name": "Md. Tahmid Farabe Shehun" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Md Monirul Islam Molla" }
+    ],
+    "publicationState": "accepted",
+    "publicationType": "conference-paper",
+    "venue": "2025 28th International Conference on Computer and Information Technology (ICCIT)",
+    "date": "2025",
+    "citationCount": 2,
+    "topics": ["Malware Detection", "Memory Forensics", "Cybersecurity"],
+    "summary": "Introduces an adaptive weighted voting ensemble with error correlation correction (AWV-ECC) to detect obfuscated malware from volatile memory forensics artifacts.",
+    "thumbnailCategory": "malware",
+    "relevanceRank": 1,
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:xai-cloud-bi-compliance-2023",
+    "slug": "xai-models-cloud-business-intelligence-compliance",
+    "title": "Explainable AI (XAI) Models For Cloud-Based Business Intelligence: Ensuring Compliance And Secure Decision-Making",
+    "authors": [
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Md Mohaiminul Hasan" }
+    ],
+    "publicationState": "published",
+    "publicationType": "journal-article",
+    "venue": "American Journal of Interdisciplinary Studies",
+    "date": "2023-09",
+    "volume": "4",
+    "issue": "3",
+    "pages": "208–249",
+    "doi": "10.63125/5etfhh77",
+    "externalUrl": "https://doi.org/10.63125/5etfhh77",
+    "citationCount": 47,
+    "topics": ["Explainable AI", "Cloud Security", "Compliance"],
+    "summary": "Evaluates intrinsic, post-hoc, and hybrid explainable AI architectures in cloud-based business intelligence pipelines for auditability, compliance assurance, and secure decision-making.",
+    "thumbnailCategory": "explainable-ai",
+    "relevanceRank": 2,
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:hpc-transformers-cyber-resilient-2022",
+    "slug": "hpc-architectures-transformer-models-cyber-resilient",
+    "title": "High-performance computing architectures for training large-scale transformer models in cyber-resilient applications",
+    "authors": [
+      { "name": "Md Mohaiminul Hasan" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      }
+    ],
+    "publicationState": "published",
+    "publicationType": "conference-paper",
+    "venue": "ASRC Procedia: Global Perspectives in Science and Scholarship",
+    "date": "2022",
+    "doi": "10.63125/6zt59y89",
+    "externalUrl": "https://doi.org/10.63125/6zt59y89",
+    "citationCount": 57,
+    "topics": [
+      "Cybersecurity",
+      "Cyber-Resilient Computing",
+      "Scalable Systems"
+    ],
+    "summary": "Examines high-performance computing architectures for scaling large transformer training workloads in cyber-resilient systems and security-critical environments.",
+    "thumbnailCategory": "cybersecurity",
+    "relevanceRank": 3,
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:rl-itsm-data-security-2023",
+    "slug": "reinforcement-learning-itsm-data-security-constraints",
+    "title": "Reinforcement learning approaches to optimize IT service management under data security constraints",
+    "authors": [
+      { "name": "Md Mohaiminul Hasan" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      }
+    ],
+    "publicationState": "published",
+    "publicationType": "journal-article",
+    "venue": "American Journal of Scholarly Research and Innovation",
+    "date": "2023",
+    "volume": "2",
+    "issue": "2",
+    "pages": "373–414",
+    "doi": "10.63125/z7q4cy92",
+    "externalUrl": "https://doi.org/10.63125/z7q4cy92",
+    "citationCount": 18,
+    "topics": ["Cybersecurity", "Reinforcement Learning", "Cloud Security"],
+    "summary": "Investigates reinforcement learning strategies for automating and optimizing IT service management operations while enforcing strict data security constraints.",
+    "thumbnailCategory": "cloud-computing",
+    "relevanceRank": 4,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:data-driven-web-frameworks-enterprise-2025",
+    "slug": "data-driven-web-frameworks-enterprise-scalability",
+    "title": "The impact of data-driven web frameworks on performance and scalability of US enterprise applications",
+    "authors": [
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      }
+    ],
+    "publicationState": "published",
+    "publicationType": "journal-article",
+    "venue": "International Journal of Business and Economics Insights",
+    "date": "2025",
+    "volume": "5",
+    "issue": "3",
+    "pages": "523–558",
+    "doi": "10.63125/f07n4p12",
+    "externalUrl": "https://doi.org/10.63125/f07n4p12",
+    "citationCount": 19,
+    "topics": ["Scalable Systems", "Web Systems", "Cloud Security"],
+    "summary": "Synthesizes empirical evidence on how modern data-driven web frameworks influence throughput, latency, and horizontal scalability across enterprise applications.",
+    "thumbnailCategory": "software-performance",
+    "relevanceRank": 5,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 5,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:predictive-analytics-fullstack-web-2024",
+    "slug": "predictive-analytics-full-stack-web-systems",
+    "title": "Predictive Analytics And Data-Driven Algorithms For Improving Efficiency In Full-Stack Web Systems",
+    "authors": [
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Aditya Dhanekula" }
+    ],
+    "publicationState": "published",
+    "publicationType": "journal-article",
+    "venue": "International Journal of Scientific Interdisciplinary Research",
+    "date": "2024",
+    "volume": "5",
+    "issue": "2",
+    "pages": "226–260",
+    "doi": "10.63125/q75tbj05",
+    "externalUrl": "https://doi.org/10.63125/q75tbj05",
+    "citationCount": 27,
+    "topics": ["Scalable Systems", "Predictive Analytics", "Web Systems"],
+    "summary": "Explores predictive analytics and data-driven optimization algorithms for improving resource utilization, responsiveness, and operational efficiency in full-stack web architectures.",
+    "thumbnailCategory": "predictive-analytics",
+    "relevanceRank": 6,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 6,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:hybrid-stacked-ensemble-xai-hiv-2025",
+    "slug": "hybrid-stacked-ensemble-xai-hiv-prediction",
+    "title": "A Novel Hybrid Stacked Ensemble Model with XAI for Robust and Interpretable HIV Infection Prediction",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Aminul Islam Miraz" },
+      { "name": "Tahmedur Rahman" },
+      { "name": "Md. Tahmid Farabe Shehun" },
+      { "name": "Adnan Shafi" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Md Monirul Islam Molla" }
+    ],
+    "publicationState": "published",
+    "publicationType": "conference-paper",
+    "venue": "2025 IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON)",
+    "date": "2025",
+    "doi": "10.1109/BECITHCON69222.2025.11504237",
+    "externalUrl": "https://doi.org/10.1109/BECITHCON69222.2025.11504237",
+    "citationCount": 2,
+    "topics": ["Explainable AI", "Healthcare AI", "Ensemble Learning"],
+    "summary": "Combines a hybrid stacked ensemble architecture with explainable AI attribution methods to support transparent and reliable HIV infection risk prediction.",
+    "thumbnailCategory": "healthcare-ai",
+    "relevanceRank": 7,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 7,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:lightweight-cnn-wbc-gradcam-2025",
+    "slug": "lightweight-cnn-white-blood-cell-gradcam",
+    "title": "A Lightweight CNN Model for Interpretable White Blood Cell Classification with Grad-CAM and GradCAM++",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Adnan Shafi" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Aminul Islam Miraz" },
+      { "name": "Md. Tahmid Farabe Shehun" },
+      { "name": "Tahmedur Rahman" },
+      { "name": "Md Monirul Islam Molla" }
+    ],
+    "publicationState": "published",
+    "publicationType": "conference-paper",
+    "venue": "2025 IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON)",
+    "date": "2025",
+    "doi": "10.1109/BECITHCON69222.2025.11504300",
+    "externalUrl": "https://doi.org/10.1109/BECITHCON69222.2025.11504300",
+    "citationCount": 2,
+    "topics": ["Explainable AI", "Healthcare AI", "Deep Learning"],
+    "summary": "Presents a compact convolutional neural network for white blood cell classification paired with Grad-CAM and Grad-CAM++ visual explanations.",
+    "thumbnailCategory": "healthcare-ai",
+    "relevanceRank": 8,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 8,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:explainable-multiclass-student-performance-2025",
+    "slug": "explainable-multiclass-student-performance-smote",
+    "title": "An Explainable Framework for Multiclass Student Performance Prediction: Integrating SMOTE and Correlation-Based Feature Selection",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Md. Tahmid Farabe Shehun" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Tahmedur Rahman" },
+      { "name": "Adnan Shafi" },
+      { "name": "Aminul Islam Miraz" },
+      { "name": "Md Monirul Islam Molla" }
+    ],
+    "publicationState": "accepted",
+    "publicationType": "conference-paper",
+    "venue": "2025 IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON)",
+    "date": "2025",
+    "topics": ["Explainable AI", "Educational ML", "Feature Selection"],
+    "summary": "Integrates SMOTE resampling, correlation-based feature selection, and explainable AI methods to improve transparency in multiclass student performance prediction.",
+    "thumbnailCategory": "explainable-ai",
+    "relevanceRank": 9,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 9,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:adasyn-breast-cancer-models-2025",
+    "slug": "impact-adasyn-breast-cancer-prediction",
+    "title": "The Impact of ADASYN on Distance-Based, Tree-Based, Ensemble, and Boosting Models in Breast Cancer Prediction",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Md Monirul Islam Molla" },
+      { "name": "Aminul Islam Miraz" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Md. Tahmid Farabe Shehun" },
+      { "name": "Adnan Shafi" }
+    ],
+    "publicationState": "accepted",
+    "publicationType": "conference-paper",
+    "venue": "2025 IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON)",
+    "date": "2025",
+    "topics": ["Healthcare AI", "Ensemble Learning", "Machine Learning"],
+    "summary": "Benchmarks the effects of ADASYN adaptive synthetic oversampling across distance-based, tree-based, ensemble, and boosting classifiers for imbalanced breast cancer datasets.",
+    "thumbnailCategory": "healthcare-ai",
+    "relevanceRank": 10,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 10,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "publication:rxk-vem-student-dropout-2025",
+    "slug": "rxk-vem-calibrated-hybrid-ensemble-student-dropout",
+    "title": "RXK-VEM: A Novel Probabilistically Calibrated Hybrid Ensemble Model for Predicting Student Dropout in Higher Education",
+    "authors": [
+      { "name": "Khaled Mahmud Sujon" },
+      { "name": "Adnan Shafi" },
+      { "name": "Md Monirul Islam Molla" },
+      { "name": "Aminul Islam Miraz" },
+      {
+        "name": "Md Muzahidul Islam",
+        "profileId": "profile:md-muzahidul-islam"
+      },
+      { "name": "Md. Tahmid Farabe Shehun" }
+    ],
+    "publicationState": "accepted",
+    "publicationType": "conference-paper",
+    "venue": "2025 IEEE 2nd International Conference on Computing, Applications and Systems (COMPAS)",
+    "date": "2025",
+    "topics": ["Educational ML", "Ensemble Learning", "Machine Learning"],
+    "summary": "Proposes RXK-VEM, a vote-entropy-weighted hybrid ensemble with probabilistic calibration combining Random Forest, XGBoost, and KNN for higher-education dropout prediction.",
+    "thumbnailCategory": "predictive-analytics",
+    "relevanceRank": 11,
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 11,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

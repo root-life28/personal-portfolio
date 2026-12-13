@@ -1,0 +1,37 @@
+[
+  {
+    "id": "research:explainable-ids",
+    "slug": "explainable-ids",
+    "title": "SYNTHETIC_FIXTURE Explainable Intrusion Detection",
+    "summary": "SYNTHETIC_FIXTURE ongoing research summary.",
+    "stage": "ongoing",
+    "topicSkillIds": [
+      "skill:interest-xai",
+      "skill:zero-trust",
+      "skill:unlisted-internal"
+    ],
+    "publicationIds": [
+      "publication:xai-paper-2025",
+      "publication:draft-manuscript"
+    ],
+    "evidenceLinks": [
+      { "label": "Preprint archive", "url": "https://example.test/preprint" }
+    ],
+    "startDate": "2025-01",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "research:draft-topic",
+    "slug": "draft-topic",
+    "title": "SYNTHETIC_FIXTURE Draft Research",
+    "summary": "SYNTHETIC_FIXTURE unpublished draft research.",
+    "stage": "proposal",
+    "status": "draft",
+    "visibility": "public",
+    "featured": true,
+    "verification": { "state": "pending" }
+  }
+]

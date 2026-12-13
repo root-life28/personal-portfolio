@@ -1,0 +1,34 @@
+[
+  {
+    "id": "education:ms-mis-lamar",
+    "slug": "ms-mis-lamar-university",
+    "institution": "Lamar University",
+    "qualification": "Master of Science in Management Information Systems",
+    "location": "Beaumont, Texas, USA",
+    "completionStatus": "Completed",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "education:bsc-cst-jiangxi-normal",
+    "slug": "bsc-cst-jiangxi-normal-university",
+    "institution": "Jiangxi Normal University",
+    "qualification": "Bachelor of Science in Computing Science and Technology",
+    "location": "Nanchang, China",
+    "completionStatus": "Completed",
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-13"
+    }
+  }
+]

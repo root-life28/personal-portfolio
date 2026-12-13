@@ -22,14 +22,16 @@ Fields listed as required below are required when the record exists; public prof
 
 | File | Required domain fields | Optional fields and references |
 | --- | --- | --- |
-| `profile.json` | `id`, `name`, `verification` | Approved headline, biography summary, location, public email, portrait asset/alt text, interest skill IDs, résumé asset. Name is known; other facts require owner input. |
-| `education.json` | institution, qualification, start date | End date, field of study, public institution URL, approved distinction text. |
-| `skills.json` | label, category | Description; category includes a distinct interest classification. No invented numeric proficiency scores. |
-| `research.json` | title, summary, research stage | Topic skill IDs, related publication IDs, evidence links, dates, narrative join. Stage distinguishes interest, proposal, ongoing, and completed work. |
-| `publications.json` | title, ordered authors, publication state | Venue, year/date, DOI, verified external URL, abstract, narrative join. Published state requires a date/year and venue or a clearly identified publication outlet. Preprints remain labeled as such. |
+| `profile.json` | `id`, `name`, `verification` | Approved headline, biography summary, `bioParagraphs` (optional multi-paragraph biography), location, public email, portrait asset/alt text, interest skill IDs, résumé asset. Name is known; other facts require owner input. |
+| `education.json` | institution, qualification | Start date (optional when unconfirmed), end date, location, completion status, field of study, public institution URL, approved distinction text. |
+| `skills.json` | label, category | Description; `category: "interest"` strictly distinguishes stated professional interests from demonstrated skills/expertise. No invented numeric proficiency scores. |
+| `research.json` | title, summary, research stage | Optional `directionRole`, optional display `tags`, topic skill IDs, related publication IDs, evidence links, dates, narrative join. Stage distinguishes interest, proposal, ongoing, and completed work. |
+| `research-overview.json` | `id`, `hero`, `interestsSection`, `methodology`, `directionsSection`, `architecture` | Validated singleton (Phase 5C) storing structured Research hero copy, 4 interest area cards, 5-stage proposed methodology workflow, and conceptual architecture layers. |
+| `publications.json` | title, ordered authors, publication state | Publication type, venue, year/date, volume, issue, pages, DOI, verified external URL, verified citation count, research topics, concise summary, abstract, decorative thumbnail category, relevance rank, narrative join. Published state requires a date/year and venue or a clearly identified publication outlet. Preprints and accepted papers remain labeled as such. |
+| `publication-metrics.json` | `id`, `hero`, `source`, `snapshotDate`, `publicationCount`, `citationCount`, `hIndex`, `i10Index` | Optional `profileUrl` and `publicationCountNote` (Phase 5D). Stores dated academic metrics separately from individual publication records so profile metrics are never derived from incomplete lists. |
 | `projects.json` | title, summary, project stage | Skill IDs, research IDs, repository/demo URLs, media, dates, narrative join. |
-| `experience.json` | organization, role, start date | End date, current flag, location, role type, approved summary/bullets, project IDs. |
-| `certifications.json` | title, issuer, issue date | Expiration, public verification URL; credential identifiers only with explicit public-use consent. |
+| `experience.json` | organization, role, start date | End date, current flag, location, role type, approved summary/bullets, optional `projectIds`, optional `skillIds` (Phase 2 approved extension). |
+| `certifications.json` | title, issuer, issue date | Expiration, public verification URL; `credentialId` allowed only when `credentialIdPublicConsent` is explicitly `true`. |
 | `awards.json` | title, awarding organization, date | Description, public evidence URL. |
 | `memberships.json` | organization, membership type, start date | End date, public URL. Do not imply ongoing status without confirmation. |
 | `social.json` | platform, label, HTTPS URL | Display ordering only through common envelope. |
@@ -53,7 +55,27 @@ Use Markdown by default. MDX is an opt-in for reviewed interactive explanations 
 
 ## Relationships and duplicate avoidance
 
-Store project → research IDs and research → publication IDs in one direction; compute reverse relationships rather than maintaining both. Skills and social links each have a single source. Biography summary stays in the profile; long-form prose can expand it without duplicating structured dates or credentials. Navigation labels are presentation/configuration, never invented professional facts.
+Store `experience → projectIds`, `experience → skillIds`, `project → researchIds`, `project → skillIds`, `research → topicSkillIds`, `research → publicationIds`, and `profile → interestSkillIds` in one direction; compute reverse relationships centrally in `src/lib/selectors.ts` rather than maintaining bidirectional links in JSON. Skills and social links each have a single source. Biography summary stays in the profile; long-form prose can expand it without duplicating structured dates or credentials. Navigation labels are presentation/configuration, never invented professional facts.
+
+### Phase 2 contract extensions — 2026-12-13
+
+- **Experience-to-skills (Decision 2):** `experience.json` supports optional `skillIds` directly alongside `projectIds`. The selector `getSkillsForExperience()` computes both direct skills (`experience.skillIds → skills`) and project-derived skills (`experience.projectIds → public projects → public skills`), preserves their distinction (`{ direct, projectDerived, all }`), enforces public publishing/visibility rules across every hop, deduplicates `all` by immutable ID, sorts deterministically, and supports employment records with no associated public projects.
+- **Professional interests vs. demonstrated skills (Decision 3):** Eight owner-stated interests are seeded in `src/data/skills.json` with `category: "interest"` and referenced via `profile.json`'s `interestSkillIds`. Selectors strictly separate them: `getPublicInterests()` returns interest records, while `getPublicDemonstratedSkills()` excludes `category: "interest"` so stated interests are never represented as verified expertise or completed work.
+
+### Phase 5B contract extensions — 2026-12-13
+
+- **Education optional fields:** `educationSchema` (`src/schemas/entities.ts`) supports optional `location`, optional `startDate` (so degrees with unconfirmed start/graduation dates never require invented dates), and optional `completionStatus` alongside `endDate`, `fieldOfStudy`, `institutionUrl`, and `distinction`. When both `startDate` and `endDate` are present, chronological consistency (`endDate >= startDate`) remains strictly enforced.
+- **Multi-paragraph biography & database skill category:** Added optional `bioParagraphs` on `profileSchema` (keeping `bioSummary` concise for Homepage cards while rendering structured multi-paragraph About prose) and added `'database'` to `SKILL_CATEGORIES` for clean categorization of database technologies.
+
+### Phase 5C contract extensions — 2026-12-13
+
+- **Research overview singleton (`research-overview.json`):** Added a strict Zod-validated singleton (`researchOverviewSchema`, `getResearchOverview()`) holding Research hero metadata, 4 Research Interest cards, 5 proposed Research Methodology stages, and Conceptual Research Architecture layers.
+- **Research directions fields:** Added optional `directionRole` and `tags` to `researchSchema` so research direction cards display prioritized positioning (`Primary Direction`, `Complementary Area`, `Exploratory Direction`) and concise topic tags alongside immutable `topicSkillIds` references without altering curated demonstrated skills in `skills.json`.
+
+### Phase 5D contract extensions — 2026-12-13
+
+- **Publication metrics singleton (`publication-metrics.json`):** Added strict Zod-validated `publicationMetricsSchema` (`getPublicationMetrics()`) storing dated Google Scholar snapshot metrics and source attribution outside UI components.
+- **Additive publication metadata:** Extended `publicationSchema` with optional `publicationType`, `topics`, `citationCount`, `volume`, `issue`, `pages`, `summary`, `thumbnailCategory`, and `relevanceRank`, paired with `getPublicPublicationsByRelevance()` and `buildBibTeX()` (emits BibTeX only when verified published metadata and DOI are present).
 
 ## Build-time validation stages
 

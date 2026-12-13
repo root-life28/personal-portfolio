@@ -1,0 +1,39 @@
+[
+  {
+    "id": "publication:xai-paper-2025",
+    "slug": "xai-paper-2025",
+    "title": "SYNTHETIC_FIXTURE Faithful Explanations in Network Telemetry",
+    "authors": [
+      {
+        "name": "SYNTHETIC_FIXTURE Example Researcher",
+        "profileId": "profile:synthetic-owner"
+      },
+      { "name": "Coauthor Beta", "url": "https://example.test/coauthor-beta" }
+    ],
+    "publicationState": "published",
+    "venue": "SYNTHETIC_FIXTURE Symposium on Security",
+    "date": "2025-08-15",
+    "doi": "https://doi.org/10.1234/synthetic.2025.001",
+    "externalUrl": "https://example.test/papers/xai-2025",
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-01" }
+  },
+  {
+    "id": "publication:draft-manuscript",
+    "slug": "draft-manuscript",
+    "title": "SYNTHETIC_FIXTURE Draft Manuscript",
+    "authors": [
+      {
+        "name": "SYNTHETIC_FIXTURE Example Researcher",
+        "profileId": "profile:synthetic-owner"
+      }
+    ],
+    "publicationState": "submitted",
+    "status": "draft",
+    "visibility": "unlisted",
+    "featured": true,
+    "verification": { "state": "pending" }
+  }
+]
