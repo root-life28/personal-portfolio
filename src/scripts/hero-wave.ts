@@ -3,6 +3,10 @@ import { HERO_WAVE_GRID, projectWavePoint } from '../lib/wave-geometry.ts';
 
 const MAX_DPR = 1.5;
 const FRAME_INTERVAL_MS = 1000 / 30; // Cap at 30 fps for calm efficiency
+const SQUARE_DOT_MAX_RADIUS = 0.8;
+
+const quantize = (value: number, step: number): number =>
+  Math.min(255, Math.round(value / step) * step);
 
 function initHeroWave(): void {
   const root = document.querySelector<HTMLElement>('[data-hero-wave]');
@@ -135,7 +139,9 @@ function initHeroWave(): void {
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, width, height);
 
-    // Back-to-front 3D dotted-wave landscape
+    // 3D dotted-wave landscape. Dots are grouped by near-identical colour and
+    // opacity so a frame issues a few hundred fills instead of one per dot.
+    const batches = new Map<string, Path2D>();
     for (let row = HERO_WAVE_GRID.rows - 1; row >= 0; row--) {
       for (let col = 0; col < HERO_WAVE_GRID.cols; col++) {
         const dot = projectWavePoint(
@@ -147,20 +153,36 @@ function initHeroWave(): void {
           HERO_WAVE_GRID,
         );
         if (dot.alpha < 0.03) continue;
+        let r = dot.r;
+        let g = dot.g;
+        let b = dot.b;
+        let a = dot.alpha;
         if (isLight) {
           const t = Math.max(0, Math.min(1, dot.intensity));
-          const r = Math.round(14 - t * 11);
-          const g = Math.round(138 - t * 48);
-          const b = Math.round(212 - t * 48);
-          const a = Math.min(0.92, dot.alpha * 0.92);
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
-        } else {
-          ctx.fillStyle = `rgba(${dot.r}, ${dot.g}, ${dot.b}, ${dot.alpha.toFixed(3)})`;
+          r = 14 - t * 11;
+          g = 138 - t * 48;
+          b = 212 - t * 48;
+          a = Math.min(0.92, a * 0.92);
         }
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
-        ctx.fill();
+        const style = `rgba(${quantize(r, 12)}, ${quantize(g, 12)}, ${quantize(b, 12)}, ${(Math.max(1, Math.round(a * 20)) / 20).toFixed(2)})`;
+        let batch = batches.get(style);
+        if (!batch) {
+          batch = new Path2D();
+          batches.set(style, batch);
+        }
+        if (dot.radius < SQUARE_DOT_MAX_RADIUS) {
+          // At this size a square of equal area looks the same and draws faster.
+          const side = dot.radius * Math.sqrt(Math.PI);
+          batch.rect(dot.x - side / 2, dot.y - side / 2, side, side);
+        } else {
+          batch.moveTo(dot.x + dot.radius, dot.y);
+          batch.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+        }
       }
+    }
+    for (const [style, batch] of batches) {
+      ctx.fillStyle = style;
+      ctx.fill(batch);
     }
   }
 

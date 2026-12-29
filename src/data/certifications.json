@@ -1,1 +1,224 @@
-[]
+[
+  {
+    "id": "certification:google-cybersecurity",
+    "slug": "google-cybersecurity",
+    "title": "Google Cybersecurity",
+    "credentialType": "professional-certificate",
+    "issuer": "Google",
+    "platform": "Coursera",
+    "issueDate": "2026-12-29",
+    "credentialStatus": "completed",
+    "description": "A nine-course professional certificate developed by Google covering foundational cybersecurity concepts, security risk management, network security, threat detection, incident response, and cybersecurity automation through hands-on, practice-based assessments.",
+    "skills": [
+      "Cybersecurity",
+      "Python",
+      "Linux",
+      "SQL",
+      "SIEM",
+      "Intrusion Detection Systems",
+      "Network Security",
+      "Risk Management",
+      "Incident Response",
+      "Security Automation"
+    ],
+    "courseCount": 9,
+    "courses": [
+      "Foundations of Cybersecurity",
+      "Play It Safe: Manage Security Risks",
+      "Connect and Protect: Networks and Network Security",
+      "Tools of the Trade: Linux and SQL",
+      "Assets, Threats, and Vulnerabilities",
+      "Sound the Alarm: Detection and Response",
+      "Automate Cybersecurity Tasks with Python",
+      "Put It to Work: Prepare for Cybersecurity Jobs",
+      "Accelerate Your Job Search with AI"
+    ],
+    "verificationUrl": "https://coursera.org/verify/professional-cert/HK42XSDKFGVZ",
+    "credentialId": "HK42XSDKFGVZ",
+    "credentialIdPublicConsent": true,
+    "featured": true,
+    "order": 1,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:google-it-support",
+    "slug": "google-it-support",
+    "title": "Google IT Support",
+    "credentialType": "professional-certificate",
+    "issuer": "Google",
+    "platform": "Coursera",
+    "issueDate": "2023-12-17",
+    "credentialStatus": "completed",
+    "description": "A five-course professional certificate covering foundational IT support, computer networking, operating systems, system administration, troubleshooting, and IT security through practice-based assessments.",
+    "skills": [
+      "IT Support",
+      "Computer Networking",
+      "Operating Systems",
+      "System Administration",
+      "Troubleshooting",
+      "IT Security"
+    ],
+    "courseCount": 5,
+    "courses": [
+      "Technical Support Fundamentals",
+      "The Bits and Bytes of Computer Networking",
+      "Operating Systems and You: Becoming a Power User",
+      "System Administration and IT Infrastructure Services",
+      "IT Security: Defense against the Digital Dark Arts"
+    ],
+    "verificationUrl": "https://coursera.org/verify/professional-cert/NR8C7R7ATZGS",
+    "credentialId": "NR8C7R7ATZGS",
+    "credentialIdPublicConsent": true,
+    "featured": false,
+    "order": 2,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:ucsd-data-structures-algorithms",
+    "slug": "ucsd-data-structures-algorithms",
+    "title": "Data Structures and Algorithms",
+    "credentialType": "specialization",
+    "issuer": "University of California, San Diego",
+    "issuerShortName": "UC San Diego",
+    "platform": "Coursera",
+    "issueDate": "2023-11-27",
+    "credentialStatus": "completed",
+    "description": "A six-course specialization covering fundamental and advanced algorithms, data structures, computational complexity, and efficient problem-solving through programming assignments and a capstone project.",
+    "skills": [
+      "Data Structures",
+      "Algorithms",
+      "Graph Algorithms",
+      "String Algorithms",
+      "Computational Complexity",
+      "Algorithm Optimization",
+      "Problem Solving"
+    ],
+    "courseCount": 6,
+    "courses": [
+      "Algorithmic Toolbox",
+      "Data Structures",
+      "Algorithms on Graphs",
+      "Algorithms on Strings",
+      "Advanced Algorithms and Complexity",
+      "Genome Assembly Programming Challenge"
+    ],
+    "verificationUrl": "https://coursera.org/verify/specialization/ZKNN27NG29CL",
+    "credentialId": "ZKNN27NG29CL",
+    "credentialIdPublicConsent": true,
+    "featured": true,
+    "order": 3,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:ibm-data-science-foundations",
+    "slug": "ibm-data-science-foundations",
+    "title": "Data Science Foundations: Tools, Careers & Real-World Applications",
+    "credentialType": "course-certificate",
+    "issuer": "IBM",
+    "platform": "Coursera",
+    "issueDate": "2025-07-23",
+    "credentialStatus": "completed",
+    "description": "Foundational coursework introducing data science concepts, tools, professional roles, and real-world applications.",
+    "skills": ["Data Science", "Data Science Tools", "Applied Data Science"],
+    "verificationUrl": "https://coursera.org/verify/BKIAYM4MJIZU",
+    "credentialId": "BKIAYM4MJIZU",
+    "credentialIdPublicConsent": true,
+    "featured": false,
+    "order": 4,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:ibm-nodejs-express",
+    "slug": "ibm-nodejs-express",
+    "title": "Developing Back-End Apps with Node.js and Express",
+    "credentialType": "course-certificate",
+    "issuer": "IBM",
+    "platform": "Coursera",
+    "issueDate": "2024-02-28",
+    "credentialStatus": "completed",
+    "description": "Technical coursework focused on developing server-side web applications using Node.js and Express.",
+    "skills": ["Node.js", "Express.js", "JavaScript", "Back-End Development"],
+    "verificationUrl": "https://coursera.org/verify/BDMSPYTN9TDB",
+    "credentialId": "BDMSPYTN9TDB",
+    "credentialIdPublicConsent": true,
+    "featured": false,
+    "order": 5,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:ibm-react",
+    "slug": "ibm-react",
+    "title": "Developing Front-End Apps with React",
+    "credentialType": "course-certificate",
+    "issuer": "IBM",
+    "platform": "Coursera",
+    "issueDate": "2024-01-20",
+    "credentialStatus": "completed",
+    "description": "Technical coursework focused on developing front-end web applications using React.",
+    "skills": [
+      "React",
+      "JavaScript",
+      "Front-End Development",
+      "Web Development"
+    ],
+    "verificationUrl": "https://coursera.org/verify/4Q7JGV862BA8",
+    "credentialId": "4Q7JGV862BA8",
+    "credentialIdPublicConsent": true,
+    "featured": false,
+    "order": 6,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "certification:ibm-cloud-computing",
+    "slug": "ibm-cloud-computing",
+    "title": "Introduction to Cloud Computing",
+    "credentialType": "course-certificate",
+    "issuer": "IBM",
+    "platform": "Coursera",
+    "issueDate": "2024-01-14",
+    "credentialStatus": "completed",
+    "description": "Foundational coursework introducing cloud computing concepts, infrastructure, services, and cloud-based technology.",
+    "skills": ["Cloud Computing", "Cloud Infrastructure", "Cloud Services"],
+    "verificationUrl": "https://coursera.org/verify/ZKYDMU96UA62",
+    "credentialId": "ZKYDMU96UA62",
+    "credentialIdPublicConsent": true,
+    "featured": false,
+    "order": 7,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  }
+]

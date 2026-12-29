@@ -1,6 +1,10 @@
 import { formatPartialDate } from '../schemas/common.ts';
 import type { ExperienceRecord, ValidatedPortfolio } from '../types/content.ts';
-import { getPublicProjects, getSkillsForExperience } from './selectors.ts';
+import {
+  getExperienceOverview,
+  getPublicProjects,
+  getSkillsForExperience,
+} from './selectors.ts';
 
 export interface ExperienceSidebarStats {
   totalMonths: number;
@@ -144,8 +148,9 @@ export function getExperienceTechnologies(
 
 /**
  * Computes all At-a-Glance sidebar statistics dynamically from eligible public
- * JSON records (overlap-free duration, unique organizations, public/linked
- * projects, and frequency-ranked core technical areas).
+ * JSON records (overlap-free duration, unique organizations, role-linked
+ * projects, and core areas: the curated overview list when configured, otherwise
+ * frequency-ranked technologies).
  */
 export function getExperienceStats(
   portfolio: ValidatedPortfolio,
@@ -159,16 +164,16 @@ export function getExperienceStats(
     records.map((r) => r.organization.trim().toLowerCase()).filter(Boolean),
   );
 
-  // Count distinct public projects across the portfolio plus any directly linked public project IDs
-  const publicProjects = getPublicProjects(portfolio);
-  const publicProjectIds = new Set(publicProjects.map((p) => p.id));
-  for (const record of records) {
-    for (const pid of record.projectIds ?? []) {
-      if (publicProjectIds.has(pid)) {
-        publicProjectIds.add(pid);
-      }
-    }
-  }
+  // Only projects explicitly linked to a role count as employment projects;
+  // independent research repositories in projects.json do not.
+  const publicProjectIds = new Set(
+    getPublicProjects(portfolio).map((p) => p.id),
+  );
+  const linkedProjectIds = new Set(
+    records
+      .flatMap((record) => record.projectIds ?? [])
+      .filter((id) => publicProjectIds.has(id)),
+  );
 
   // Aggregate core technical areas across eligible roles ordered by frequency, then first appearance
   const areaCounts = new Map<
@@ -189,7 +194,7 @@ export function getExperienceStats(
     }
   }
 
-  const coreAreas = Array.from(areaCounts.values())
+  const derivedCoreAreas = Array.from(areaCounts.values())
     .sort((a, b) => b.count - a.count || a.firstIndex - b.firstIndex)
     .slice(0, 10)
     .map((item) => item.label);
@@ -198,7 +203,7 @@ export function getExperienceStats(
     totalMonths,
     durationLabel,
     organizationCount: uniqueOrgs.size,
-    projectCount: publicProjectIds.size,
-    coreAreas,
+    projectCount: linkedProjectIds.size,
+    coreAreas: getExperienceOverview(portfolio).coreAreas ?? derivedCoreAreas,
   };
 }

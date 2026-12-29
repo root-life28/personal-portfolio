@@ -12,7 +12,7 @@ This document is the single central owner reference for managing every editable 
 
 ## 1. Architecture Overview & Global Rules
 
-> **Design-preview mode:** `src/data/preview-mode.json` can temporarily show labelled, noindexed sample records on Projects, Experience, and Credentials. See [PREVIEW_MODE.md](PREVIEW_MODE.md).
+> **Design-preview mode:** `src/data/preview-mode.json` is disabled; it can show labelled, noindexed sample records only for datasets that have no real records. See [PREVIEW_MODE.md](PREVIEW_MODE.md).
 
 The portfolio is 100% static (Astro static build, zero backend or external CMS). All structured data lives in **18 validated JSON files** under `src/data/` (**8 singletons** + **10 array collections**), plus **3 optional Markdown narrative collections** under `src/content/`.
 
@@ -73,7 +73,8 @@ Every array record includes the standard envelope (`createRecordEnvelopeShape`):
     "publicEmail": "contact@example.org",
     "portrait": {
       "src": "images/portrait.jpg",
-      "alt": "Portrait of Md Muzahidul Islam"
+      "alt": "Portrait of Md Muzahidul Islam",
+      "caption": "Shown under the name on the About page"
     },
     "resumeAsset": "documents/md-muzahidul-islam-cv.pdf",
     "resumeMetadata": {
@@ -135,7 +136,7 @@ Every array record includes the standard envelope (`createRecordEnvelopeShape`):
 - **Purpose:** Configures Work Experience hero, sidebar headings, and empty-state copy.
 - **Affected website pages:** Work Experience (`/experience/`).
 - **Required fields:** `id` (`"overview:experience"`), `hero` (`eyebrow`, `heading`, `description`).
-- **Optional fields:** `sidebarHeading`, `coreAreasHeading`, `emptyState` (`{ heading, description }`).
+- **Optional fields:** `sidebarHeading`, `coreAreasHeading`, `coreAreas` (curated string list; derived from technologies if omitted), `emptyState` (`{ heading, description }`).
 
 ---
 
@@ -229,10 +230,10 @@ Every array record includes the standard envelope (`createRecordEnvelopeShape`):
 #### 2.13 `src/data/projects.json`
 
 - **Purpose:** Authoritative engineering projects database driving `/projects/`, dynamic category filters, featured architecture/results showcase, case study routes, and Homepage Engineering Projects card.
-- **Affected website pages:** Projects (`/projects/`), `/projects/[slug]/` (when a Markdown narrative exists), Homepage (`/` Engineering Projects card), Experience sidebar (major projects count).
+- **Affected website pages:** Projects (`/projects/`), `/projects/[slug]/` (when a Markdown narrative exists), Homepage (`/` Engineering Projects card), Experience sidebar (only projects a role links through `projectIds`).
 - **Required fields:** Envelope (`id: "project:<key>"`, `slug`, `status`, `visibility`) + `title`, `summary`, `stage`.
 - **Accepted `stage` values:** `"concept"` \| `"in-progress"` \| `"active"` \| `"completed"` \| `"maintained"` \| `"archived"`.
-- **Optional fields:** `detailedDescription`, `categories` (must match `projects-overview.json` category IDs), `topics`, `technologies`, `skillIds`, `researchIds`, `repositoryUrl`, `demoUrl`, `documentationUrl`, `thumbnail` (`mediaAsset`), `media` (`mediaAsset[]`), `architecture` (`{ title?, framingLabel?, pipeline[], supportNodes?, connections? }`), `results` (`{ title?, framingLabel?, metrics[], verifiedAt, evidence[], note?, chartLabel?, chartSeries?, highlightIndex? }`), `startDate`, `endDate`, `updatedDate`.
+- **Optional fields:** `detailedDescription`, `categories` (must match `projects-overview.json` category IDs), `topics`, `technologies`, `skillIds`, `researchIds`, `statusNote`, `relatedProjects`, `relatedPublications`, `repositoryUrl`, `demoUrl`, `documentationUrl`, `thumbnail` (`mediaAsset`), `media` (`mediaAsset[]`), `architecture` (`{ title?, framingLabel?, pipeline[], supportNodes?, connections? }`), `results` (`{ title?, framingLabel?, metrics[], verifiedAt, evidence[], note?, chartLabel?, chartSeries?, highlightIndex? }`), `startDate`, `endDate`, `updatedDate`.
 - **Validation requirements:** Every `categories[]` ID must exist in `projects-overview.json`; `results` requires `verifiedAt` and at least 1 `evidence[]` link; `thumbnail.src` and `media[].src` must exist under `src/assets/`; `endDate >= startDate` and `updatedDate >= startDate`; demo IDs (`project:demo-`) are rejected in production.
 - **Detailed guide:** See also [PROJECT_MANAGEMENT.md](PROJECT_MANAGEMENT.md).
 
@@ -252,10 +253,10 @@ Every array record includes the standard envelope (`createRecordEnvelopeShape`):
 
 #### 2.15 `src/data/certifications.json`
 
-- **Purpose:** Authoritative professional certifications driving `/credentials/` certifications grid, dynamic summary counts, automatic expiration calculation, and Homepage Credentials highlights.
+- **Purpose:** Authoritative learning credentials and certifications driving `/credentials/` certifications grid, dynamic summary counts, automatic expiration calculation, and Homepage Credentials highlights.
 - **Affected website pages:** Credentials (`/credentials/`), Homepage (`/` Credentials summary card).
 - **Required fields:** Envelope (`id: "certification:<key>"`, `slug`, `status`, `visibility`) + `title`, `issuer`, `issueDate`.
-- **Optional fields:** `expirationDate`, `credentialStatus` (`"active"` \| `"in-progress"` \| `"expired"` \| `"no-expiration"`), `category`, `description`, `logo` (`mediaAsset`), `thumbnail` (`mediaAsset`), `skills` (`string[]`), `skillIds` (`"skill:<key>"[]`), `credentialUrl` (drives **View Credential**), `verificationUrl` (drives **Verify Credential**), `credentialId`, `credentialIdPublicConsent` (`boolean`).
+- **Optional fields:** `credentialType` (`"professional-certificate"` \| `"specialization"` \| `"course-certificate"` \| `"certification-exam"`), `issuerShortName`, `platform`, `courseCount`, `courses`, `expirationDate`, `credentialStatus` (`"completed"` \| `"active"` \| `"in-progress"` \| `"expired"` \| `"no-expiration"`), `category`, `description`, `logo` (`mediaAsset`), `thumbnail` (`mediaAsset`), `skills` (`string[]`), `skillIds` (`"skill:<key>"[]`), `credentialUrl` (drives **View Credential**), `verificationUrl` (drives **Verify Credential**), `credentialId`, `credentialIdPublicConsent` (`boolean`).
 - **Validation requirements:** `expirationDate >= issueDate`; `credentialId` fails validation unless `credentialIdPublicConsent: true`; `logo.src` / `thumbnail.src` checked under `src/assets/`; `skillIds` validated against `skills.json`; demo IDs (`certification:demo-`) rejected in production.
 
 ---
@@ -274,8 +275,9 @@ Every array record includes the standard envelope (`createRecordEnvelopeShape`):
 
 - **Purpose:** Verified professional and academic organization affiliations.
 - **Affected website pages:** Credentials (`/credentials/`), Homepage (`/` Credentials summary card).
-- **Required fields:** Envelope (`id: "membership:<key>"`, `slug`, `status`, `visibility`) + `organization`, `membershipType` (grade), `startDate`.
+- **Required fields:** Envelope (`id: "membership:<key>"`, `slug`, `status`, `visibility`) + `organization`, `membershipType` (grade), and at least one of `startDate`, `endDate`, `certificateYear`.
 - **Optional fields:** `endDate`, `current` (`boolean`), `description`, `logo` (`mediaAsset`), `url` (`https://` public verification URL).
+- **Additional optional fields:** `fullName`, `parentOrganization`, `section`, `standing` (`"good-standing"` \| `"unconfirmed"`), `websiteUrl` (drives **Official Organization**), `membershipInfoUrl`.
 - **Validation requirements:** `current: true` prohibits `endDate`; `endDate >= startDate`; `logo.src` checked under `src/assets/`; no membership ID field exists (strictly rejected by `.strict()`); demo IDs (`membership:demo-`) rejected in production.
 - **Detailed guide:** See also [CREDENTIALS_MANAGEMENT.md](CREDENTIALS_MANAGEMENT.md).
 
@@ -310,7 +312,7 @@ Long-form narratives are optional and joined solely via immutable `recordId`:
 
 | Asset Type                                 | Recommended Storage Location                                             | JSON Reference Format                                                                 | Automatic Optimization                       | Validation                            |
 | ------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------- |
-| Owner portrait                             | `src/assets/images/` (see Phase 6A note on `AboutHero.astro`)            | `profile.json` → `portrait.src`                                                       | Astro `<Image>` → WebP                       | Checked under `src/assets/`           |
+| Owner portrait                             | `src/assets/images/` (remove EXIF/GPS metadata first)                    | `profile.json` → `portrait.src`                                                       | Astro `<Image>` → WebP                       | Checked under `src/assets/`           |
 | Project thumbnails & gallery               | `src/assets/projects/`                                                   | `projects.json` → `thumbnail.src` / `media[].src`                                     | Astro `import.meta.glob` → WebP              | Checked under `src/assets/`           |
 | Publication thumbnails                     | `src/assets/publications/` (7 category presets)                          | `publications.json` → `thumbnailCategory` enum                                        | Astro `<Image>` → WebP                       | Enum-validated                        |
 | Certification/award/org logos & thumbnails | `src/assets/credentials/`                                                | `certifications/awards/memberships.json` → `logo.src` / `thumbnail.src` / `image.src` | Astro `import.meta.glob` → WebP              | Checked under `src/assets/`           |
@@ -323,19 +325,19 @@ Long-form narratives are optional and joined solely via immutable `recordId`:
 
 ## 5. Cross-Page Synchronization Matrix
 
-| Authoritative Source                                                | Pages & Components Updated Automatically                                                                                 |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `profile.json` (`name`, `headline`, `bioSummary`, `bioParagraphs`)  | Header, Footer, Homepage (`/`), About (`/about/`), Contact (`/contact/`)                                                 |
-| `profile.json` (`publicEmail`) + `site.json` (`showEmail`)          | Footer (`Email` link) & Contact (`Compose Email`, `Copy Email`, CTA)                                                     |
-| `profile.json` (`resumeAsset`, `resumeMetadata`)                    | Footer (`Download CV`), Homepage (`Profile` card), Contact (`Curriculum Vitae`) via shared `getAuthoritativeCvConfig()`  |
-| `social.json` (`GitHub`, `LinkedIn`, `Google Scholar`, others)      | Header, Footer, Homepage (`GitHub` CTA), Publications (`Google Scholar`), Contact (all verified profiles)                |
-| `skills.json` (`category: "interest"`) + `profile.interestSkillIds` | Homepage (`Research Interests`), About (`Research Interests`), Footer                                                    |
-| `skills.json` (demonstrated categories)                             | About (`Technical Expertise`), plus resolved tags in Research, Projects, Experience, Certifications                      |
-| `education.json`                                                    | About (`Education` timeline), Homepage (`Credentials` card)                                                              |
-| `publications.json`                                                 | Publications (`/publications/`), Homepage (`Selected Publications` card), Research detail pages                          |
-| `projects.json`                                                     | Projects (`/projects/`), `/projects/[slug]/`, Homepage (`Engineering Projects` card), Experience (`Major Projects` stat) |
-| `experience.json`                                                   | Work Experience (`/experience/`), Homepage (`Professional Experience` card)                                              |
-| `certifications.json`, `awards.json`, `memberships.json`            | Credentials (`/credentials/`), Homepage (`Credentials` card)                                                             |
+| Authoritative Source                                                | Pages & Components Updated Automatically                                                                                                            |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profile.json` (`name`, `headline`, `bioSummary`, `bioParagraphs`)  | Header, Footer, Homepage (`/`), About (`/about/`), Contact (`/contact/`)                                                                            |
+| `profile.json` (`publicEmail`) + `site.json` (`showEmail`)          | Footer (`Email` link) & Contact (`Compose Email`, `Copy Email`, CTA)                                                                                |
+| `profile.json` (`resumeAsset`, `resumeMetadata`)                    | Footer (`Download CV`), Homepage (`Profile` card), Contact (`Curriculum Vitae`) via shared `getAuthoritativeCvConfig()`                             |
+| `social.json` (`GitHub`, `LinkedIn`, `Google Scholar`, others)      | Header, Footer, Homepage (`GitHub` CTA), Publications (`Google Scholar`), Contact (all verified profiles)                                           |
+| `skills.json` (`category: "interest"`) + `profile.interestSkillIds` | Homepage (`Research Interests`), About (`Research Interests`), Footer                                                                               |
+| `skills.json` (demonstrated categories)                             | About (`Technical Expertise`), plus resolved tags in Research, Projects, Experience, Certifications                                                 |
+| `education.json`                                                    | About (`Education` timeline), Homepage (`Credentials` card)                                                                                         |
+| `publications.json`                                                 | Publications (`/publications/`), Homepage (`Selected Publications` card), Research detail pages                                                     |
+| `projects.json`                                                     | Projects (`/projects/`), `/projects/[slug]/`, Homepage (`Engineering Projects` card), Experience (`Major Projects` stat, role-linked projects only) |
+| `experience.json`                                                   | Work Experience (`/experience/`), Homepage (`Professional Experience` card)                                                                         |
+| `certifications.json`, `awards.json`, `memberships.json`            | Credentials (`/credentials/`), Homepage (`Credentials` card)                                                                                        |
 
 ---
 
@@ -343,7 +345,7 @@ Long-form narratives are optional and joined solely via immutable `recordId`:
 
 Local `astro dev` (`http://localhost:4321`) loads isolated demo datasets controlled by `src/config/dev-demo.ts`:
 
-- `src/data/projects.demo.json` + `src/content/projects-demo/*.md` (toggle: `DISABLE_PROJECTS_DEMO=true`)
+- `src/data/projects.demo.json` + `src/content/projects-demo/*.md` (disabled in `src/config/dev-demo.ts`; kept as a test fixture)
 - `src/data/experience.demo.json` (toggle: `DISABLE_EXPERIENCE_DEMO=true`)
 - `src/data/{certifications,awards,memberships}.demo.json` (toggle: `DISABLE_CREDENTIALS_DEMO=true`)
 - `src/data/contact.demo.json` (toggle: `DISABLE_CONTACT_DEMO=true`)

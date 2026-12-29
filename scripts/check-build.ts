@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getUnusedSampleCredentialAssets } from '../src/config/sample-credential-assets.ts';
 import { loadPortfolioFromDisk } from '../src/lib/content.ts';
 import {
   activePreviewDatasets,
@@ -185,6 +186,17 @@ function main(): void {
     errors.push(
       `SVG artifacts forbidden under SEC-001 found in dist/: ${svgFiles.map((f) => path.relative(DIST_DIR, f)).join(', ')}`,
     );
+  }
+
+  // Sample credential images belong only to development and explicit preview mode
+  const sampleImageNames = [...getUnusedSampleCredentialAssets()].map(
+    (src) => `${path.parse(src).name}.`,
+  );
+  for (const file of allFiles) {
+    if (sampleImageNames.some((name) => path.basename(file).startsWith(name)))
+      errors.push(
+        `${path.relative(DIST_DIR, file)}: unused sample credential image in build output`,
+      );
   }
 
   // 4. Development-only showcase & demo project routes must never appear in dist/

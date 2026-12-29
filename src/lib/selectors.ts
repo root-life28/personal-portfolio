@@ -127,10 +127,10 @@ function getApplicableDate<K extends ArrayCollectionName>(
 }
 
 function compareExperienceOrMembership<
-  T extends Pick<
-    ExperienceRecord,
-    'id' | 'order' | 'startDate' | 'endDate' | 'current'
-  >,
+  T extends Pick<ExperienceRecord, 'id' | 'order' | 'endDate' | 'current'> & {
+    startDate?: string;
+    certificateYear?: number;
+  },
 >(records: readonly T[]): T[] {
   return [...records].sort((a, b) => {
     const aHasOrder = a.order !== undefined;
@@ -148,13 +148,19 @@ function compareExperienceOrMembership<
       return aCurrent ? -1 : 1;
     }
 
-    const aPrimaryDate = a.endDate ?? a.startDate;
-    const bPrimaryDate = b.endDate ?? b.startDate;
-    const primaryCmp = comparePartialDates(bPrimaryDate, aPrimaryDate);
-    if (primaryCmp !== 0) return primaryCmp;
+    const primaryDate = (record: T) =>
+      record.endDate ?? record.startDate ?? record.certificateYear?.toString();
+    const aPrimaryDate = primaryDate(a);
+    const bPrimaryDate = primaryDate(b);
+    if (aPrimaryDate && bPrimaryDate) {
+      const primaryCmp = comparePartialDates(bPrimaryDate, aPrimaryDate);
+      if (primaryCmp !== 0) return primaryCmp;
+    }
 
-    const startCmp = comparePartialDates(b.startDate, a.startDate);
-    if (startCmp !== 0) return startCmp;
+    if (a.startDate && b.startDate) {
+      const startCmp = comparePartialDates(b.startDate, a.startDate);
+      if (startCmp !== 0) return startCmp;
+    }
 
     return a.id.localeCompare(b.id, 'en');
   });

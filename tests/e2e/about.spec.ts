@@ -22,7 +22,7 @@ test('renders the populated About page with biography, Education timeline, categ
   await expect(h1).toContainText('Independent Researcher');
   await expect(page.getByText('About Me', { exact: true })).toBeVisible();
 
-  // Confirmed 3-paragraph biography and neutral portrait placeholder (no petition language)
+  // Confirmed 3-paragraph biography and captioned portrait (no petition language)
   const mainText = (await page.locator('main').textContent()) ?? '';
   expect(mainText).toContain(
     'I am a software engineer and independent researcher focused on artificial intelligence, cybersecurity, and cloud computing.',
@@ -35,11 +35,13 @@ test('renders the populated About page with biography, Education timeline, categ
   );
   expect(mainText).not.toMatch(/\bEB-2\b|\bNIW\b|\bUSCIS\b/i);
   expect(mainText).not.toContain('TEMPORARY ROUTE SHELL');
-  await expect(
-    page.getByRole('figure', {
-      name: 'Portrait placeholder awaiting owner photograph',
-    }),
-  ).toBeVisible();
+  const portrait = page.getByRole('img', {
+    name: 'Md Muzahidul Islam wearing graduation regalia at Lamar University.',
+  });
+  await expect(portrait).toBeVisible();
+  await expect(page.locator('[data-about-portrait] figcaption')).toContainText(
+    'Lamar University · Graduation 2026',
+  );
 
   // Three professional pillars
   const pillars = page.locator('[aria-label="Professional focus areas"]');
@@ -151,19 +153,29 @@ test('has zero horizontal overflow across responsive widths from 320px to 1920px
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
     expect(hasOverflow, `Horizontal overflow at ${width}px`).toBe(false);
+
+    // The whole 1217x1600 photograph stays visible: scaled, never cropped.
+    const box = (await page
+      .locator('[data-about-portrait] img')
+      .boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(1217 / 1600, 1);
+    expect(box.width).toBeLessThanOrEqual(400);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
   }
 });
 
 test.describe('About page without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('renders complete populated content, navigation, and portrait placeholder without JavaScript', async ({
+  test('renders complete populated content, navigation, and portrait without JavaScript', async ({
     page,
   }) => {
     await page.goto('/about/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Independent Researcher',
     );
+    await expect(page.locator('[data-about-portrait] img')).toBeVisible();
     await expect(page.locator('ol.timeline-rail > li')).toHaveCount(2);
     await expect(page.locator('ul.accent-bullet-list > li')).toHaveCount(6);
     expect(

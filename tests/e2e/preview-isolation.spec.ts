@@ -15,6 +15,10 @@ const REAL_CONTENT_ROUTES = [
   '/about/',
   '/research/',
   '/publications/',
+  '/projects/',
+  '/projects/malmem-family-holdout/',
+  '/experience/',
+  '/credentials/',
   '/contact/',
 ] as const;
 
@@ -47,7 +51,7 @@ test('real-content pages stay indexable and never show sample records', async ({
     for (const name of SAMPLE_ORGANIZATIONS) {
       expect(html, `${route} must not mention ${name}`).not.toContain(name);
     }
-    expect(html).not.toMatch(/:demo-|example\.(?:invalid|test)/);
+    expect(html).not.toMatch(/\bdemo-[a-z]|example\.(?:invalid|test)/);
     expect(html).not.toContain(previewConfig.label);
   }
 });

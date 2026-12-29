@@ -1,9 +1,11 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import CredentialsPageContent from '../../src/components/credentials/CredentialsPageContent.astro';
 import { isCredentialsDemoModeEnabled } from '../../src/config/dev-demo.ts';
+import { getUnusedSampleCredentialAssets } from '../../src/config/sample-credential-assets.ts';
 import {
   DATA_FILE_MAP,
   formatMembershipPeriod,
@@ -196,8 +198,16 @@ describe('Phase 5G — Credentials JSON architecture, CRUD, expiration, and vali
 
     expect(getCredentialsSummaryCounts(p1, refDate)).toEqual({
       certificationsCount: 2,
+      byType: {
+        'professional-certificate': 0,
+        specialization: 0,
+        'course-certificate': 0,
+        'certification-exam': 2,
+      },
+      listedCourseCount: 0,
       awardsCount: 1,
       membershipsCount: 1,
+      independentOrganizationsCount: 1,
       activeCertificationsCount: 2,
       totalCount: 4,
     });
@@ -415,14 +425,17 @@ describe('Phase 5G — Credentials JSON architecture, CRUD, expiration, and vali
       process.env.NODE_ENV = prevEnv;
     }
 
-    // Production dataset stays empty until owner confirms real credentials
+    // Production holds only real records; awards stay empty until supplied
     const prodPortfolio = loadPortfolioFromDisk({
       dataDir: PROD_DATA_DIR,
       assetRoot: PROD_ASSET_ROOT,
     });
-    expect(getPublicCertifications(prodPortfolio)).toEqual([]);
+    expect(getPublicCertifications(prodPortfolio)).toHaveLength(7);
     expect(getPublicAwards(prodPortfolio)).toEqual([]);
-    expect(getPublicMemberships(prodPortfolio)).toEqual([]);
+    expect(getPublicMemberships(prodPortfolio)).toHaveLength(3);
+    expect(JSON.stringify(prodPortfolio.dataset)).not.toMatch(
+      /:demo-|example\.invalid|sampleNotice/,
+    );
 
     // Render populated demo page and verify conditional buttons + zero SVGs + zero '#' links
     const demoPortfolio = loadPortfolioFromDisk({
@@ -453,5 +466,168 @@ describe('Phase 5G — Credentials JSON architecture, CRUD, expiration, and vali
     expect(html).toContain('In Progress');
     expect(html).toContain('Expired');
     expect(html).toContain('Past Member');
+  });
+
+  it('classifies and counts the seven real learning credentials and three affiliations', () => {
+    const portfolio = loadPortfolioFromDisk();
+    const certs = getPublicCertifications(portfolio);
+    expect(certs.map((c) => [c.id, c.credentialType, c.issueDate])).toEqual([
+      [
+        'certification:google-cybersecurity',
+        'professional-certificate',
+        '2026-12-29',
+      ],
+      [
+        'certification:google-it-support',
+        'professional-certificate',
+        '2023-12-17',
+      ],
+      [
+        'certification:ucsd-data-structures-algorithms',
+        'specialization',
+        '2023-11-27',
+      ],
+      [
+        'certification:ibm-data-science-foundations',
+        'course-certificate',
+        '2025-07-23',
+      ],
+      ['certification:ibm-nodejs-express', 'course-certificate', '2024-02-28'],
+      ['certification:ibm-react', 'course-certificate', '2024-01-20'],
+      ['certification:ibm-cloud-computing', 'course-certificate', '2024-01-14'],
+    ]);
+    for (const cert of certs) {
+      expect(cert.verificationUrl).toMatch(
+        new RegExp(`^https://coursera\\.org/verify/.*${cert.credentialId}$`),
+      );
+      expect(cert.expirationDate).toBeUndefined();
+      expect(cert.thumbnail).toBeUndefined();
+      expect(cert.credentialUrl).toBeUndefined();
+      expect(getCertificationStatus(cert).label).toBe('Completed');
+    }
+
+    const counts = getCredentialsSummaryCounts(portfolio);
+    expect(counts).toMatchObject({
+      certificationsCount: 7,
+      byType: {
+        'professional-certificate': 2,
+        specialization: 1,
+        'course-certificate': 4,
+        'certification-exam': 0,
+      },
+      listedCourseCount: 24,
+      awardsCount: 0,
+      membershipsCount: 3,
+      independentOrganizationsCount: 2,
+    });
+  });
+
+  it('states only documented membership dates and standing', () => {
+    const ref = new Date('2026-12-29T12:00:00Z');
+    const [ieee, yp, acm] = getPublicMemberships(loadPortfolioFromDisk());
+    expect(formatMembershipPeriod(ieee!, ref)).toBe(
+      'Valid through Dec 31, 2027',
+    );
+    expect(getMembershipStatus(ieee!, ref).label).toBe('In Good Standing');
+    expect(formatMembershipPeriod(yp!, ref)).toBe('Certificate year 2027');
+    expect(yp!.parentOrganization).toBe('IEEE');
+    expect(getMembershipStatus(yp!, ref).label).toBe('In Good Standing');
+    expect(formatMembershipPeriod(acm!, ref)).toBe('Member since 2026');
+    expect(acm!.membershipType).toBe('Student Member');
+    expect(getMembershipStatus(acm!, ref).state).toBe('unconfirmed');
+
+    // Documented standing does not outlive the period it was documented for.
+    const later = new Date('2028-01-02T00:00:00Z');
+    expect(getMembershipStatus(ieee!, later).state).toBe('past');
+    expect(getMembershipStatus(yp!, later).state).toBe('unconfirmed');
+  });
+
+  it('rejects mismatched course counts, undated memberships, and private member numbers', () => {
+    const validate = (patch: (raw: RawPortfolioInput) => void) => {
+      const raw = loadRawDir(PROD_DATA_DIR);
+      patch(raw);
+      return () => validatePortfolioDataset(raw, []);
+    };
+    const edit = (records: unknown, change: Record<string, unknown>) =>
+      Object.assign((records as Record<string, unknown>[])[0]!, change);
+
+    expect(
+      validate((raw) => edit(raw.certifications, { courseCount: 8 })),
+    ).toThrow(/must match the number of listed courses/);
+    expect(
+      validate((raw) => edit(raw.memberships, { endDate: undefined })),
+    ).toThrow(/at least one of startDate, endDate, or certificateYear/);
+    expect(
+      validate((raw) => edit(raw.memberships, { memberNumber: '000' })),
+    ).toThrow(/memberNumber/);
+  });
+
+  it('shows awards automatically once a real award is added, and hides them until then', async () => {
+    const container = await AstroContainer.create();
+    const render = (raw: RawPortfolioInput) =>
+      container.renderToString(CredentialsPageContent, {
+        props: {
+          portfolio: validatePortfolioDataset(raw, []),
+          basePath: '/',
+        },
+      });
+    const raw = loadRawDir(PROD_DATA_DIR);
+    const without = await render(raw);
+    expect(without).not.toMatch(/awards-section|Awards &amp; Recognition/);
+    expect(without).not.toContain('Verify Membership');
+    // Credential IDs appear only inside verification URLs, never as card text.
+    expect(without).not.toContain('Credential ID');
+    expect(without).toContain(
+      'href="https://coursera.org/verify/professional-cert/HK42XSDKFGVZ"',
+    );
+    expect(without.replace(/href="[^"]*"/g, '')).not.toContain('HK42XSDKFGVZ');
+
+    raw.awards = [
+      {
+        id: 'award:test-only',
+        slug: 'test-only',
+        title: 'Test Only Award',
+        awardingOrganization: 'Org',
+        date: '2027',
+        featured: false,
+        status: 'published',
+        visibility: 'public',
+        verification: { state: 'confirmed' },
+      },
+    ];
+    const withAward = await render(raw);
+    expect(withAward).toContain('id="awards-section"');
+    expect(withAward).toContain('data-credential-summary="awards"');
+  });
+
+  it('excludes sample images from builds unless previewed or used by a real record', () => {
+    expect(getUnusedSampleCredentialAssets().size).toBe(12);
+
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sample-assets-'));
+    try {
+      const dataDir = path.join(root, 'src/data');
+      fs.mkdirSync(dataDir, { recursive: true });
+      const write = (name: string, value: unknown) =>
+        fs.writeFileSync(path.join(dataDir, name), JSON.stringify(value));
+      write('certifications.demo.json', [
+        { logo: { src: 'credentials/a.png' } },
+        { logo: { src: 'credentials/shared.png' } },
+      ]);
+      write('certifications.json', [
+        { logo: { src: 'credentials/shared.png' } },
+      ]);
+      write('awards.demo.json', [{ image: { src: 'credentials/b.png' } }]);
+      expect([...getUnusedSampleCredentialAssets(root)]).toEqual([
+        'credentials/a.png',
+        'credentials/b.png',
+      ]);
+
+      write('preview-mode.json', { enabled: true, datasets: ['awards'] });
+      expect([...getUnusedSampleCredentialAssets(root)]).toEqual([
+        'credentials/a.png',
+      ]);
+    } finally {
+      fs.rmSync(root, { recursive: true });
+    }
   });
 });

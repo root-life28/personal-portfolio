@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ProjectArchitectureDiagram from '@/components/projects/ProjectArchitectureDiagram.astro';
+import ProjectThumbnail from '@/components/projects/ProjectThumbnail.astro';
+import RelatedProjects from '@/components/projects/RelatedProjects.astro';
 import { DEV_PROJECTS_DEMO_CONFIG } from '@/config/dev-demo.ts';
 import Badge from '@/components/ui/Badge.astro';
 import Card from '@/components/ui/Card.astro';
@@ -12,9 +14,11 @@ import UiIcon from '@/components/ui/UiIcon.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
   getPagePreview,
+  getProjectPublications,
   getProjectStageMeta,
   getProjectTechnologies,
   getPublicDetailEntries,
+  getRelatedProjects,
   getResearchForProject,
   getSiteConfig,
   internalRoute,
@@ -141,15 +145,21 @@ const demoBlocks = demoNarrativeBody
   ? parseSimpleMarkdownBlocks(demoNarrativeBody)
   : [];
 
+const relatedProjects = getRelatedProjects(portfolio, record);
+const publications = getProjectPublications(portfolio, record);
+const categoryLabels = (record.categories ?? []).flatMap(
+  (id) =>
+    portfolio.dataset.projectsOverview.categories.find((c) => c.id === id)
+      ?.label ?? [],
+);
+
 const stageMeta = getProjectStageMeta(record.stage);
 // Sample case studies never put fictional project details into SEO metadata.
 const pageTitle = site.titleTemplate.replace(
   '%s',
   preview.isSample ? `${preview.label}: Project Case Study` : record.title,
 );
-const metaDescription = preview.isSample
-  ? preview.notice
-  : (record.detailedDescription ?? record.summary);
+const metaDescription = preview.isSample ? preview.notice : record.summary;
 const dateTimeline = [
   record.startDate ? `Started ${formatPartialDate(record.startDate)}` : null,
   record.endDate ? `Completed ${formatPartialDate(record.endDate)}` : null,
@@ -203,12 +213,25 @@ const dateTimeline = [
         <Badge variant={stageMeta.badgeVariant} size="sm">
           {stageMeta.label}
         </Badge>
+        {record.statusNote && (
+          <span class="text-xs text-text-secondary">{record.statusNote}</span>
+        )}
         {dateTimeline && (
           <span class="font-mono text-xs text-text-muted">{dateTimeline}</span>
         )}
       </div>
 
-      <h1 class="text-heading-1 m-0">{record.title}</h1>
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-[minmax(0,1fr)_240px] sm:items-start">
+        <div class="flex flex-col gap-3">
+          <h1 class="text-heading-1 m-0">{record.title}</h1>
+          {categoryLabels.length > 0 && (
+            <p class="m-0 text-sm font-medium text-accent-soft">
+              {categoryLabels.join(' · ')}
+            </p>
+          )}
+        </div>
+        <ProjectThumbnail project={record} width={480} />
+      </div>
 
       <p class="m-0 text-base leading-relaxed text-text-body">
         {record.detailedDescription ?? record.summary}
@@ -307,7 +330,7 @@ const dateTimeline = [
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="focus-ring font-mono text-accent no-underline hover:underline"
+              class="focus-ring inline-flex min-h-6 items-center font-mono text-accent no-underline hover:underline"
             >
               {source.label} ↗
             </a>
@@ -349,6 +372,28 @@ const dateTimeline = [
         </Card>
       )
     )}
+
+    {publications.length > 0 && (
+      <Card variant="subtle" padding="md" class="flex flex-col gap-3">
+        <h2 class="text-heading-3 m-0">Associated Publication</h2>
+        {publications.map(({ publication, url, note }) => (
+          <div class="flex flex-col gap-1 text-sm text-text-secondary">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring rounded-[2px] font-medium text-accent no-underline hover:underline"
+            >
+              {publication.title} ↗
+            </a>
+            {publication.venue && <span>{publication.venue}</span>}
+            {note && <span>{note}</span>}
+          </div>
+        ))}
+      </Card>
+    )}
+
+    <RelatedProjects items={relatedProjects} basePath={basePath} />
 
     {relatedResearch.length > 0 && (
       <Card variant="subtle" padding="md" class="flex flex-col gap-3">

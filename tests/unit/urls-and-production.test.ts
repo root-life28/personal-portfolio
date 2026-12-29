@@ -152,7 +152,7 @@ describe('production dataset integrity and build isolation', () => {
       'publication:memory-forensics-malware-awv-ecc-2025',
     );
     expect(publications[0]?.featured).toBe(true);
-    expect(publications.filter((p) => Boolean(p.doi))).toHaveLength(7);
+    expect(publications.filter((p) => Boolean(p.doi))).toHaveLength(8);
     expect(
       publications.filter((p) => p.citationCount !== undefined),
     ).toHaveLength(8);
@@ -167,15 +167,22 @@ describe('production dataset integrity and build isolation', () => {
     expect(metrics.i10Index).toBe(5);
     expect(metrics.snapshotDate).toBe('2026-12-13');
 
-    // Unavailable collections remain valid empty arrays.
-    expect(getPublicExperience(portfolio)).toEqual([]);
-    expect(getPublicProjects(portfolio)).toEqual([]);
-    expect(getPublicCertifications(portfolio)).toEqual([]);
+    // Phase 6C: two owner-supplied employment records, newest first.
+    expect(getPublicExperience(portfolio).map((e) => e.organization)).toEqual([
+      'eMedia Germany oHG',
+      'MommyKidz',
+    ]);
+
+    // Six real projects, each with a narrative-backed detail route.
+    expect(getPublicProjects(portfolio)).toHaveLength(6);
+    expect(getPublicDetailEntries(portfolio, 'projects')).toHaveLength(6);
+
+    // Phase 6D: real credentials and affiliations; awards are still to come.
+    expect(getPublicCertifications(portfolio)).toHaveLength(7);
+    expect(getPublicMemberships(portfolio)).toHaveLength(3);
     expect(getPublicAwards(portfolio)).toEqual([]);
-    expect(getPublicMemberships(portfolio)).toEqual([]);
     expect(getPublicDetailEntries(portfolio, 'research')).toEqual([]);
     expect(getPublicDetailEntries(portfolio, 'publications')).toEqual([]);
-    expect(getPublicDetailEntries(portfolio, 'projects')).toEqual([]);
   });
 
   it('never leaks synthetic fixture content or unpublished markers into built dist/ output and enforces JS budget', () => {

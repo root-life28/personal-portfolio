@@ -1,1 +1,76 @@
-[]
+[
+  {
+    "id": "experience:emedia-germany-software-engineer",
+    "slug": "emedia-germany-software-engineer",
+    "organization": "eMedia Germany oHG",
+    "role": "Software Engineer",
+    "location": "Baden-Württemberg, Germany (Remote)",
+    "startDate": "2023-07",
+    "endDate": "2024-12",
+    "summary": "Developed and maintained cloud-based vendor management solutions, focusing on payment integrations, vendor onboarding, secure document management, database optimization, and business intelligence.",
+    "responsibilities": [
+      "Integrated payment gateways into a Vendor Management System (VMS), supporting single-click ACH transfers, credit card payments, and international wire transfers.",
+      "Developed vendor performance dashboards tracking order fulfillment rates and delivery timelines.",
+      "Built vendor profile and onboarding wizards.",
+      "Implemented secure file uploads to an encrypted AWS S3 bucket.",
+      "Maintained MySQL relational databases, including schema modifications and query optimization.",
+      "Analyzed and visualized production data using Power BI dashboards, charts, graphs, and maps."
+    ],
+    "achievements": [
+      "Expanded VMS payment capabilities to support domestic and international payment methods.",
+      "Improved vendor performance visibility through dedicated dashboards.",
+      "Implemented vendor onboarding workflows through profile configuration wizards.",
+      "Enabled secure document storage using encrypted AWS S3 infrastructure.",
+      "Delivered business intelligence dashboards using production data from MySQL databases."
+    ],
+    "technologies": [
+      "AWS EC2",
+      "AWS S3",
+      "AWS Lambda",
+      "AWS RDS",
+      "MySQL",
+      "Power BI",
+      "Payment Gateway Integration",
+      "Vendor Management Systems",
+      "Database Optimization"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-28" }
+  },
+  {
+    "id": "experience:mommykidz-web-development-intern",
+    "slug": "mommykidz-web-development-intern",
+    "organization": "MommyKidz",
+    "role": "Advanced Web Development Intern",
+    "location": "Dhaka, Bangladesh",
+    "startDate": "2022-05",
+    "endDate": "2022-10",
+    "summary": "Contributed to full-stack web development, e-commerce performance optimization, and customer support applications using React.js, Node.js, and MongoDB.",
+    "responsibilities": [
+      "Developed and optimized features for an e-commerce platform.",
+      "Implemented database indexing and caching to improve application performance.",
+      "Developed an end-to-end customer complaint desk system.",
+      "Implemented REST API functionality for frontend and backend communication.",
+      "Developed a separate client landing page using HTML, CSS, and React.js."
+    ],
+    "achievements": [
+      "Reduced page load times by 30% through database indexing and caching.",
+      "Built a full-stack customer complaint desk system using React.js, Node.js, MongoDB, and REST APIs.",
+      "Delivered a separate client landing page."
+    ],
+    "technologies": [
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "REST API",
+      "HTML",
+      "CSS",
+      "Database Indexing",
+      "Caching"
+    ],
+    "status": "published",
+    "visibility": "public",
+    "verification": { "state": "confirmed", "confirmedAt": "2026-12-28" }
+  }
+]

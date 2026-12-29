@@ -3,9 +3,14 @@ import type {
   ProjectCategoryDefinition,
   ProjectRecord,
   ProjectStage,
+  PublicationRecord,
   ValidatedPortfolio,
 } from '../types/content.ts';
-import { getSkillsForProject } from './selectors.ts';
+import {
+  getPublicProjects,
+  getPublicPublications,
+  getSkillsForProject,
+} from './selectors.ts';
 
 export type ProjectSortMode = 'featured' | 'newest' | 'oldest' | 'title';
 
@@ -27,6 +32,14 @@ const STAGE_META_MAP: Record<ProjectStage, ProjectStageMeta> = {
   active: { label: 'Active Development', badgeVariant: 'accent' },
   completed: { label: 'Completed', badgeVariant: 'success' },
   maintained: { label: 'Maintained', badgeVariant: 'success' },
+  'research-prototype': {
+    label: 'Research Prototype',
+    badgeVariant: 'accent',
+  },
+  'reference-implementation': {
+    label: 'Reference Implementation',
+    badgeVariant: 'neutral',
+  },
   archived: { label: 'Archived', badgeVariant: 'neutral' },
 };
 
@@ -97,6 +110,52 @@ export function getProjectTechnologies(
   }
 
   return result;
+}
+
+export interface RelatedProjectLink {
+  project: ProjectRecord;
+  relation: string;
+  hasDetail: boolean;
+}
+
+/** Public related projects in authored order; hidden records are omitted. */
+export function getRelatedProjects(
+  portfolio: ValidatedPortfolio,
+  project: ProjectRecord,
+): RelatedProjectLink[] {
+  const byId = new Map(getPublicProjects(portfolio).map((p) => [p.id, p]));
+  return (project.relatedProjects ?? []).flatMap(({ projectId, relation }) => {
+    const related = byId.get(projectId);
+    return related
+      ? [
+          {
+            project: related,
+            relation,
+            hasDetail: portfolio.narratives.has(projectId),
+          },
+        ]
+      : [];
+  });
+}
+
+export interface ProjectPublicationLink {
+  publication: PublicationRecord;
+  url: string;
+  note?: string;
+}
+
+/** Public publications associated with a project; hidden records are omitted. */
+export function getProjectPublications(
+  portfolio: ValidatedPortfolio,
+  project: ProjectRecord,
+): ProjectPublicationLink[] {
+  const byId = new Map(getPublicPublications(portfolio).map((p) => [p.id, p]));
+  return (project.relatedPublications ?? []).flatMap(
+    ({ publicationId, url, note }) => {
+      const publication = byId.get(publicationId);
+      return publication ? [{ publication, url, note }] : [];
+    },
+  );
 }
 
 export function getProjectSortDate(project: ProjectRecord): string | undefined {

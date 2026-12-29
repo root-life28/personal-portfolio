@@ -15,7 +15,8 @@
  *    `DISABLE_EXPERIENCE_DEMO=true`) to preview empty production states locally.
  */
 export const DEV_PROJECTS_DEMO_CONFIG = {
-  enabled: true,
+  // Real records live in src/data/projects.json, so demo projects stay off.
+  enabled: false,
   demoDataFile: 'projects.demo.json',
   demoNarrativesSubdir: 'projects-demo',
   noticeLabel: 'LOCAL DEMO DATA',
@@ -24,12 +25,14 @@ export const DEV_PROJECTS_DEMO_CONFIG = {
 } as const;
 
 export const DEV_EXPERIENCE_DEMO_CONFIG = {
-  enabled: true,
+  // Real records live in src/data/experience.json, so demo roles stay off.
+  enabled: false,
   demoDataFile: 'experience.demo.json',
 } as const;
 
 export const DEV_CREDENTIALS_DEMO_CONFIG = {
-  enabled: true,
+  // Real records live in src/data/, so demo credentials and awards stay off.
+  enabled: false,
   certificationsDemoFile: 'certifications.demo.json',
   awardsDemoFile: 'awards.demo.json',
   membershipsDemoFile: 'memberships.demo.json',

@@ -118,3 +118,12 @@ Phase 5H (Contact Page — final main portfolio page) is complete locally under 
 ## v0.2.0-preview release candidate
 
 Owner authorized release preparation and deployment on 2026-12-13, subject to fresh validation and a new SEC-001 production exception. Implementation is preserved; push and deployment remain blocked pending that exception.
+
+## Phase 6 content population — 2026-12-29
+
+- [x] Real Work Experience records (Phase 6C).
+- [x] Six real projects with case studies, thumbnails, relationships, homepage sync, and sitemap entries. See [PHASE_6_PROJECTS_REPORT.md](PHASE_6_PROJECTS_REPORT.md).
+- [ ] Owner pushes the four empty project repositories before deployment.
+- [ ] Owner decision on SEC-001, whose audit findings have grown beyond the approved set.
+- [x] Real learning credentials and memberships (Phase 6D, 2026-12-29).
+- [ ] Research awards.

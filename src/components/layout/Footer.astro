@@ -48,10 +48,10 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
 <footer class="site-footer mt-auto">
   <div class="footer-horizon" aria-hidden="true" />
 
-  <Container size="wide" class="py-12 sm:py-14 lg:py-16">
-    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+  <Container size="wide" class="py-8 sm:py-14 lg:py-16">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-12 lg:gap-8">
       <!-- Column 1: Personal brand and verified identity -->
-      <div class="flex flex-col gap-3 sm:col-span-2 lg:col-span-5">
+      <div class="col-span-2 flex flex-col gap-2 sm:gap-3 lg:col-span-5">
         <p class="font-sans text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">
           {profile.name}
         </p>
@@ -63,14 +63,14 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
         )}
 
         {highlightedInterests.length > 0 && (
-          <p class="max-w-[46ch] text-sm leading-relaxed text-text-secondary">
+          <p class="hidden max-w-[46ch] text-sm leading-relaxed text-text-secondary sm:block">
             <span class="sr-only">Stated areas of interest: </span>
             {highlightedInterests.join(' · ')}
           </p>
         )}
 
         {resumeHref && (
-          <div class="pt-2">
+          <div class="pt-1 sm:pt-2">
             <a
               href={resumeHref}
               download
@@ -90,7 +90,7 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
         <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
           Explore
         </h2>
-        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+        <ul class="m-0 mt-2 flex list-none flex-col p-0 sm:mt-4 sm:gap-1">
           {FOOTER_EXPLORE_ITEMS.map((item) => {
             const href = internalRoute(item.route, basePath);
             const active = isRouteActive(currentPath, item.route, basePath);
@@ -119,7 +119,7 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
         <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
           Work
         </h2>
-        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+        <ul class="m-0 mt-2 flex list-none flex-col p-0 sm:mt-4 sm:gap-1">
           {FOOTER_WORK_ITEMS.map((item) => {
             const href = internalRoute(item.route, basePath);
             const active = isRouteActive(currentPath, item.route, basePath);
@@ -144,25 +144,25 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
       </nav>
 
       <!-- Column 4: Connect -->
-      <nav aria-label="Footer connect" class="lg:col-span-3">
+      <nav aria-label="Footer connect" class="col-span-2 lg:col-span-3">
         <h2 class="font-sans text-sm font-semibold tracking-wide text-text-primary">
           Connect
         </h2>
-        <ul class="mt-4 m-0 flex list-none flex-col gap-1 p-0">
+        <ul class="m-0 mt-2 flex list-none flex-row flex-wrap gap-2 p-0 sm:mt-4 lg:flex-col lg:gap-1">
           {supportedSocials.map(({ record, platform }) => (
             <li>
               <a
                 href={record.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm text-text-secondary no-underline transition-colors duration-[var(--duration-fast)] hover:text-text-primary"
+                class="focus-ring group inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] text-sm text-text-secondary no-underline transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-border)] hover:text-text-primary lg:h-auto lg:min-h-11 lg:w-auto lg:justify-start lg:gap-2.5 lg:rounded-[2px] lg:border-0"
               >
                 <SocialIcon
                   kind={platform}
                   size={20}
                   class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
                 />
-                <span>{record.label}</span>
+                <span class="sr-only lg:not-sr-only">{record.label}</span>
                 <span class="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
@@ -173,10 +173,10 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
               href={contactHref}
               aria-current={contactActive ? 'page' : undefined}
               class:list={[
-                'focus-ring group inline-flex min-h-11 items-center gap-2.5 rounded-[2px] text-sm no-underline transition-colors duration-[var(--duration-fast)]',
+                'focus-ring group inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border text-sm no-underline transition-colors duration-[var(--duration-fast)] lg:h-auto lg:min-h-11 lg:w-auto lg:justify-start lg:gap-2.5 lg:rounded-[2px] lg:border-0',
                 contactActive
-                  ? 'font-medium text-accent'
-                  : 'text-text-secondary hover:text-text-primary',
+                  ? 'border-[var(--color-accent-border)] font-medium text-accent'
+                  : 'border-[var(--color-border-subtle)] text-text-secondary hover:border-[var(--color-accent-border)] hover:text-text-primary',
               ]}
             >
               <SocialIcon
@@ -184,7 +184,7 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
                 size={20}
                 class="opacity-85 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100"
               />
-              <span>Contact</span>
+              <span class="sr-only lg:not-sr-only">Contact</span>
             </a>
           </li>
         </ul>
@@ -192,7 +192,7 @@ const supportedSocials = getSupportedSocialLinks(socialLinks);
     </div>
 
     <!-- Bottom copyright and back-to-top bar -->
-    <div class="mt-12 flex items-center justify-between gap-4 border-t border-[var(--color-divider)] pt-6">
+    <div class="mt-8 flex flex-col items-center gap-3 border-t border-[var(--color-divider)] pt-5 text-center sm:mt-12 sm:flex-row sm:justify-between sm:gap-4 sm:pt-6 sm:text-left">
       <p class="m-0 text-xs text-text-secondary sm:text-sm">
         © {year} {profile.name}. All rights reserved.
       </p>

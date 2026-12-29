@@ -5,7 +5,10 @@ import Tag from '@/components/ui/Tag.astro';
 import TextLink from '@/components/ui/TextLink.astro';
 import { getAuthoritativeCvConfig } from '@/lib/contact.ts';
 import { getHomepageCredentialHighlights } from '@/lib/credentials.ts';
+import { formatExperiencePeriod } from '@/lib/experience.ts';
+import { getProjectStageMeta } from '@/lib/projects.ts';
 import { internalRoute } from '@/lib/urls.ts';
+import { formatPartialDate } from '@/schemas/common.ts';
 import type {
   AwardRecord,
   CertificationRecord,
@@ -23,6 +26,8 @@ export interface Props {
   interests: readonly SkillRecord[];
   publications: readonly PublicationRecord[];
   projects: readonly ProjectRecord[];
+  /** Detail route of the first project, when it has a case study. */
+  featuredProjectHref?: string;
   experience: readonly ExperienceRecord[];
   education: readonly EducationRecord[];
   certifications: readonly CertificationRecord[];
@@ -36,6 +41,7 @@ const {
   interests,
   publications,
   projects,
+  featuredProjectHref,
   experience,
   education,
   certifications,
@@ -185,8 +191,9 @@ const credentialSummaries = getHomepageCredentialHighlights(
                     {pub.title}
                   </p>
                   <p class="m-0 mt-0.5 font-mono text-xs text-text-muted">
-                    {[pub.venue, pub.date].filter(Boolean).join(' · ') ||
-                      pub.publicationState}
+                    {[pub.venue, pub.date && formatPartialDate(pub.date)]
+                      .filter(Boolean)
+                      .join(' · ') || pub.publicationState}
                   </p>
                 </li>
               ))}
@@ -240,14 +247,23 @@ const credentialSummaries = getHomepageCredentialHighlights(
           {featuredProject ? (
             <div class="flex flex-col gap-2.5">
               <p class="m-0 text-sm font-semibold text-text-primary">
-                {featuredProject.title}
+                {featuredProjectHref ? (
+                  <a
+                    href={featuredProjectHref}
+                    class="focus-ring rounded-[2px] text-text-primary no-underline transition-colors hover:text-accent"
+                  >
+                    {featuredProject.title}
+                  </a>
+                ) : (
+                  featuredProject.title
+                )}
               </p>
               <p class="m-0 text-sm leading-relaxed text-text-secondary">
                 {featuredProject.summary}
               </p>
               <div class="flex flex-wrap gap-1.5 pt-0.5">
                 <Tag variant="default" size="sm">
-                  {featuredProject.stage}
+                  {getProjectStageMeta(featuredProject.stage).label}
                 </Tag>
                 {(featuredProject.technologies ?? [])
                   .slice(0, 3)
@@ -277,7 +293,11 @@ const credentialSummaries = getHomepageCredentialHighlights(
             variant="accent"
             class="text-sm"
           >
-            <span>View Projects</span>
+            <span>
+              {projects.length > 1
+                ? `View All ${projects.length} Projects`
+                : 'View Projects'}
+            </span>
             <span aria-hidden="true" class="font-mono text-xs">
               →
             </span>
@@ -315,11 +335,7 @@ const credentialSummaries = getHomepageCredentialHighlights(
                     </p>
                   </div>
                   <span class="shrink-0 font-mono text-xs text-text-muted">
-                    {role.current
-                      ? `${role.startDate} – Present`
-                      : role.endDate
-                        ? `${role.startDate} – ${role.endDate}`
-                        : role.startDate}
+                    {formatExperiencePeriod(role)}
                   </span>
                 </li>
               ))}

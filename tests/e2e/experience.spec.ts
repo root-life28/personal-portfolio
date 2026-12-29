@@ -1,14 +1,15 @@
 import { expect, test } from '@playwright/test';
-import {
-  expectLabelledSamplePage,
-  isPreviewRoute,
-} from './support/preview-mode.ts';
 
 const RESPONSIVE_WIDTHS = [320, 390, 768, 1280, 1440, 1920] as const;
 
-const PREVIEW = isPreviewRoute('/experience/');
+const FICTIONAL_EMPLOYERS = [
+  'Northstar Cloud Systems',
+  'Veritas Cyber Labs',
+  'Helios Data Platforms',
+  'Meridian Web Technologies',
+] as const;
 
-test('renders /experience/ (Coming Soon in production, labelled noindexed samples in preview mode) with hero, active nav, canonical URL, and zero SVG leaks', async ({
+test('renders /experience/ with real employment records, computed stats, hero, active nav, canonical URL, and zero SVG leaks', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -29,27 +30,48 @@ test('renders /experience/ (Coming Soon in production, labelled noindexed sample
   await expect(h1).toHaveCount(1);
   await expect(h1).toContainText('Work Experience');
 
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'index, follow',
+  );
+  await expect(page.locator('[data-sample-data-notice]')).toHaveCount(0);
+  await expect(page.locator('[data-sample-label]')).toHaveCount(0);
+
+  // Both real roles, newest first, with their date badges
+  const cards = page.locator('[data-experience-card]');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toContainText('eMedia Germany oHG');
+  await expect(cards.nth(1)).toContainText('MommyKidz');
+  await expect(cards.nth(1)).toContainText('Reduced page load times by 30%');
+  await expect(page.locator('[data-experience-period]')).toHaveText([
+    'Jul 2023 – Dec 2024',
+    'May 2022 – Oct 2022',
+  ]);
+
+  // At a Glance: computed stats, no unverified project count
+  await expect(page.locator('[data-experience-stat="duration"]')).toHaveText(
+    '2 yrs',
+  );
+  await expect(
+    page.locator('[data-experience-stat="organizations"]'),
+  ).toHaveText('2');
+  await expect(page.locator('[data-experience-stat="projects"]')).toHaveCount(
+    0,
+  );
+  await expect(page.locator('[data-experience-core-areas] li')).toHaveText([
+    'Software Engineering',
+    'Full-Stack Web Development',
+    'Cloud Computing',
+    'Payment Systems Integration',
+    'Database Management and Optimization',
+    'Business Intelligence',
+    'E-commerce Development',
+  ]);
+
   const mainText = (await page.locator('main').textContent()) ?? '';
-  if (PREVIEW) {
-    // Explicit preview mode: every fictional role and the sample-derived stats are labelled
-    await expectLabelledSamplePage(page, '[data-experience-card]');
-    await expect(
-      page.locator('[data-experience-sidebar] [data-sample-label]'),
-    ).toHaveCount(1);
-    expect(mainText).not.toContain('Coming Soon');
-  } else {
-    // Empty production Option A state: sidebar stats hidden, zero fictional demo employers
-    await expect(page.locator('[data-experience-sidebar]')).toHaveCount(0);
-    await expect(page.locator('[data-experience-timeline]')).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      'content',
-      'index, follow',
-    );
-    expect(mainText).toContain('Work Experience — Coming Soon');
-    expect(mainText).not.toContain('Northstar Cloud Systems');
-    expect(mainText).not.toContain('Veritas Cyber Labs');
-    expect(mainText).not.toContain('Helios Data Platforms');
-    expect(mainText).not.toContain('Meridian Web Technologies');
+  expect(mainText).not.toContain('Coming Soon');
+  for (const name of FICTIONAL_EMPLOYERS) {
+    expect(mainText).not.toContain(name);
   }
   expect(mainText).not.toContain('TEMPORARY ROUTE SHELL');
   expect(mainText).not.toMatch(/\bEB-2\b|\bNIW\b|\bUSCIS\b/i);
@@ -93,6 +115,28 @@ test('has zero horizontal overflow across responsive widths from 320px to 1920px
   }
 });
 
+for (const theme of ['dark', 'light'] as const) {
+  test(`renders both roles in the ${theme} theme and syncs to the homepage`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(
+      (value) => window.localStorage.setItem('portfolio-theme', value),
+      theme,
+    );
+    await page.goto('/experience/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await expect(page.locator('[data-experience-card]')).toHaveCount(2);
+
+    await page.goto('/');
+    const main = page.locator('main');
+    await expect(main).toContainText('eMedia Germany oHG');
+    await expect(main).toContainText('MommyKidz');
+    expect(errors).toEqual([]);
+  });
+}
+
 test.describe('Experience page without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -103,16 +147,7 @@ test.describe('Experience page without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Work Experience',
     );
-    if (PREVIEW) {
-      await expect(page.locator('[data-sample-data-notice]')).toBeVisible();
-      await expect(
-        page.locator('[data-experience-card]').first(),
-      ).toBeVisible();
-    } else {
-      await expect(
-        page.getByRole('heading', { name: 'Work Experience — Coming Soon' }),
-      ).toBeVisible();
-    }
+    await expect(page.locator('[data-experience-card]')).toHaveCount(2);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,

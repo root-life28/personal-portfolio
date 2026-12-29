@@ -25,16 +25,16 @@ This guide explains how to add, update, feature, hide, reorder, and delete engin
 
 ### Required Fields
 
-| Field        | Type & Constraints                                                                            | Example                                                      |
-| ------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `id`         | Immutable namespaced kebab-case string (`project:<key>`)                                      | `"project:cloud-anomaly-monitor"`                            |
-| `slug`       | Unique lowercase URL-safe kebab-case (no reserved route words)                                | `"cloud-anomaly-monitor"`                                    |
-| `title`      | Non-empty string                                                                              | `"Cloud Security Anomaly Monitor"`                           |
-| `summary`    | Concise 1–2 sentence description for cards & Homepage                                         | `"Detects suspicious runtime behavior in cloud services..."` |
-| `stage`      | One of: `"concept"`, `"in-progress"`, `"active"`, `"completed"`, `"maintained"`, `"archived"` | `"active"`                                                   |
-| `status`     | Publishing state: `"draft"`, `"published"`, `"archived"`                                      | `"published"`                                                |
-| `visibility` | `"public"` or `"unlisted"`                                                                    | `"public"`                                                   |
-| `featured`   | Boolean (`true` displays in Featured section; multiple allowed)                               | `false`                                                      |
+| Field        | Type & Constraints                                                                                                                                  | Example                                                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `id`         | Immutable namespaced kebab-case string (`project:<key>`)                                                                                            | `"project:cloud-anomaly-monitor"`                            |
+| `slug`       | Unique lowercase URL-safe kebab-case (no reserved route words)                                                                                      | `"cloud-anomaly-monitor"`                                    |
+| `title`      | Non-empty string                                                                                                                                    | `"Cloud Security Anomaly Monitor"`                           |
+| `summary`    | Concise 1–2 sentence description for cards & Homepage                                                                                               | `"Detects suspicious runtime behavior in cloud services..."` |
+| `stage`      | One of: `"concept"`, `"in-progress"`, `"active"`, `"completed"`, `"maintained"`, `"research-prototype"`, `"reference-implementation"`, `"archived"` | `"active"`                                                   |
+| `status`     | Publishing state: `"draft"`, `"published"`, `"archived"`                                                                                            | `"published"`                                                |
+| `visibility` | `"public"` or `"unlisted"`                                                                                                                          | `"public"`                                                   |
+| `featured`   | Boolean (`true` displays in Featured section; multiple allowed)                                                                                     | `false`                                                      |
 
 > **Publishing Gate:** A project renders publicly **only** when `status === "published"`, `visibility === "public"`, AND `verification.state === "confirmed"`. Draft, unlisted, archived, or pending entries are excluded everywhere (HTML, Homepage, counts, detail routes).
 
@@ -50,7 +50,10 @@ This guide explains how to add, update, feature, hide, reorder, and delete engin
 | `technologies`                          | Array of tech-stack labels                                                                                                                       | Merged with public `skillIds` cleanly without duplicates.                                                               |
 | `skillIds`                              | Array of existing `skill:<key>` IDs from `skills.json`                                                                                           | Validated at build time.                                                                                                |
 | `researchIds`                           | Array of existing `research:<key>` IDs from `research.json`                                                                                      | Links related research on case-study pages.                                                                             |
-| `repositoryUrl`                         | Valid `https://` URL                                                                                                                             | Displays **GitHub** button when set; omitted cleanly when unset.                                                        |
+| `statusNote`                            | Non-empty string                                                                                                                                 | Short qualifier beside the status badge on the project page (version, review status).                                   |
+| `relatedProjects`                       | Array of `{ "projectId": "project:<key>", "relation": "..." }`                                                                                   | Related Projects list on the project page. IDs must exist; self-references and duplicates fail the build.               |
+| `relatedPublications`                   | Array of `{ "publicationId": "publication:<key>", "url": "https://...", "note"?: "..." }`                                                        | Associated Publication panel. Title and venue come from `publications.json`.                                            |
+| `repositoryUrl`                         | Valid `https://` URL                                                                                                                             | Displays **GitHub Repository** button when set; omitted cleanly when unset.                                             |
 | `demoUrl`                               | Valid `https://` URL                                                                                                                             | Displays **Demo** / **Live Demo** button when set; omitted when unset.                                                  |
 | `documentationUrl`                      | Valid `https://` URL                                                                                                                             | Displays **Docs** link when set.                                                                                        |
 | `thumbnail`                             | `{ "src": "projects/<file>.png", "alt": "Description" }`                                                                                         | Local file under `src/assets/` (verified to exist at build time). If omitted, uses category artwork automatically.      |
@@ -197,7 +200,7 @@ To add or rename a filter category, edit `categories` in `src/data/projects-over
 }
 ```
 
-- Filter pills and live counts on `/projects/` update automatically.
+- Filter pills and live counts on `/projects/` update automatically. Categories with no public projects are not shown.
 - Category ID `"all"` is reserved for the automatic **All Projects** filter.
 - Before deleting a category from `projects-overview.json`, remove that ID from any projects referencing it in `projects.json`.
 
@@ -214,6 +217,8 @@ To add or rename a filter category, edit `categories` in `src/data/projects-over
   }
   ```
 - Astro automatically discovers, validates file existence, optimizes to WebP, and displays the image without editing any `.astro` component.
+- Add an optional sibling named `<file>-light.png` to show a separate image in the light theme. It is detected automatically.
+- The six current project thumbnails are drawn by `node scripts/generate-project-thumbnails.ts`.
 - If `thumbnail` is omitted, a clean category-matched technical thumbnail renders automatically.
 
 ---
@@ -265,7 +270,7 @@ State known scope boundaries and constraints honestly.
 Outline next engineering milestones.
 ```
 
-2. Adding this file automatically generates `/projects/<slug>/` and activates the **View Case Study** / **Case Study →** links on `/projects/`.
+2. Adding this file automatically generates `/projects/<slug>/` and activates the **View Project** links on `/projects/`.
 
 ---
 

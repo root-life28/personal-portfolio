@@ -8,7 +8,7 @@ const RESPONSIVE_WIDTHS = [1920, 1440, 1280, 768, 390, 320] as const;
 
 const PREVIEW = isPreviewRoute('/credentials/');
 
-test('renders Credentials page (Coming Soon in production, labelled noindexed samples in preview mode) with hero, active nav, canonical URL, and dark/light themes', async ({
+test('renders Credentials page (real records in production, labelled noindexed samples in preview mode) with hero, active nav, canonical URL, and dark/light themes', async ({
   page,
 }, testInfo) => {
   const errors: string[] = [];
@@ -28,7 +28,7 @@ test('renders Credentials page (Coming Soon in production, labelled noindexed sa
     'PROFESSIONAL QUALIFICATIONS',
   );
   await expect(page.locator('main')).toContainText(
-    'Professional certifications, academic achievements, and industry affiliations.',
+    'Professional certificates, specializations, course certificates, and professional memberships.',
   );
 
   const mainText = (await page.locator('main').textContent()) ?? '';
@@ -41,11 +41,40 @@ test('renders Credentials page (Coming Soon in production, labelled noindexed sa
     expect(mainText).not.toContain('Sample Demo Record');
     expect(mainText).not.toContain('Coming Soon');
   } else {
-    // Production empty state renders cleanly without fabricated overview counts or demo records
-    await expect(page.locator('main')).toContainText(
-      'Credentials & Recognition — Coming Soon',
+    // Real records only: no samples, placeholders, or empty awards section
+    expect(mainText).not.toContain('Coming Soon');
+    await expect(page.locator('[data-sample-label]')).toHaveCount(0);
+    await expect(page.locator('main h2')).toHaveText([
+      'Featured Credentials',
+      'Professional Certificates',
+      'Specializations',
+      'Course Certificates',
+      'Professional Memberships',
+    ]);
+    await expect(page.locator('[data-certification-card]')).toHaveCount(7);
+    await expect(page.locator('[data-membership-card]')).toHaveCount(3);
+    await expect(page.locator('[data-award-card]')).toHaveCount(0);
+    for (const [key, count] of [
+      ['professional-certificates', '2'],
+      ['specializations', '1'],
+      ['course-certificates', '4'],
+      ['memberships', '3'],
+    ] as const) {
+      await expect(
+        page.locator(`[data-credential-summary="${key}"] p`).first(),
+      ).toHaveText(count);
+    }
+    await expect(page.locator('[data-credential-summary]')).toHaveCount(4);
+    await expect(page.locator('[data-credentials-total]')).toHaveText(
+      '7 learning credentials covering 24 listed course completions',
     );
-    await expect(page.locator('[data-credentials-overview]')).toHaveCount(0);
+    await expect(
+      page.locator('main a[href^="https://coursera.org/verify/"]'),
+    ).toHaveCount(7);
+    await expect(
+      page.getByRole('link', { name: /^Official Organization/ }),
+    ).toHaveCount(3);
+    expect(mainText).not.toMatch(/Verify Membership|member (?:number|id)/i);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'index, follow',
@@ -88,6 +117,32 @@ test('renders Credentials page (Coming Soon in production, labelled noindexed sa
   // Zero SVGs & zero console/page errors
   await expect(page.locator('svg')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('course lists and featured links work with the keyboard', async ({
+  page,
+}) => {
+  test.skip(PREVIEW, 'Real-record layout only');
+  await page.goto('/credentials/');
+
+  const card = page.locator('#google-cybersecurity');
+  const list = card.locator('[data-course-list]');
+  await expect(list.locator('li').first()).toBeHidden();
+  await list.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(list.locator('li')).toHaveCount(9);
+  await expect(list.locator('li').first()).toBeVisible();
+
+  await page
+    .locator(
+      '[data-featured-reference="certification:ucsd-data-structures-algorithms"] a',
+    )
+    .focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#ucsd-data-structures-algorithms$/);
+  await expect(
+    page.locator('#ucsd-data-structures-algorithms'),
+  ).toBeInViewport();
 });
 
 test('has zero horizontal overflow across responsive widths from 320px to 1920px', async ({

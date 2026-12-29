@@ -105,10 +105,21 @@ describe('Homepage components (data-driven rendering and zero fabrication)', () 
     expect(html).toContain(
       'A Novel Approach to Malware Detection in Memory Forensics',
     );
-    expect(html).toContain('No public project entries published yet');
-    expect(html).toContain('No public employment history published yet');
+    expect(html).toContain('Malware Detection Across Unseen Families');
+    expect(html).toContain('Research Prototype');
+    expect(html).toContain('View All 6 Projects');
+    expect(html).not.toContain('No public project entries published yet');
+    expect(html).toContain('eMedia Germany oHG');
+    expect(html).toContain('MommyKidz');
+    expect(html).not.toContain('No public employment history published yet');
     expect(html).toContain(
       'Master of Science in Management Information Systems — Lamar University',
+    );
+    expect(html).toContain(
+      'Google Cybersecurity — Professional Certificate, Google',
+    );
+    expect(html).toContain(
+      'Data Structures and Algorithms — Specialization, UC San Diego',
     );
     expect(html).not.toContain('<svg');
   });

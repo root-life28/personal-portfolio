@@ -1,1 +1,696 @@
-[]
+[
+  {
+    "id": "project:malmem-family-holdout",
+    "slug": "malmem-family-holdout",
+    "title": "Malware Detection Across Unseen Families",
+    "summary": "A reproducible validation framework that evaluates whether an ensemble malware detector generalizes to previously unseen malware families using family-held-out and category-held-out experiments.",
+    "detailedDescription": "Random cross-validation places samples of the same malware families in both training and test data, which can overstate how well a detector recognizes unfamiliar threats. This project evaluates the AWV-ECC ensemble under a stricter protocol: entire families are excluded from training, then used for testing.",
+    "stage": "research-prototype",
+    "statusNote": "Version 0.1 · not yet peer reviewed",
+    "categories": ["ai-model-validation", "machine-learning-research"],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "TreeSHAP",
+      "pandas",
+      "SciPy"
+    ],
+    "repositoryUrl": "https://github.com/root-life28/malmem-family-holdout",
+    "thumbnail": {
+      "src": "projects/malmem-family-holdout.png",
+      "alt": "Diagram of malware family tiles used for training with one family withheld for testing"
+    },
+    "architecture": {
+      "title": "Validation Protocol",
+      "framingLabel": "EXPERIMENT DESIGN",
+      "pipeline": [
+        {
+          "id": "dataset",
+          "label": "Dataset",
+          "icon": "database",
+          "sublabel": "Deduplicated"
+        },
+        {
+          "id": "split",
+          "label": "Holdout Split",
+          "icon": "layers",
+          "sublabel": "By family"
+        },
+        {
+          "id": "ensemble",
+          "label": "AWV-ECC",
+          "icon": "nodes",
+          "sublabel": "Ensemble"
+        },
+        {
+          "id": "evaluation",
+          "label": "Evaluation",
+          "icon": "chart",
+          "sublabel": "Withheld family"
+        }
+      ],
+      "supportNodes": [
+        {
+          "id": "calibration",
+          "label": "Calibration",
+          "icon": "pulse",
+          "sublabel": "ECE, Brier"
+        },
+        {
+          "id": "stability",
+          "label": "Explanations",
+          "icon": "chip",
+          "sublabel": "TreeSHAP"
+        },
+        {
+          "id": "report",
+          "label": "Report",
+          "icon": "cube",
+          "sublabel": "Generated"
+        }
+      ]
+    },
+    "results": {
+      "title": "Reported Benchmark Results",
+      "framingLabel": "CIC-MalMem-2022",
+      "metrics": [
+        {
+          "value": "99.79%",
+          "label": "Mean detection rate across 15 withheld families"
+        },
+        {
+          "value": "97.54%",
+          "label": "Lowest detection rate for a withheld family"
+        },
+        {
+          "value": "0 / 1,000",
+          "label": "Observed false positives per 1,000 benign samples"
+        },
+        {
+          "value": "0.0008",
+          "label": "Mean expected calibration error"
+        },
+        {
+          "value": "15 / 15",
+          "label": "Families meeting the pre-specified criteria"
+        },
+        {
+          "value": "58,027",
+          "label": "Samples after deduplication"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Validation report",
+          "url": "https://github.com/root-life28/malmem-family-holdout/blob/main/VALIDATION_REPORT.md"
+        },
+        {
+          "label": "Protocol",
+          "url": "https://github.com/root-life28/malmem-family-holdout/blob/main/PROTOCOL.md"
+        },
+        {
+          "label": "Data register",
+          "url": "https://github.com/root-life28/malmem-family-holdout/blob/main/DATA_REGISTER.md"
+        },
+        {
+          "label": "Raw results",
+          "url": "https://github.com/root-life28/malmem-family-holdout/blob/main/results/results.json"
+        }
+      ],
+      "note": "Benchmark measurements on one laboratory dataset. Zero observed false positives does not establish a zero false-positive rate, and results on other environments are untested."
+    },
+    "relatedProjects": [
+      {
+        "projectId": "project:awv-ecc",
+        "relation": "Provides the ensemble detection method evaluated in this study."
+      },
+      {
+        "projectId": "project:alarm-budget",
+        "relation": "Studies alarm thresholds and calibration using the same family-held-out design."
+      },
+      {
+        "projectId": "project:alert-explain",
+        "relation": "Explains which measurements drive individual malware predictions."
+      }
+    ],
+    "relatedPublications": [
+      {
+        "publicationId": "publication:memory-forensics-malware-awv-ecc-2025",
+        "url": "https://doi.org/10.1109/ICCIT68739.2025.11490479",
+        "note": "This publication introduces the AWV-ECC detector. The family-held-out validation study presented here is separate work and has not been peer reviewed."
+      }
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": true,
+    "order": 1,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/malmem-family-holdout"]
+    }
+  },
+  {
+    "id": "project:web-request-anomaly",
+    "slug": "web-request-anomaly",
+    "title": "Explainable HTTP Request Anomaly Detection",
+    "summary": "An inherently interpretable HTTP request anomaly detector that learns normal application traffic without labeled attacks and generates human-readable explanations for abnormal requests.",
+    "detailedDescription": "A lightweight detector that builds a profile of an application from its own normal traffic: request paths, parameter names, character patterns, and parameter lengths. Requests that depart from the profile receive an anomaly score, and each point of that score comes with a readable reason.",
+    "stage": "research-prototype",
+    "statusNote": "Evaluated on one historical dataset",
+    "categories": ["web-application-security", "explainable-ai"],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "NumPy",
+      "Isolation Forest",
+      "Statistical Profiling"
+    ],
+    "repositoryUrl": "https://github.com/root-life28/web-request-anomaly",
+    "thumbnail": {
+      "src": "projects/web-request-anomaly.png",
+      "alt": "Diagram of HTTP request rows compared with a learned profile, with one abnormal request scoring high"
+    },
+    "architecture": {
+      "title": "Detection Workflow",
+      "framingLabel": "METHOD",
+      "pipeline": [
+        {
+          "id": "traffic",
+          "label": "Normal Traffic",
+          "icon": "database",
+          "sublabel": "Unlabeled"
+        },
+        {
+          "id": "profile",
+          "label": "Request Profile",
+          "icon": "layers",
+          "sublabel": "Per endpoint"
+        },
+        {
+          "id": "score",
+          "label": "Scoring",
+          "icon": "chart",
+          "sublabel": "Deviations"
+        },
+        {
+          "id": "explain",
+          "label": "Explanation",
+          "icon": "chip",
+          "sublabel": "Plain language"
+        }
+      ]
+    },
+    "results": {
+      "title": "Reported Benchmark Results",
+      "framingLabel": "CSIC 2010 HTTP",
+      "metrics": [
+        {
+          "value": "96.6%",
+          "label": "Anomalous requests detected (24,218 of 25,065)"
+        },
+        {
+          "value": "4 / 36,000",
+          "label": "False alarms on normal test requests"
+        },
+        {
+          "value": "0.983",
+          "label": "AUC of the profile deviation score"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Raw results",
+          "url": "https://github.com/root-life28/web-request-anomaly/blob/main/results/results.json"
+        },
+        {
+          "label": "Method and limits",
+          "url": "https://github.com/root-life28/web-request-anomaly/blob/main/README.md"
+        }
+      ],
+      "note": "Benchmark measurements from traffic to a single application. Performance on live production traffic has not been confirmed."
+    },
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 2,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/web-request-anomaly"]
+    }
+  },
+  {
+    "id": "project:csf-malware-triage",
+    "slug": "csf-malware-triage",
+    "title": "NIST-Aligned Malware Incident Triage",
+    "summary": "A configurable malware incident triage tool that transforms detector alerts into actionable response checklists mapped to NIST cybersecurity guidance.",
+    "detailedDescription": "This project connects automated malware detection to practical incident response. It generates checklists for IT generalists who may not have a dedicated security team, adapting the steps to the malware category and the detector confidence, and giving a reason and a NIST reference for each action.",
+    "stage": "research-prototype",
+    "statusNote": "Version 0.1 · not independently reviewed",
+    "categories": ["cybersecurity-incident-response"],
+    "technologies": [
+      "Python",
+      "YAML",
+      "JSON",
+      "Markdown",
+      "CLI Tooling",
+      "pytest"
+    ],
+    "repositoryUrl": "https://github.com/root-life28/csf-malware-triage",
+    "thumbnail": {
+      "src": "projects/csf-malware-triage.png",
+      "alt": "Diagram of a malware alert flowing into an ordered response checklist"
+    },
+    "architecture": {
+      "title": "Triage Workflow",
+      "framingLabel": "WORKFLOW",
+      "pipeline": [
+        {
+          "id": "alert",
+          "label": "Alert",
+          "icon": "bell",
+          "sublabel": "CLI or JSON"
+        },
+        {
+          "id": "rules",
+          "label": "Step Selection",
+          "icon": "cog",
+          "sublabel": "Type, confidence"
+        },
+        {
+          "id": "steps",
+          "label": "Response Steps",
+          "icon": "database",
+          "sublabel": "YAML"
+        },
+        {
+          "id": "checklist",
+          "label": "Checklist",
+          "icon": "shield",
+          "sublabel": "Markdown"
+        }
+      ]
+    },
+    "results": {
+      "title": "Implementation and Verification",
+      "framingLabel": "Reported by the project",
+      "metrics": [
+        {
+          "value": "6",
+          "label": "Incident triage phases"
+        },
+        {
+          "value": "30",
+          "label": "Available checklist steps"
+        },
+        {
+          "value": "19–24",
+          "label": "Typical steps per alert"
+        },
+        {
+          "value": "36 / 36",
+          "label": "NIST references matched to official documents"
+        },
+        {
+          "value": "17",
+          "label": "Reported automated tests"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Reference verification script",
+          "url": "https://github.com/root-life28/csf-malware-triage/blob/main/scripts/verify_against_nist.py"
+        },
+        {
+          "label": "Example checklists",
+          "url": "https://github.com/root-life28/csf-malware-triage/tree/main/examples"
+        },
+        {
+          "label": "NIST CSF 2.0",
+          "url": "https://doi.org/10.6028/NIST.CSWP.29"
+        },
+        {
+          "label": "NIST SP 800-83r1",
+          "url": "https://doi.org/10.6028/NIST.SP.800-83r1"
+        }
+      ],
+      "note": "Reference matching confirms that cited codes and titles agree with the NIST documents. It does not validate the checklists in practice. Not affiliated with, certified by, or endorsed by NIST."
+    },
+    "relatedProjects": [
+      {
+        "projectId": "project:alert-explain",
+        "relation": "Produces alert files in the JSON format this tool reads."
+      }
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 3,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/csf-malware-triage"]
+    }
+  },
+  {
+    "id": "project:alert-explain",
+    "slug": "alert-explain",
+    "title": "Explainable Malware Alert Reporting",
+    "summary": "An explainable AI reporting library that transforms malware predictions into human-readable reports containing model evidence, benign reference comparisons, counter-evidence, and recommended investigation steps.",
+    "detailedDescription": "A malware probability alone gives an IT professional little to act on. This library uses TreeSHAP contributions to show which memory-forensics measurements influenced an XGBoost detector, compares them with benign reference ranges, and translates the technical features into plain language.",
+    "stage": "research-prototype",
+    "statusNote": "Not yet validated with IT professionals",
+    "categories": ["explainable-ai", "cybersecurity-incident-response"],
+    "technologies": ["Python", "XGBoost", "TreeSHAP", "Jinja", "YAML", "JSON"],
+    "repositoryUrl": "https://github.com/root-life28/alert-explain",
+    "thumbnail": {
+      "src": "projects/alert-explain.png",
+      "alt": "Diagram of signed feature contributions translated into a written alert report"
+    },
+    "architecture": {
+      "title": "Reporting Workflow",
+      "framingLabel": "WORKFLOW",
+      "pipeline": [
+        {
+          "id": "prediction",
+          "label": "Prediction",
+          "icon": "nodes",
+          "sublabel": "XGBoost"
+        },
+        {
+          "id": "attribution",
+          "label": "Attribution",
+          "icon": "chart",
+          "sublabel": "TreeSHAP"
+        },
+        {
+          "id": "reference",
+          "label": "Comparison",
+          "icon": "layers",
+          "sublabel": "Benign ranges"
+        },
+        {
+          "id": "report",
+          "label": "Report",
+          "icon": "cube",
+          "sublabel": "HTML, MD, JSON"
+        }
+      ]
+    },
+    "results": {
+      "title": "Implementation and Experiments",
+      "framingLabel": "CIC-MalMem-2022",
+      "metrics": [
+        {
+          "value": "55",
+          "label": "Memory features covered by the plain-language glossary"
+        },
+        {
+          "value": "5,944 / 5,944",
+          "label": "Samples detected across three withheld families"
+        },
+        {
+          "value": "7",
+          "label": "Reported automated tests"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Example reports",
+          "url": "https://github.com/root-life28/alert-explain/tree/main/examples"
+        },
+        {
+          "label": "Experiment summary",
+          "url": "https://github.com/root-life28/alert-explain/blob/main/examples/summary.json"
+        },
+        {
+          "label": "Glossary",
+          "url": "https://github.com/root-life28/alert-explain/blob/main/src/alertexplain/data/glossary.yaml"
+        },
+        {
+          "label": "Report generation script",
+          "url": "https://github.com/root-life28/alert-explain/blob/main/scripts/make_examples.py"
+        }
+      ],
+      "note": "Three selected families only: Conti, Gator, and Emotet. Benchmark detection is not evidence of production readiness."
+    },
+    "relatedProjects": [
+      {
+        "projectId": "project:csf-malware-triage",
+        "relation": "Reads the alert files generated by this library and turns them into response checklists."
+      },
+      {
+        "projectId": "project:malmem-family-holdout",
+        "relation": "Evaluates detection across all 15 withheld families in the same dataset."
+      }
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 4,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/alert-explain"]
+    }
+  },
+  {
+    "id": "project:alarm-budget",
+    "slug": "alarm-budget",
+    "title": "False-Alarm Budget and Model Calibration",
+    "summary": "A model-independent threshold calibration library that translates an organization's acceptable false-alarm budget into statistically grounded malware detection thresholds.",
+    "detailedDescription": "A fixed classification threshold does not reflect how many alerts a security team can investigate. This library uses conformal quantile thresholding to set the alarm threshold from an acceptable false-alarm budget, and adds confidence bounds and calibration tools for judging detector scores.",
+    "stage": "research-prototype",
+    "statusNote": "Evaluated on one laboratory dataset",
+    "categories": ["applied-machine-learning", "ai-model-validation"],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "SciPy",
+      "Conformal Prediction",
+      "Probability Calibration"
+    ],
+    "repositoryUrl": "https://github.com/root-life28/alarm-budget",
+    "thumbnail": {
+      "src": "projects/alarm-budget.png",
+      "alt": "Conceptual diagram of two score distributions separated by a calibrated alarm threshold"
+    },
+    "architecture": {
+      "title": "Calibration Workflow",
+      "framingLabel": "METHOD",
+      "pipeline": [
+        {
+          "id": "scores",
+          "label": "Benign Scores",
+          "icon": "database",
+          "sublabel": "Held-out"
+        },
+        {
+          "id": "budget",
+          "label": "Alarm Budget",
+          "icon": "bell",
+          "sublabel": "Per 1,000"
+        },
+        {
+          "id": "threshold",
+          "label": "Threshold",
+          "icon": "chart",
+          "sublabel": "Conformal"
+        },
+        {
+          "id": "bounds",
+          "label": "Assessment",
+          "icon": "pulse",
+          "sublabel": "Bounds, ECE"
+        }
+      ]
+    },
+    "results": {
+      "title": "Reported Benchmark Results",
+      "framingLabel": "CIC-MalMem-2022",
+      "metrics": [
+        {
+          "value": "97.5% → 99.5%",
+          "label": "Random forest detection of the hardest withheld family at a budget of 5 per 1,000"
+        },
+        {
+          "value": "4.65 / 1,000",
+          "label": "Mean observed false alarms at that budget"
+        },
+        {
+          "value": "5.47 / 1,000",
+          "label": "Worst observed run at that budget"
+        },
+        {
+          "value": "30",
+          "label": "Experimental runs across two model types"
+        },
+        {
+          "value": "5,846",
+          "label": "Benign calibration samples per run"
+        },
+        {
+          "value": "7",
+          "label": "Reported automated tests"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Raw results",
+          "url": "https://github.com/root-life28/alarm-budget/blob/main/results/results.json"
+        },
+        {
+          "label": "Results summary",
+          "url": "https://github.com/root-life28/alarm-budget/blob/main/results/results.md"
+        }
+      ],
+      "note": "The budget holds on average across calibration draws, not as a ceiling for every run: the worst run exceeded 5 per 1,000."
+    },
+    "relatedProjects": [
+      {
+        "projectId": "project:malmem-family-holdout",
+        "relation": "Applies the same family-held-out evaluation design to the AWV-ECC ensemble."
+      },
+      {
+        "projectId": "project:awv-ecc",
+        "relation": "Related detection method developed on the same dataset."
+      }
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 5,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/alarm-budget"]
+    }
+  },
+  {
+    "id": "project:awv-ecc",
+    "slug": "awv-ecc",
+    "title": "Adaptive Weighted Voting with Error Correlation Correction",
+    "summary": "A scikit-learn-compatible ensemble classifier for memory-forensics-based malware detection that assigns adaptive model weights using out-of-fold error rates and error correlations.",
+    "detailedDescription": "AWV-ECC extends soft voting by giving accurate base classifiers more influence and reducing the influence of classifiers whose errors duplicate those of other members. This repository implements the method from an ICCIT 2025 paper that I co-authored.",
+    "stage": "reference-implementation",
+    "statusNote": "Implements a co-authored ICCIT 2025 method",
+    "categories": ["machine-learning-research"],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "XGBoost",
+      "Ensemble Learning",
+      "Cross-Validation"
+    ],
+    "repositoryUrl": "https://github.com/root-life28/awv-ecc",
+    "thumbnail": {
+      "src": "projects/awv-ecc.png",
+      "alt": "Diagram of five base classifiers with unequal weights feeding one ensemble decision"
+    },
+    "architecture": {
+      "title": "Ensemble Method",
+      "framingLabel": "METHOD",
+      "pipeline": [
+        {
+          "id": "base",
+          "label": "Base Models",
+          "icon": "layers",
+          "sublabel": "Five classifiers"
+        },
+        {
+          "id": "oof",
+          "label": "Out-of-Fold",
+          "icon": "database",
+          "sublabel": "Error estimates"
+        },
+        {
+          "id": "weights",
+          "label": "Weighting",
+          "icon": "cog",
+          "sublabel": "Error, correlation"
+        },
+        {
+          "id": "vote",
+          "label": "Weighted Vote",
+          "icon": "nodes",
+          "sublabel": "Prediction"
+        }
+      ]
+    },
+    "results": {
+      "title": "Reported Reproduction Results",
+      "framingLabel": "CIC-MalMem-2022",
+      "metrics": [
+        {
+          "value": "100%",
+          "label": "Accuracy in the reported reproduction run"
+        },
+        {
+          "value": "100%",
+          "label": "Uniform soft voting accuracy in the same run"
+        },
+        {
+          "value": "99.99%",
+          "label": "Accuracy reported in the original publication"
+        },
+        {
+          "value": "11,606",
+          "label": "Test samples (stratified 80/20 split)"
+        },
+        {
+          "value": "10-fold",
+          "label": "Training cross-validation"
+        },
+        {
+          "value": "8",
+          "label": "Reported automated tests"
+        }
+      ],
+      "verifiedAt": "2026-12-28",
+      "evidence": [
+        {
+          "label": "Reproduction results",
+          "url": "https://github.com/root-life28/awv-ecc/blob/main/results/paper_reproduction.json"
+        },
+        {
+          "label": "Publication DOI",
+          "url": "https://doi.org/10.1109/ICCIT68739.2025.11490479"
+        }
+      ],
+      "note": "Random stratified split: the same malware families appear in training and test data. The run does not show an advantage over uniform voting, and does not establish real-world detection performance."
+    },
+    "relatedProjects": [
+      {
+        "projectId": "project:malmem-family-holdout",
+        "relation": "Tests whether this method generalizes to malware families withheld from training."
+      },
+      {
+        "projectId": "project:alarm-budget",
+        "relation": "Investigates alarm thresholds and calibration on the same dataset."
+      }
+    ],
+    "relatedPublications": [
+      {
+        "publicationId": "publication:memory-forensics-malware-awv-ecc-2025",
+        "url": "https://doi.org/10.1109/ICCIT68739.2025.11490479",
+        "note": "This repository is a reference implementation of the method described in the paper."
+      }
+    ],
+    "status": "published",
+    "visibility": "public",
+    "featured": false,
+    "order": 6,
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-28",
+      "sources": ["https://github.com/root-life28/awv-ecc"]
+    }
+  }
+]

@@ -45,7 +45,7 @@ const bioParagraphs =
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 overflow-hidden"
   >
-    <div class="about-wave-mask absolute inset-y-0 right-0 w-full opacity-75 lg:w-[68%]">
+    <div class="about-wave-mask absolute inset-y-0 right-0 w-full opacity-30 sm:opacity-50 lg:w-[68%] lg:opacity-75">
       <Image
         src={heroWaveFallback}
         alt=""
@@ -109,22 +109,38 @@ const bioParagraphs =
         </div>
       </div>
 
-      <!-- Right column (40%): asymmetric portrait frame -->
-      <div class="mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
-        <div class="about-portrait-shell aspect-[4/3.6] w-full lg:aspect-[10/8.4]">
-          <div class="about-portrait-inner flex items-center justify-center">
-            {portraitMeta && profile.portrait ? (
-              <Image
-                src={portraitMeta}
-                alt={profile.portrait.alt}
-                widths={[400, 640, 960]}
-                sizes="(min-width: 1024px) 38vw, (min-width: 640px) 460px, 92vw"
-                format="webp"
-                loading="eager"
-                decoding="async"
-                class="h-full w-full object-cover object-top"
-              />
-            ) : (
+      <!-- Right column (40%): owner portrait at its original proportions, or a neutral placeholder -->
+      {portraitMeta && profile.portrait ? (
+        <figure
+          data-about-portrait
+          class="mx-auto mb-0 mt-0 flex w-full max-w-[320px] flex-col gap-3 lg:max-w-[380px]"
+        >
+          <Image
+            src={portraitMeta}
+            alt={profile.portrait.alt}
+            widths={[320, 480, 640, 760, 960]}
+            sizes="(min-width: 1024px) 380px, (min-width: 360px) 320px, 90vw"
+            format="webp"
+            quality={88}
+            loading="eager"
+            decoding="async"
+            class="block h-auto w-full rounded-[var(--radius-xl)] border border-[var(--color-border-default)] shadow-[var(--shadow-card)]"
+          />
+          <figcaption class="flex flex-col gap-0.5 text-center">
+            <span class="font-sans text-sm font-semibold text-text-primary">
+              {profile.name}
+            </span>
+            {profile.portrait.caption && (
+              <span class="font-sans text-xs text-text-secondary">
+                {profile.portrait.caption}
+              </span>
+            )}
+          </figcaption>
+        </figure>
+      ) : (
+        <div class="mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+          <div class="about-portrait-shell aspect-[4/3.6] w-full lg:aspect-[10/8.4]">
+            <div class="about-portrait-inner flex items-center justify-center">
               <figure
                 aria-label="Portrait placeholder awaiting owner photograph"
                 class="relative m-0 flex h-full w-full flex-col items-center justify-center px-8 py-10 text-center"
@@ -147,10 +163,10 @@ const bioParagraphs =
                   </span>
                 </figcaption>
               </figure>
-            )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   </Container>
 </section>

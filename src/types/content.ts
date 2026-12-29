@@ -8,6 +8,7 @@ import type {
   contactOverviewSchema,
   credentialsOverviewSchema,
   credentialStatusOverrideSchema,
+  credentialTypeSchema,
   educationSchema,
   experienceOverviewSchema,
   experienceRoleTypeSchema,
@@ -92,6 +93,7 @@ export type ExperienceOverview = z.infer<typeof experienceOverviewSchema>;
 export type CredentialStatusOverride = z.infer<
   typeof credentialStatusOverrideSchema
 >;
+export type CredentialType = z.infer<typeof credentialTypeSchema>;
 export type CredentialsOverview = z.infer<typeof credentialsOverviewSchema>;
 export type ContactIconMarker = z.infer<typeof contactIconMarkerSchema>;
 export type ContactCollaboration = z.infer<typeof contactCollaborationSchema>;

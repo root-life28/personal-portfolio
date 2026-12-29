@@ -293,18 +293,73 @@ describe('Phase 5F — JSON-driven Work Experience architecture, stats, chronolo
         forbidFixtureMarkers: true,
       }),
     ).toThrow(ContentValidationError);
+  });
 
-    // Authoritative production dataset remains empty (Option A) and hides sidebar stats
-    const prodPortfolio = loadPortfolioFromDisk();
-    expect(getPublicExperience(prodPortfolio)).toEqual([]);
+  it('renders real production employment with dynamic stats, curated core areas, and Homepage sync', async () => {
+    const portfolio = loadPortfolioFromDisk();
+    const roles = getPublicExperience(portfolio);
+    expect(roles.map((r) => [r.organization, r.role])).toEqual([
+      ['eMedia Germany oHG', 'Software Engineer'],
+      ['MommyKidz', 'Advanced Web Development Intern'],
+    ]);
+    expect(roles.map(formatExperiencePeriod)).toEqual([
+      'Jul 2023 – Dec 2024',
+      'May 2022 – Oct 2022',
+    ]);
+    expect(roles.some((r) => r.current)).toBe(false);
 
-    const prodHtml = await container.renderToString(ExperiencePageContent, {
-      props: { portfolio: prodPortfolio, basePath: '/' },
+    // 18 + 6 inclusive calendar months; the gap between roles is not counted.
+    const stats = getExperienceStats(portfolio, roles);
+    expect(stats.totalMonths).toBe(24);
+    expect(stats.durationLabel).toBe('2 yrs');
+    expect(stats.organizationCount).toBe(2);
+    expect(stats.projectCount).toBe(0);
+    expect(stats.coreAreas).toEqual(
+      portfolio.dataset.experienceOverview.coreAreas,
+    );
+    expect(stats.coreAreas).toHaveLength(7);
+
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ExperiencePageContent, {
+      props: { portfolio, basePath: '/' },
     });
-    expect(prodHtml).toContain('Work Experience');
-    expect(prodHtml).toContain('Work Experience — Coming Soon');
-    expect(prodHtml).not.toContain('data-experience-sidebar');
-    expect(prodHtml).not.toContain('Northstar Cloud Systems');
-    expect(prodHtml).not.toContain('<svg');
+    expect(html).toContain('Reduced page load times by 30%');
+    expect(html).toContain('E-commerce Development');
+    expect(html).not.toContain('data-experience-stat="projects"');
+    expect(html).not.toContain('Coming Soon');
+    expect(html).not.toContain('data-sample-label');
+    expect(html).not.toContain('Northstar Cloud Systems');
+    expect(html).not.toContain('<svg');
+
+    const homepageHtml = await container.renderToString(InfoCardGrid, {
+      props: {
+        profile: portfolio.dataset.profile,
+        interests: [],
+        publications: [],
+        projects: [],
+        experience: roles,
+        education: [],
+        certifications: [],
+        awards: [],
+        memberships: [],
+        basePath: '/',
+      },
+    });
+    expect(homepageHtml).toContain('eMedia Germany oHG');
+    expect(homepageHtml).toContain('MommyKidz');
+  });
+
+  it('keeps the Coming Soon empty state when no public roles exist', async () => {
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ExperiencePageContent, {
+      props: {
+        portfolio: buildExperiencePortfolio((raw) => {
+          raw.experience = [];
+        }),
+        basePath: '/',
+      },
+    });
+    expect(html).toContain('Coming Soon');
+    expect(html).not.toContain('data-experience-sidebar');
   });
 });

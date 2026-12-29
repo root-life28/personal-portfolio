@@ -26,12 +26,33 @@ import {
 
 const LABEL = 'Sample Data — Design Preview';
 const NOTICE = 'Fictional sample records for design review.';
+// Every dataset, including ones that now have real records (routing/sitemap logic only).
 const ALL_ON = previewModeConfigSchema.parse({
   enabled: true,
   label: LABEL,
   notice: NOTICE,
   datasets: [...PREVIEW_DATASETS],
 });
+// Credential datasets, exercised against a copy of production without credentials.
+const UNFINISHED_ON = {
+  ...ALL_ON,
+  datasets: PREVIEW_DATASETS.filter(
+    (dataset) => dataset !== 'experience' && dataset !== 'projects',
+  ),
+};
+/** Production as it was before real credentials existed, to exercise the preview path. */
+function productionWithoutCredentials() {
+  const production = loadPortfolioFromDisk();
+  return {
+    ...production,
+    dataset: {
+      ...production.dataset,
+      certifications: [],
+      awards: [],
+      memberships: [],
+    },
+  };
+}
 const REFERENCE_DATE = new Date('2026-12-13T00:00:00Z');
 
 const tempDirs: string[] = [];
@@ -104,15 +125,19 @@ describe('public design-preview mode', () => {
 
   it('loads sample datasets separately from production and relabels every credential record', () => {
     const production = loadPortfolioFromDisk();
-    const preview = buildPreviewPortfolio(ALL_ON, production);
+    const preview = buildPreviewPortfolio(
+      UNFINISHED_ON,
+      productionWithoutCredentials(),
+    );
 
-    // Production stays empty: homepage, sitemap and SEO never see samples.
-    expect(getPublicProjects(production)).toEqual([]);
-    expect(getPublicExperience(production)).toEqual([]);
-    expect(getPublicCertifications(production)).toEqual([]);
+    // Production holds no samples: homepage, sitemap and SEO never see them.
+    expect(JSON.stringify(production.dataset)).not.toMatch(/:demo-/);
 
-    expect(getPublicProjects(preview).length).toBeGreaterThan(0);
-    expect(getPublicExperience(preview).length).toBeGreaterThan(0);
+    expect(getPublicProjects(preview)).toEqual(getPublicProjects(production));
+    // Real employment records pass through untouched, never mixed with samples.
+    expect(getPublicExperience(preview)).toEqual(
+      getPublicExperience(production),
+    );
     for (const record of [
       ...getPublicCertifications(preview),
       ...getPublicAwards(preview),
@@ -128,14 +153,18 @@ describe('public design-preview mode', () => {
 
   it('refuses to mix samples with real public records', () => {
     const production = loadPortfolioFromDisk();
-    // A portfolio that already has public projects stands in for real data.
-    const populated = buildPreviewPortfolio(
-      { ...ALL_ON, datasets: ['projects'] },
-      production,
-    );
     expect(() =>
-      buildPreviewPortfolio({ ...ALL_ON, datasets: ['projects'] }, populated),
+      buildPreviewPortfolio({ ...ALL_ON, datasets: ['projects'] }, production),
     ).toThrow(/already has real public records/);
+    for (const dataset of ['certifications', 'memberships'] as const) {
+      expect(() =>
+        buildPreviewPortfolio({ ...ALL_ON, datasets: [dataset] }, production),
+      ).toThrow(/already has real public records/);
+    }
+    // Real employment records likewise block re-enabling experience samples.
+    expect(() => buildPreviewPortfolio(ALL_ON, production)).toThrow(
+      /"experience" is listed for sample preview/,
+    );
   });
 
   it('keeps preview routes and sample detail pages out of the sitemap', () => {
@@ -146,17 +175,25 @@ describe('public design-preview mode', () => {
     expect(urls).not.toContain('https://muzahidul.xyz/credentials/');
     expect(urls.join(' ')).not.toMatch(/demo-/);
     expect(urls).toContain('https://muzahidul.xyz/about/');
-    expect(getSitemapUrls(production)).toHaveLength(8);
+    expect(getSitemapUrls(production)).toHaveLength(14);
   });
 
   it('labels every sample record on each preview page and nothing in normal mode', async () => {
     const production = loadPortfolioFromDisk();
-    const preview = buildPreviewPortfolio(ALL_ON, production);
+    const preview = buildPreviewPortfolio(
+      UNFINISHED_ON,
+      productionWithoutCredentials(),
+    );
+    const samples = loadPortfolioFromDisk({
+      useDevProjectsDemo: true,
+      useDevExperienceDemo: true,
+      forbidFixtureMarkers: false,
+    });
     const container = await AstroContainer.create();
 
     const projectsHtml = await container.renderToString(ProjectsPageContent, {
       props: {
-        portfolio: preview,
+        portfolio: samples,
         basePath: '/',
         previewNotice: NOTICE,
         previewBadgeLabel: LABEL,
@@ -164,13 +201,13 @@ describe('public design-preview mode', () => {
       },
     });
     expect(projectsHtml).toContain('data-sample-data-notice');
-    expect(countLabels(projectsHtml)).toBe(getPublicProjects(preview).length);
+    expect(countLabels(projectsHtml)).toBe(getPublicProjects(samples).length);
 
     const experienceHtml = await container.renderToString(
       ExperiencePageContent,
       {
         props: {
-          portfolio: preview,
+          portfolio: samples,
           basePath: '/',
           referenceDate: REFERENCE_DATE,
           sampleLabel: LABEL,
@@ -181,7 +218,7 @@ describe('public design-preview mode', () => {
     expect(experienceHtml).toContain('data-sample-data-notice');
     // One label per role plus the sample-derived stats sidebar.
     expect(countLabels(experienceHtml)).toBe(
-      getPublicExperience(preview).length + 1,
+      getPublicExperience(samples).length + 1,
     );
 
     const credentialsHtml = await container.renderToString(
@@ -215,7 +252,14 @@ describe('public design-preview mode', () => {
       const html = await container.renderToString(component, {
         props: { portfolio: production, basePath: '/', ...extra },
       });
-      expect(html).toContain('Coming Soon');
+      expect(html).not.toContain('Coming Soon');
+      expect(html).toContain(
+        component === ExperiencePageContent
+          ? 'eMedia Germany oHG'
+          : component === CredentialsPageContent
+            ? 'Google Cybersecurity'
+            : 'Malware Detection Across Unseen Families',
+      );
       expect(html).not.toMatch(/data-sample-(?:label|data-notice)/);
     }
   });

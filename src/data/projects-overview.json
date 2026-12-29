@@ -3,9 +3,39 @@
   "hero": {
     "eyebrow": "PROJECTS",
     "heading": "Engineering Projects",
-    "description": "Research-driven software engineering systems spanning artificial intelligence, cybersecurity, cloud infrastructure, and analytical tooling."
+    "description": "Research prototypes and reference implementations in malware detection, explainable AI, model validation, and web application security."
   },
   "categories": [
+    {
+      "id": "ai-model-validation",
+      "label": "AI & Model Validation",
+      "icon": "pulse"
+    },
+    {
+      "id": "machine-learning-research",
+      "label": "Machine Learning Research",
+      "icon": "nodes"
+    },
+    {
+      "id": "explainable-ai",
+      "label": "Explainable AI",
+      "icon": "chip"
+    },
+    {
+      "id": "cybersecurity-incident-response",
+      "label": "Cybersecurity & Incident Response",
+      "icon": "shield"
+    },
+    {
+      "id": "web-application-security",
+      "label": "Web Application Security",
+      "icon": "lock"
+    },
+    {
+      "id": "applied-machine-learning",
+      "label": "Applied Machine Learning",
+      "icon": "chart"
+    },
     {
       "id": "ai-ml",
       "label": "AI / ML",

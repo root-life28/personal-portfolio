@@ -2,6 +2,7 @@ import { formatPartialDate } from '../schemas/common.ts';
 import type {
   AwardRecord,
   CertificationRecord,
+  CredentialType,
   EducationRecord,
   MembershipRecord,
   ValidatedPortfolio,
@@ -18,23 +19,54 @@ export type BadgeVariant =
   'accent' | 'neutral' | 'success' | 'warning' | 'error';
 
 export interface ComputedCredentialStatus {
-  state: 'active' | 'expired' | 'in-progress' | 'no-expiration';
+  state: 'active' | 'completed' | 'expired' | 'in-progress' | 'no-expiration';
   label: string;
   badgeVariant: BadgeVariant;
 }
 
 export interface ComputedMembershipStatus {
-  state: 'active' | 'past';
+  /** `unconfirmed` renders no status badge: current standing is not documented. */
+  state: 'active' | 'past' | 'unconfirmed';
   label: string;
   badgeVariant: BadgeVariant;
 }
 
 export interface CredentialsSummaryCounts {
+  /** All learning credentials and certifications. */
   certificationsCount: number;
+  byType: Record<CredentialType, number>;
+  /** Courses listed across all learning credentials; not separately issued certificates. */
+  listedCourseCount: number;
   awardsCount: number;
   membershipsCount: number;
+  /** Distinct organizations, counting a community under its parent. */
+  independentOrganizationsCount: number;
   activeCertificationsCount: number;
   totalCount: number;
+}
+
+export const CREDENTIAL_TYPE_LABELS: Record<CredentialType, string> = {
+  'professional-certificate': 'Professional Certificate',
+  specialization: 'Specialization',
+  'course-certificate': 'Course Certificate',
+  'certification-exam': 'Professional Certification',
+};
+
+export function getCredentialType(
+  cert: Pick<CertificationRecord, 'credentialType'>,
+): CredentialType {
+  return cert.credentialType ?? 'certification-exam';
+}
+
+/** Number of courses a credential lists; an individual course certificate is one. */
+export function getListedCourseCount(
+  cert: Pick<CertificationRecord, 'credentialType' | 'courseCount' | 'courses'>,
+): number {
+  return (
+    cert.courseCount ??
+    cert.courses?.length ??
+    (cert.credentialType === 'course-certificate' ? 1 : 0)
+  );
 }
 
 /**
@@ -102,6 +134,14 @@ export function getCertificationStatus(
     };
   }
 
+  if (cert.credentialStatus === 'completed') {
+    return {
+      state: 'completed',
+      label: 'Completed',
+      badgeVariant: 'success',
+    };
+  }
+
   if (cert.credentialStatus === 'active') {
     return {
       state: 'active',
@@ -118,12 +158,19 @@ export function getCertificationStatus(
 }
 
 /**
- * Dynamically calculates membership status from `current` flag and optional `endDate`.
+ * Dynamically calculates membership status from `current`, `endDate`,
+ * `certificateYear`, and the documented `standing`.
  */
 export function getMembershipStatus(
-  membership: Pick<MembershipRecord, 'startDate' | 'endDate' | 'current'>,
+  membership: Pick<
+    MembershipRecord,
+    'startDate' | 'endDate' | 'current' | 'certificateYear' | 'standing'
+  >,
   referenceDate: Date = new Date(),
 ): ComputedMembershipStatus {
+  const activeLabel =
+    membership.standing === 'good-standing' ? 'In Good Standing' : 'Active';
+
   if (membership.current === true) {
     return {
       state: 'active',
@@ -141,16 +188,25 @@ export function getMembershipStatus(
         badgeVariant: 'neutral',
       };
     }
+  }
+
+  // A certificate documents standing only for its own year.
+  const certificateLapsed =
+    !membership.endDate &&
+    membership.certificateYear !== undefined &&
+    partialDateToEndOfPeriodUtc(String(membership.certificateYear)) <
+      referenceDate.getTime();
+  if (membership.standing === 'unconfirmed' || certificateLapsed) {
     return {
-      state: 'active',
-      label: 'Active',
-      badgeVariant: 'success',
+      state: 'unconfirmed',
+      label: 'Unconfirmed',
+      badgeVariant: 'neutral',
     };
   }
 
   return {
     state: 'active',
-    label: 'Active',
+    label: activeLabel,
     badgeVariant: 'success',
   };
 }
@@ -194,9 +250,18 @@ export function getCertificationSkills(
  * Formats membership start/end range cleanly (`Jan 2023 – Present`, `Mar 2021 – Dec 2024`, etc.).
  */
 export function formatMembershipPeriod(
-  membership: Pick<MembershipRecord, 'startDate' | 'endDate' | 'current'>,
+  membership: Pick<
+    MembershipRecord,
+    'startDate' | 'endDate' | 'current' | 'certificateYear'
+  >,
   referenceDate: Date = new Date(),
 ): string {
+  if (!membership.startDate) {
+    // No joining date was supplied, so none is implied.
+    return membership.endDate
+      ? `Valid through ${formatPartialDate(membership.endDate)}`
+      : `Certificate year ${membership.certificateYear}`;
+  }
   const start = formatPartialDate(membership.startDate);
   if (membership.current === true) {
     return `${start} – Present`;
@@ -208,7 +273,7 @@ export function formatMembershipPeriod(
       ? `${start} – Renews ${end}`
       : `${start} – ${end}`;
   }
-  return `Since ${start}`;
+  return `Member since ${start}`;
 }
 
 /**
@@ -224,13 +289,33 @@ export function getCredentialsSummaryCounts(
 
   const activeCertificationsCount = certifications.filter((cert) => {
     const status = getCertificationStatus(cert, referenceDate).state;
-    return status === 'active' || status === 'no-expiration';
+    return (
+      status === 'active' ||
+      status === 'completed' ||
+      status === 'no-expiration'
+    );
   }).length;
+
+  const byType: CredentialsSummaryCounts['byType'] = {
+    'professional-certificate': 0,
+    specialization: 0,
+    'course-certificate': 0,
+    'certification-exam': 0,
+  };
+  for (const cert of certifications) byType[getCredentialType(cert)] += 1;
 
   return {
     certificationsCount: certifications.length,
+    byType,
+    listedCourseCount: certifications.reduce(
+      (total, cert) => total + getListedCourseCount(cert),
+      0,
+    ),
     awardsCount: awards.length,
     membershipsCount: memberships.length,
+    independentOrganizationsCount: new Set(
+      memberships.map((m) => m.parentOrganization ?? m.organization),
+    ).size,
     activeCertificationsCount,
     totalCount: certifications.length + awards.length + memberships.length,
   };
@@ -258,7 +343,12 @@ export function getHomepageCredentialHighlights(
 
   const entries: string[] = [
     ...education.map((e) => `${e.qualification} — ${e.institution}`),
-    ...orderedCerts.map((c) => `${c.title} (${c.issuer})`),
+    ...orderedCerts.map((c) => {
+      const issuer = c.issuerShortName ?? c.issuer;
+      return c.credentialType
+        ? `${c.title} — ${CREDENTIAL_TYPE_LABELS[c.credentialType]}, ${issuer}`
+        : `${c.title} (${issuer})`;
+    }),
     ...orderedAwards.map((a) => `${a.title} (${formatPartialDate(a.date)})`),
     ...memberships.map((m) => `${m.membershipType}, ${m.organization}`),
   ];

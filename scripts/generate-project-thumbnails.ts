@@ -804,6 +804,220 @@ function renderMalwareAnalysis(): Buffer {
   return c.toPng();
 }
 
+type Rgb = readonly [number, number, number];
+const CYAN: Rgb = [72, 206, 255];
+const GREEN: Rgb = [52, 211, 153];
+const AMBER: Rgb = [251, 191, 36];
+const ROSE: Rgb = [251, 113, 133];
+const PALE: Rgb = [170, 215, 240];
+
+function tile(
+  c: Canvas,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: Rgb,
+  fill = 0.16,
+  stroke = 0.85,
+): void {
+  c.drawRect(x, y, w, h, 7, 10, 22, 42, 0.9, true);
+  c.drawRect(x, y, w, h, 7, ...color, fill, true);
+  c.drawRect(x, y, w, h, 7, ...color, stroke, false, 1.8, true, 2);
+}
+
+function arrow(c: Canvas, x1: number, x2: number, y: number): void {
+  c.drawSegment(x1, y, x2, y, 2.6, ...CYAN, 0.9, 3);
+  c.drawSegment(x2 - 11, y - 9, x2, y, 2.6, ...CYAN, 0.9, 2);
+  c.drawSegment(x2 - 11, y + 9, x2, y, 2.6, ...CYAN, 0.9, 2);
+}
+
+function check(c: Canvas, x: number, y: number, color: Rgb): void {
+  c.drawSegment(x - 6, y, x - 1, y + 5, 2.6, ...color, 0.95, 1);
+  c.drawSegment(x - 1, y + 5, x + 8, y - 6, 2.6, ...color, 0.95, 1);
+}
+
+/** Training families on the left; one family withheld for testing on the right. */
+function drawFamilyHoldout(c: Canvas): void {
+  tile(c, 52, 76, 316, 248, CYAN, 0.03, 0.5);
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 5; col++) {
+      const x = 72 + col * 57;
+      const y = 100 + row * 70;
+      if (row === 1 && col === 4) {
+        c.drawRect(x, y, 47, 56, 7, ...AMBER, 0.5, false, 1.4, true);
+      } else {
+        tile(c, x, y, 47, 56, CYAN, 0.14, 0.75);
+        c.drawSegment(x + 11, y + 22, x + 36, y + 22, 2.2, ...PALE, 0.6);
+        c.drawSegment(x + 11, y + 35, x + 28, y + 35, 2.2, ...PALE, 0.42);
+      }
+    }
+  }
+  arrow(c, 380, 434, 198);
+  tile(c, 446, 128, 106, 140, AMBER, 0.05, 0.6);
+  tile(c, 470, 156, 58, 70, AMBER, 0.24, 0.95);
+  c.drawSegment(483, 182, 515, 182, 2.4, ...AMBER, 0.85);
+  c.drawSegment(483, 199, 505, 199, 2.4, ...AMBER, 0.65);
+  c.drawSegment(478, 248, 520, 248, 2.2, ...PALE, 0.5);
+}
+
+/** Request rows compared with a learned profile; one departs and scores high. */
+function drawRequestAnomaly(c: Canvas): void {
+  for (let row = 0; row < 5; row++) {
+    const y = 66 + row * 56;
+    const flagged = row === 3;
+    const color = flagged ? ROSE : CYAN;
+    tile(c, 48, y, 336, 42, color, flagged ? 0.12 : 0.05, flagged ? 0.95 : 0.5);
+    c.drawRect(60, y + 12, 40, 18, 4, ...color, 0.55, true);
+    c.drawSegment(114, y + 21, 206, y + 21, 3, ...PALE, 0.62);
+    c.drawSegment(224, y + 21, 268, y + 21, 3, ...PALE, 0.45);
+    if (flagged) {
+      c.drawRect(282, y + 9, 88, 24, 4, ...ROSE, 0.45, true);
+      c.drawSegment(292, y + 21, 360, y + 21, 3, 255, 214, 222, 0.85);
+    } else {
+      c.drawSegment(286, y + 21, 322, y + 21, 3, ...PALE, 0.45);
+    }
+    arrow(c, 394, 424, y + 21);
+    c.drawRect(438, y + 14, 114, 14, 5, ...PALE, 0.14, true);
+    c.drawRect(438, y + 14, flagged ? 98 : 12, 14, 5, ...color, 0.85, true);
+  }
+}
+
+/** Alert on the left flows into an ordered response checklist. */
+function drawTriageChecklist(c: Canvas): void {
+  c.addGlow(132, 200, 40, 40, ...AMBER, 0.2);
+  c.drawSegment(132, 138, 72, 246, 4, ...AMBER, 0.95, 4);
+  c.drawSegment(132, 138, 192, 246, 4, ...AMBER, 0.95, 4);
+  c.drawSegment(72, 246, 192, 246, 4, ...AMBER, 0.95, 4);
+  c.drawSegment(132, 178, 132, 212, 5, ...AMBER, 0.95, 1);
+  c.drawCircle(132, 229, 4, ...AMBER, 0.95, true);
+  arrow(c, 212, 270, 200);
+  tile(c, 286, 58, 264, 284, CYAN, 0.04, 0.65);
+  for (let row = 0; row < 6; row++) {
+    const y = 90 + row * 44;
+    const done = row < 3;
+    tile(c, 308, y - 11, 22, 22, done ? GREEN : CYAN, done ? 0.2 : 0.04, 0.8);
+    if (done) check(c, 318, y, GREEN);
+    c.drawSegment(348, y - 5, 512 - (row % 3) * 24, y - 5, 3, ...PALE, 0.62);
+    c.drawSegment(348, y + 8, 452 - (row % 2) * 30, y + 8, 2, ...PALE, 0.34);
+  }
+}
+
+/** Signed feature contributions translated into a written report. */
+function drawAttributionReport(c: Canvas): void {
+  const bars = [92, 70, 48, -36, 30, -58];
+  c.drawSegment(156, 72, 156, 328, 2, ...PALE, 0.55);
+  bars.forEach((len, i) => {
+    const y = 80 + i * 42;
+    const color = len > 0 ? ROSE : GREEN;
+    const x = len > 0 ? 160 : 152 + len;
+    c.drawRect(x, y, Math.abs(len), 24, 4, ...color, 0.72, true);
+    c.drawRect(x, y, Math.abs(len), 24, 4, ...color, 0.9, false, 1.4, true, 2);
+  });
+  arrow(c, 274, 328, 200);
+  tile(c, 344, 56, 206, 288, CYAN, 0.04, 0.7);
+  c.drawRect(364, 78, 104, 14, 4, ...CYAN, 0.8, true);
+  [0, 1, 2].forEach((i) => {
+    const y = 122 + i * 40;
+    c.drawCircle(372, y, 5, ...ROSE, 0.9, true);
+    c.drawSegment(390, y - 4, 526, y - 4, 2.6, ...PALE, 0.6);
+    c.drawSegment(390, y + 8, 482, y + 8, 2, ...PALE, 0.36);
+  });
+  c.drawSegment(364, 238, 530, 238, 1.2, ...CYAN, 0.45);
+  c.drawCircle(372, 264, 5, ...GREEN, 0.9, true);
+  c.drawSegment(390, 264, 516, 264, 2.6, ...PALE, 0.6);
+  check(c, 372, 304, CYAN);
+  c.drawSegment(390, 304, 498, 304, 2.6, ...PALE, 0.6);
+}
+
+/** Two conceptual score distributions separated by a calibrated threshold. */
+function drawAlarmThreshold(c: Canvas): void {
+  const base = 312;
+  const curve = (x: number, mu: number, sd: number, h: number) =>
+    h * Math.exp(-((x - mu) ** 2) / (2 * sd * sd));
+  const threshold = 330;
+  for (const [mu, sd, h, color] of [
+    [214, 52, 190, CYAN],
+    [440, 46, 168, ROSE],
+  ] as const) {
+    for (let x = 56; x < 544; x++) {
+      const top = base - curve(x, mu, sd, h);
+      const next = base - curve(x + 1, mu, sd, h);
+      if (base - top < 0.8) continue;
+      c.drawRect(x, top, 1, base - top, 0, ...color, 0.16, true, 0, true);
+      c.drawSegment(x, top, x + 1, next, 2.4, ...color, 0.5);
+    }
+  }
+  c.drawSegment(52, base, 548, base, 2, ...PALE, 0.6);
+  for (let y = 70; y < base; y += 16) {
+    c.drawSegment(threshold, y, threshold, y + 9, 3, ...AMBER, 0.95, 3);
+  }
+  c.drawCircle(threshold, 62, 8, ...AMBER, 0.95, true);
+  arrow(c, threshold + 14, threshold + 62, 90);
+  for (let x = 72; x < 540; x += 36) {
+    c.drawSegment(x, base + 6, x, base + 13, 1.6, ...PALE, 0.45);
+  }
+}
+
+/** Five base classifiers with unequal vote weights feeding one ensemble. */
+function drawWeightedEnsemble(c: Canvas): void {
+  const weights = [1.4, 3, 3.8, 6, 8.5];
+  weights.forEach((weight, i) => {
+    const y = 72 + i * 64;
+    c.drawSegment(166, y, 340, 200, weight, ...CYAN, 0.34 + weight * 0.05, 2);
+    tile(c, 62, y - 23, 104, 46, CYAN, 0.12, 0.8);
+    c.drawCircle(84, y, 6, ...CYAN, 0.9, true);
+    c.drawSegment(102, y, 148, y, 3, ...PALE, 0.6);
+  });
+  c.addGlow(356, 200, 44, 44, ...CYAN, 0.3);
+  c.drawCircle(356, 200, 44, 10, 24, 46, 0.96, false);
+  c.drawRing(356, 200, 44, 3.4, ...CYAN, 0.95, 5);
+  c.drawSegment(336, 200, 376, 200, 4, ...PALE, 0.95, 1);
+  c.drawSegment(356, 180, 356, 220, 4, ...PALE, 0.95, 1);
+  arrow(c, 408, 456, 200);
+  tile(c, 468, 164, 84, 72, GREEN, 0.16, 0.95);
+  check(c, 509, 200, GREEN);
+}
+
+/**
+ * Real-project artwork drawn once per theme. The light variant re-inks the same
+ * drawing onto a pale surface, keeping each accent hue but darkening it.
+ */
+function renderThemed(draw: (c: Canvas) => void, light: boolean): Buffer {
+  const c = new Canvas();
+  c.fillBackdrop(0.5, 0.5, light ? 0 : 0.8);
+  c.drawGrid(34, 0.055);
+  draw(c);
+  if (light) {
+    const surface: Rgb = [241, 246, 251];
+    for (let i = 0; i < W * H; i++) {
+      const rgb = [c.r[i]!, c.g[i]!, c.b[i]!];
+      const peak = Math.max(...rgb, 1);
+      const ink = Math.min(1, Math.max(0, (peak - 38) / 190));
+      const out = rgb.map(
+        (v, ch) => surface[ch]! * (1 - ink) + (v / peak) * 178 * ink,
+      );
+      c.r[i] = out[0]! / 1.12;
+      c.g[i] = out[1]! / 1.12;
+      c.b[i] = out[2]! / 1.12;
+      // Undo the soft-clip in toPng() so the pale surface stays exact.
+      for (const plane of [c.r, c.g, c.b]) {
+        plane[i] = plane[i]! / (1 - plane[i]! / 680);
+      }
+    }
+  }
+  return c.toPng();
+}
+
+const THEMED_PROJECTS: Record<string, (c: Canvas) => void> = {
+  'malmem-family-holdout': drawFamilyHoldout,
+  'web-request-anomaly': drawRequestAnomaly,
+  'csf-malware-triage': drawTriageChecklist,
+  'alert-explain': drawAttributionReport,
+  'alarm-budget': drawAlarmThreshold,
+  'awv-ecc': drawWeightedEnsemble,
+};
+
 function main(): void {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const assets: Record<string, () => Buffer> = {
@@ -815,6 +1029,10 @@ function main(): void {
     'cloud-monitor.png': renderCloudMonitor,
     'malware-analysis.png': renderMalwareAnalysis,
   };
+  for (const [slug, draw] of Object.entries(THEMED_PROJECTS)) {
+    assets[`${slug}.png`] = () => renderThemed(draw, false);
+    assets[`${slug}-light.png`] = () => renderThemed(draw, true);
+  }
   for (const [name, fn] of Object.entries(assets)) {
     const buf = fn();
     const out = path.join(OUTPUT_DIR, name);

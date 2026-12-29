@@ -1,6 +1,6 @@
 # Credentials & Recognition Management Guide
 
-Status: Implemented in Phase 5G (2026-12-13).
+Status: implemented in Phase 5G (2026-12-13); seven real learning credentials and three affiliations added in Phase 6D (2026-12-29). Awards are still empty.
 
 All certifications, awards, professional memberships, counts, status labels, and verification links on `/credentials/` (and synchronized Homepage summary highlights) are managed exclusively through validated JSON files under `src/data/` — no Astro component edits are required.
 
@@ -11,18 +11,62 @@ All certifications, awards, professional memberships, counts, status labels, and
 | File                                                     | Purpose                                                                                              | Production Scope                              |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | `src/data/credentials-overview.json`                     | Page hero eyebrow, heading, description, summary card labels, section headings, and empty-state copy | Included in production                        |
-| `src/data/certifications.json`                           | Authoritative production certifications database                                                     | Included in production (`[]` until confirmed) |
+| `src/data/certifications.json`                           | Authoritative production certifications database                                                     | Included in production (7 records)            |
 | `src/data/awards.json`                                   | Authoritative production awards & recognitions database                                              | Included in production (`[]` until confirmed) |
-| `src/data/memberships.json`                              | Authoritative production professional memberships database                                           | Included in production (`[]` until confirmed) |
+| `src/data/memberships.json`                              | Authoritative production professional memberships database                                           | Included in production (3 records)            |
 | `src/data/{certifications,awards,memberships}.demo.json` | Local `astro dev` demonstration records (`6` certs, `3` awards, `3` memberships)                     | **Strictly excluded from `dist/`**            |
 
-To preview the empty production state locally while running `astro dev`, set `DISABLE_CREDENTIALS_DEMO=true` or set `DEV_CREDENTIALS_DEMO_CONFIG.enabled = false` in `src/config/dev-demo.ts`.
+The demo records are off everywhere: `DEV_CREDENTIALS_DEMO_CONFIG.enabled` is `false` and `preview-mode.json` is disabled.
+
+Their sample images stay in `src/assets/credentials/` for development, but `src/config/sample-credential-assets.ts` leaves them out of production builds unless their dataset is listed in an enabled `preview-mode.json`.
 
 ---
 
 ## 2. Adding, Updating, Reordering, Hiding, and Deleting Records
 
-### Certifications (`src/data/certifications.json`)
+### Learning credentials (`src/data/certifications.json`)
+
+Set `credentialType` on every learning credential. It decides the page section and the statistics:
+
+| `credentialType`           | Section                     | Use for                                     |
+| -------------------------- | --------------------------- | ------------------------------------------- |
+| `professional-certificate` | Professional Certificates   | Multi-course certificate programs           |
+| `specialization`           | Specializations             | Multi-course specializations                |
+| `course-certificate`       | Course Certificates         | One completed course                        |
+| `certification-exam`       | Professional Certifications | Industry examinations; also used if omitted |
+
+```json
+{
+  "id": "certification:example-program",
+  "slug": "example-program",
+  "title": "Exact title from the certificate",
+  "credentialType": "professional-certificate",
+  "issuer": "Full Issuer Name",
+  "issuerShortName": "Optional short name",
+  "platform": "Coursera",
+  "issueDate": "2026-12-29",
+  "credentialStatus": "completed",
+  "description": "Factual description.",
+  "skills": ["Editorial tag"],
+  "courseCount": 2,
+  "courses": ["First course", "Second course"],
+  "verificationUrl": "https://coursera.org/verify/professional-cert/ID",
+  "featured": false,
+  "order": 8,
+  "status": "published",
+  "visibility": "public",
+  "verification": { "state": "confirmed", "confirmedAt": "2026-12-29" }
+}
+```
+
+- `courseCount` must equal the number of `courses`; the build fails otherwise. A `course-certificate` counts as one listed course.
+- `"featured": true` moves the full card to Featured Credentials and leaves a short link in its own section.
+- Statistics are calculated from the records. "Listed course completions" are not separately issued certificates.
+- `skills` are editorial tags, not assessed proficiency. Do not add grades, hours, scores, or expiration dates that the certificate does not state.
+- Use the issuer's own public page as `verificationUrl`. Open it in a private browser window after adding it and once in a while afterwards; if it stops working, correct it or remove the field, which hides the button.
+- Without a `logo`, the card shows the issuer name as text. Google and IBM require permission to use their logos, so text labels are the default.
+
+### Industry certification exams (`src/data/certifications.json`)
 
 ```json
 {
@@ -94,37 +138,45 @@ To preview the empty production state locally while running `astro dev`, set `DI
 }
 ```
 
+- The awards section and statistic stay hidden while `awards.json` is `[]` and appear with the first published record. No component change is needed.
 - Never invent acceptance rates, rankings, or competitive percentages.
 
 ### Professional Memberships (`src/data/memberships.json`)
 
 ```json
 {
-  "id": "membership:ieee-member",
-  "slug": "ieee-member",
-  "organization": "Organization Name",
-  "membershipType": "Senior Member",
-  "startDate": "2024-02",
-  "current": true,
-  "description": "Concise factual description of technical participation.",
-  "logo": {
-    "src": "credentials/org-logo.png",
-    "alt": "Organization emblem"
-  },
-  "url": "https://organization.example.org/verify",
+  "id": "membership:example-society",
+  "slug": "example-society",
+  "organization": "EXS",
+  "fullName": "Example Society",
+  "membershipType": "Member",
+  "section": "Optional local section",
+  "startDate": "2026",
+  "endDate": "2027-12-31",
+  "standing": "good-standing",
+  "description": "Factual description.",
+  "websiteUrl": "https://example.org/",
   "featured": false,
-  "order": 1,
+  "order": 4,
   "status": "published",
   "visibility": "public",
-  "verification": {
-    "state": "confirmed",
-    "confirmedAt": "2026-12-13"
-  }
+  "verification": { "state": "confirmed", "confirmedAt": "2026-12-29" }
 }
 ```
 
-- Never add confidential membership numbers or private account IDs (rejected by strict Zod schema).
-- `current: true` prohibits specifying `endDate`; omitting `current` with a past `endDate` renders **Past Member**, while a future `endDate` renders **Active** with renewal date.
+- **Dates:** give at least one of `startDate`, `endDate`, or `certificateYear`, and only those the documents state. The card then reads "Member since", "Valid through", or "Certificate year".
+- **Grade changes:** edit `membershipType` (for example ACM `Student Member`) only after the organization confirms the new grade.
+- **Renewals:** update `endDate` or `certificateYear`. After `endDate` passes, the next build shows **Past Member**. After `certificateYear` ends, the standing badge disappears.
+- **Standing:** `good-standing` shows **In Good Standing**. `unconfirmed` shows no status badge; ACM uses this until its renewal is confirmed.
+- **Communities inside an organization:** set `parentOrganization` (IEEE Young Professionals uses `IEEE`). They count as an affiliation but not as an independent organization.
+- **Links:** `websiteUrl` renders **Official Organization**. Use `url` only for a page that verifies your individual membership; it renders **Verify Membership**. `membershipInfoUrl` is kept for reference and is not displayed.
+- `current: true` prohibits `endDate`.
+
+### Privacy
+
+- Never add membership numbers, member cards, certificate files, private emails, or account links. Unknown fields such as a member number fail validation.
+- `credentialId` is never shown on the cards. It is kept in JSON and needs `credentialIdPublicConsent: true`. Use it only for IDs that already appear in the public verification URL.
+- Hidden records are still visible in the public repository history.
 
 ---
 

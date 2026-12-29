@@ -68,6 +68,8 @@ export const PROJECT_STAGES = [
   'active',
   'completed',
   'maintained',
+  'research-prototype',
+  'reference-implementation',
   'archived',
 ] as const;
 
@@ -96,8 +98,19 @@ export const EXPERIENCE_ROLE_TYPES = [
   'volunteer',
 ] as const;
 
+/** Learning credentials are kept distinct from proctored industry certification exams. */
+export const CREDENTIAL_TYPES = [
+  'professional-certificate',
+  'specialization',
+  'course-certificate',
+  'certification-exam',
+] as const;
+
+export const MEMBERSHIP_STANDINGS = ['good-standing', 'unconfirmed'] as const;
+
 export const CREDENTIAL_STATUS_OVERRIDES = [
   'active',
+  'completed',
   'in-progress',
   'expired',
   'no-expiration',
@@ -129,6 +142,8 @@ export const experienceRoleTypeSchema = z.enum(EXPERIENCE_ROLE_TYPES);
 export const credentialStatusOverrideSchema = z.enum(
   CREDENTIAL_STATUS_OVERRIDES,
 );
+export const credentialTypeSchema = z.enum(CREDENTIAL_TYPES);
+export const membershipStandingSchema = z.enum(MEMBERSHIP_STANDINGS);
 export const contactIconMarkerSchema = z.enum(CONTACT_ICON_MARKERS);
 
 export const profileSchema = z
@@ -477,11 +492,36 @@ export const projectSchema = z
     summary: nonEmptyStringSchema,
     detailedDescription: nonEmptyStringSchema.optional(),
     stage: projectStageSchema,
+    /** Short qualifier shown beside the stage badge, e.g. version or review status. */
+    statusNote: nonEmptyStringSchema.optional(),
     categories: z.array(slugSchema).min(1).optional(),
     topics: z.array(nonEmptyStringSchema).min(1).optional(),
     technologies: z.array(nonEmptyStringSchema).min(1).optional(),
     skillIds: z.array(namespacedIdSchema('skill')).optional(),
     researchIds: z.array(namespacedIdSchema('research')).optional(),
+    relatedProjects: z
+      .array(
+        z
+          .object({
+            projectId: namespacedIdSchema('project'),
+            relation: nonEmptyStringSchema,
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional(),
+    relatedPublications: z
+      .array(
+        z
+          .object({
+            publicationId: namespacedIdSchema('publication'),
+            url: httpsUrlSchema,
+            note: nonEmptyStringSchema.optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional(),
     repositoryUrl: httpsUrlSchema.optional(),
     demoUrl: httpsUrlSchema.optional(),
     documentationUrl: httpsUrlSchema.optional(),
@@ -531,6 +571,17 @@ export const experienceOverviewSchema = z
       .strict(),
     sidebarHeading: nonEmptyStringSchema.optional(),
     coreAreasHeading: nonEmptyStringSchema.optional(),
+    /** Curated sidebar Core Areas; derived from record technologies if omitted. */
+    coreAreas: z
+      .array(nonEmptyStringSchema)
+      .min(1)
+      .refine(
+        (items) =>
+          new Set(items.map((item) => item.toLowerCase())).size ===
+          items.length,
+        { message: 'coreAreas must not contain duplicates' },
+      )
+      .optional(),
     emptyState: z
       .object({
         heading: nonEmptyStringSchema,
@@ -593,6 +644,9 @@ export const credentialsOverviewSchema = z
         certifications: nonEmptyStringSchema,
         awards: nonEmptyStringSchema,
         memberships: nonEmptyStringSchema,
+        professionalCertificates: nonEmptyStringSchema.optional(),
+        specializations: nonEmptyStringSchema.optional(),
+        courseCertificates: nonEmptyStringSchema.optional(),
       })
       .strict()
       .optional(),
@@ -601,6 +655,10 @@ export const credentialsOverviewSchema = z
         certificationsHeading: nonEmptyStringSchema,
         awardsHeading: nonEmptyStringSchema,
         membershipsHeading: nonEmptyStringSchema,
+        featuredHeading: nonEmptyStringSchema.optional(),
+        professionalCertificatesHeading: nonEmptyStringSchema.optional(),
+        specializationsHeading: nonEmptyStringSchema.optional(),
+        courseCertificatesHeading: nonEmptyStringSchema.optional(),
       })
       .strict()
       .optional(),
@@ -618,7 +676,13 @@ export const certificationSchema = z
   .object({
     ...createRecordEnvelopeShape('certification'),
     title: nonEmptyStringSchema,
+    /** Omitted type is treated as an industry certification examination. */
+    credentialType: credentialTypeSchema.optional(),
     issuer: nonEmptyStringSchema,
+    issuerShortName: nonEmptyStringSchema.optional(),
+    platform: nonEmptyStringSchema.optional(),
+    courseCount: z.number().int().positive().optional(),
+    courses: z.array(nonEmptyStringSchema).min(1).optional(),
     issueDate: partialDateSchema,
     expirationDate: partialDateSchema.optional(),
     credentialStatus: credentialStatusOverrideSchema.optional(),
@@ -644,6 +708,17 @@ export const certificationSchema = z
         code: 'custom',
         path: ['expirationDate'],
         message: `expirationDate (${record.expirationDate}) cannot precede issueDate (${record.issueDate})`,
+      });
+    }
+    if (
+      record.courses &&
+      record.courseCount !== undefined &&
+      record.courses.length !== record.courseCount
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['courseCount'],
+        message: `courseCount (${record.courseCount}) must match the number of listed courses (${record.courses.length})`,
       });
     }
     if (record.credentialId && record.credentialIdPublicConsent !== true) {
@@ -675,17 +750,34 @@ export const membershipSchema = z
   .object({
     ...createRecordEnvelopeShape('membership'),
     organization: nonEmptyStringSchema,
+    fullName: nonEmptyStringSchema.optional(),
+    /** Set for communities inside a larger organization; excluded from the independent count. */
+    parentOrganization: nonEmptyStringSchema.optional(),
+    section: nonEmptyStringSchema.optional(),
     membershipType: nonEmptyStringSchema,
-    startDate: partialDateSchema,
+    startDate: partialDateSchema.optional(),
     endDate: partialDateSchema.optional(),
+    certificateYear: z.number().int().min(1900).max(2100).optional(),
     current: z.boolean().optional(),
+    standing: membershipStandingSchema.optional(),
     description: nonEmptyStringSchema.optional(),
     logo: mediaAssetSchema.optional(),
+    /** Page that verifies this individual membership; never a general organization site. */
     url: httpsUrlSchema.optional(),
+    websiteUrl: httpsUrlSchema.optional(),
+    membershipInfoUrl: httpsUrlSchema.optional(),
     sampleNotice: nonEmptyStringSchema.optional(),
   })
   .strict()
   .superRefine((record, ctx) => {
+    if (!record.startDate && !record.endDate && !record.certificateYear) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['startDate'],
+        message:
+          'Provide at least one of startDate, endDate, or certificateYear',
+      });
+    }
     if (record.current === true && record.endDate !== undefined) {
       ctx.addIssue({
         code: 'custom',
@@ -693,7 +785,11 @@ export const membershipSchema = z
         message: 'current=true prohibits specifying an endDate',
       });
     }
-    if (record.endDate && !isValidDateRange(record.startDate, record.endDate)) {
+    if (
+      record.startDate &&
+      record.endDate &&
+      !isValidDateRange(record.startDate, record.endDate)
+    ) {
       ctx.addIssue({
         code: 'custom',
         path: ['endDate'],

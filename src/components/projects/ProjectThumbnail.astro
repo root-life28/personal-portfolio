@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import aiMlThumb from '@/assets/projects/ai-ml.png';
+import cloudSystemsThumb from '@/assets/projects/cloud-systems.png';
+import cybersecurityThumb from '@/assets/projects/cybersecurity.png';
+import quantTradingThumb from '@/assets/projects/quant-trading.png';
+import type { ProjectRecord } from '@/types/content.ts';
+
+export interface Props {
+  project: ProjectRecord;
+  /** Rendered pixel width; height follows the shared 3:2 ratio. */
+  width?: number;
+  class?: string;
+}
+
+const { project, width = 360, class: className = '' } = Astro.props;
+
+const localAssets = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{png,jpg,jpeg,webp,avif}',
+  { eager: true },
+);
+
+const CATEGORY_FALLBACK_THUMBS: Record<string, ImageMetadata> = {
+  'ai-ml': aiMlThumb,
+  cybersecurity: cybersecurityThumb,
+  'cloud-systems': cloudSystemsThumb,
+  'quant-trading': quantTradingThumb,
+};
+
+const resolveAsset = (src: string) =>
+  localAssets[`/src/assets/${src}`]?.default;
+
+const custom = project.thumbnail
+  ? resolveAsset(project.thumbnail.src)
+  : undefined;
+// A sibling `<name>-light.<ext>` file is used automatically in the light theme.
+const customLight =
+  custom && project.thumbnail
+    ? resolveAsset(project.thumbnail.src.replace(/(\.\w+)$/, '-light$1'))
+    : undefined;
+const dark =
+  custom ??
+  CATEGORY_FALLBACK_THUMBS[project.categories?.[0] ?? 'cybersecurity'] ??
+  cybersecurityThumb;
+const alt = custom ? (project.thumbnail?.alt ?? '') : '';
+
+const variants = customLight
+  ? [
+      { src: dark, themeClass: 'theme-only-dark' },
+      { src: customLight, themeClass: 'theme-only-light' },
+    ]
+  : [{ src: dark, themeClass: '' }];
+---
+
+<div
+  aria-hidden={alt === '' ? 'true' : undefined}
+  class:list={['pub-thumb-frame aspect-[3/2] w-full', className]}
+  style={customLight ? 'background-color: transparent' : undefined}
+>
+  {variants.map((variant) => (
+    <Image
+      src={variant.src}
+      alt={alt}
+      width={width}
+      height={Math.round((width * 2) / 3)}
+      format="webp"
+      class:list={['block h-full w-full object-cover', variant.themeClass]}
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+</div>

@@ -1,5 +1,7 @@
 # Public design-preview mode
 
+> **Current state (2026-12-29):** disabled, with no datasets listed. Projects, Experience, certifications, and memberships contain real records, so listing any of them fails the build. Awards are empty and simply hidden.
+
 Lets the owner review the populated Projects, Experience, and Credentials page designs on the live site before real records exist, without presenting fictional records as real.
 
 ## Control

@@ -1,8 +1,8 @@
 # Professional and Research Portfolio
 
-The current `v0.2.0-preview` candidate implements all eight main pages, a custom 404, dark/light themes, validated JSON content, Markdown detail routes, and static SEO metadata. Projects, employment, and credentials use professional empty states until owner-confirmed records are supplied. Contact is LinkedIn-first; public email actions are disabled. Local fictional demos are excluded from production.
+The current `v0.2.0-preview` candidate implements all eight main pages, a custom 404, dark/light themes, validated JSON content, Markdown detail routes, and static SEO metadata. Projects, employment, certifications, and memberships use owner-confirmed records; awards stay hidden until records are supplied. Contact is LinkedIn-first; public email actions are disabled. Local fictional demos are excluded from production.
 
-Release status: local validation in progress; production push/deployment requires a new SEC-001 exception. See [release notes](docs/V0.2.0_PREVIEW_RELEASE.md).
+Release status: deployed from `main` at the owner's direction. The build-tool advisories tracked as SEC-001 remain open. See the [production readiness report](docs/PRODUCTION_READINESS_REPORT.md) for blockers and measured results.
 
 ## Prerequisites
 

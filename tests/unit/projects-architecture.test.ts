@@ -10,10 +10,14 @@ import {
   DATA_FILE_MAP,
   getFeaturedProjects,
   getHomepageFeaturedProject,
+  getExperienceStats,
   getProjectCategoryCounts,
   getProjectsOverview,
+  getProjectPublications,
   getProjectTechnologies,
+  getRelatedProjects,
   getPublicDetailEntries,
+  getPublicExperience,
   getPublicProjects,
   getPublicProjectsByCategory,
   loadPortfolioFromDisk,
@@ -332,7 +336,7 @@ describe('Phase 5E — JSON-driven Engineering Projects architecture & CRUD', ()
     ).toThrow(/Orphaned narrative/);
   });
 
-  it('renders ProjectsPageContent for both populated synthetic fixtures and empty production dataset with zero SVGs or placeholder links, and synchronizes Homepage card', async () => {
+  it('renders ProjectsPageContent for both populated synthetic fixtures and an empty dataset with zero SVGs or placeholder links, and synchronizes Homepage card', async () => {
     const container = await AstroContainer.create();
 
     // 1. Populated synthetic render
@@ -376,12 +380,17 @@ describe('Phase 5E — JSON-driven Engineering Projects architecture & CRUD', ()
       'Explainable Anomaly Detection in Cloud Applications',
     );
 
-    // 2. Actual production dataset remains strictly empty (Option A): hides filters/sorting, shows Coming Soon, zero synthetic markers
-    const productionPortfolio = loadPortfolioFromDisk();
-    expect(getPublicProjects(productionPortfolio)).toEqual([]);
+    // 2. An empty dataset hides filters/sorting and shows Coming Soon
+    const emptyPortfolio = buildShowcasePortfolio((raw, narratives) => {
+      raw.projects = [];
+      narratives.length = 0;
+      raw.projectsOverview = JSON.parse(
+        fs.readFileSync('src/data/projects-overview.json', 'utf8'),
+      );
+    });
 
     const emptyProdHtml = await container.renderToString(ProjectsPageContent, {
-      props: { portfolio: productionPortfolio, basePath: '/' },
+      props: { portfolio: emptyPortfolio, basePath: '/' },
     });
     expect(emptyProdHtml).toContain('Engineering Projects');
     expect(emptyProdHtml).toContain('Engineering Projects — Coming Soon');
@@ -538,8 +547,108 @@ describe('Phase 5E — JSON-driven Engineering Projects architecture & CRUD', ()
       }),
     ).toThrow(ContentValidationError);
 
-    // Authoritative production dataset remains empty
-    const prodPortfolio = loadPortfolioFromDisk();
-    expect(getPublicProjects(prodPortfolio)).toEqual([]);
+    expect(
+      getPublicProjects(loadPortfolioFromDisk()).some((p) =>
+        p.id.startsWith('project:demo-'),
+      ),
+    ).toBe(false);
+  });
+
+  it('publishes six real projects with case studies, repositories, evidence, themed thumbnails, and relationships', async () => {
+    const portfolio = loadPortfolioFromDisk();
+    const projects = getPublicProjects(portfolio);
+    expect(projects.map((p) => p.slug)).toEqual([
+      'malmem-family-holdout',
+      'web-request-anomaly',
+      'csf-malware-triage',
+      'alert-explain',
+      'alarm-budget',
+      'awv-ecc',
+    ]);
+    expect(getFeaturedProjects(portfolio).map((p) => p.slug)).toEqual([
+      'malmem-family-holdout',
+    ]);
+    expect(getHomepageFeaturedProject(portfolio)?.slug).toBe(
+      'malmem-family-holdout',
+    );
+    expect(getPublicDetailEntries(portfolio, 'projects', '/')).toHaveLength(6);
+
+    for (const project of projects) {
+      const repo = `https://github.com/root-life28/${project.slug}`;
+      expect(project.repositoryUrl).toBe(repo);
+      expect(
+        project.results?.evidence.some((e) => e.url.startsWith(`${repo}/`)),
+      ).toBe(true);
+      expect(project.results?.note).toBeTruthy();
+      // No creation or development dates are claimed.
+      expect(project.startDate ?? project.updatedDate).toBeUndefined();
+      const light = project.thumbnail!.src.replace('.png', '-light.png');
+      expect(fs.existsSync(path.resolve('src/assets', light))).toBe(true);
+      expect(portfolio.narratives.get(project.id)?.body).toContain(
+        '## Limitations and Research Status',
+      );
+      expect(getRelatedProjects(portfolio, project)).toHaveLength(
+        project.relatedProjects?.length ?? 0,
+      );
+    }
+
+    const holdout = projects[0]!;
+    const [publication] = getProjectPublications(portfolio, holdout);
+    expect(publication?.url).toBe(
+      'https://doi.org/10.1109/ICCIT68739.2025.11490479',
+    );
+    expect(publication?.note).toContain('has not been peer reviewed');
+
+    // Project links must stay in step with the publication record's own DOI.
+    for (const project of projects) {
+      for (const link of getProjectPublications(portfolio, project)) {
+        expect(link.url).toBe(`https://doi.org/${link.publication.doi}`);
+        expect(link.publication.publicationState).toBe('published');
+      }
+    }
+
+    // Independent repositories never count as employment projects.
+    expect(
+      getExperienceStats(portfolio, getPublicExperience(portfolio))
+        .projectCount,
+    ).toBe(0);
+
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(ProjectsPageContent, {
+      props: { portfolio, basePath: '/' },
+    });
+    expect(html).toContain('Showing all 6 projects');
+    expect(html).toContain('data-project-category="explainable-ai"');
+    // Configured categories without projects are not offered as filters.
+    expect(html).not.toContain('data-project-category="quant-trading"');
+    expect(html).not.toMatch(/data-sample-|LOCAL DEMO DATA|Coming Soon|<svg/);
+  });
+
+  it('rejects unknown, duplicate, and self-referencing project relationships', () => {
+    const withRelated = (ids: string[]) => () =>
+      buildShowcasePortfolio((raw) => {
+        const list = raw.projects as ProjectRecord[];
+        list[1]!.relatedProjects = ids.map((projectId) => ({
+          projectId,
+          relation: 'Fixture relation.',
+        }));
+      });
+    const own = 'project:fixture-adaptive-signal-engine';
+    const other = 'project:fixture-xai-cloud-anomaly';
+    expect(withRelated([other])).not.toThrow();
+    expect(withRelated(['project:missing'])).toThrow(/does not exist/);
+    expect(withRelated([own])).toThrow(/related to itself/);
+    expect(withRelated([other, other])).toThrow(ContentValidationError);
+    expect(() =>
+      buildShowcasePortfolio((raw) => {
+        const list = raw.projects as ProjectRecord[];
+        list[1]!.relatedPublications = [
+          {
+            publicationId: 'publication:missing',
+            url: 'https://doi.org/10.1000/x',
+          },
+        ];
+      }),
+    ).toThrow(/does not exist in publications.json/);
   });
 });

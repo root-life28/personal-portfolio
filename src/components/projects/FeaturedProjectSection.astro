@@ -1,11 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import aiMlThumb from '@/assets/projects/ai-ml.png';
-import cloudSystemsThumb from '@/assets/projects/cloud-systems.png';
-import cybersecurityThumb from '@/assets/projects/cybersecurity.png';
-import quantTradingThumb from '@/assets/projects/quant-trading.png';
 import ProjectArchitectureDiagram from '@/components/projects/ProjectArchitectureDiagram.astro';
+import ProjectThumbnail from '@/components/projects/ProjectThumbnail.astro';
 import Badge from '@/components/ui/Badge.astro';
 import SampleDataLabel from '@/components/ui/SampleDataLabel.astro';
 import SocialIcon from '@/components/ui/SocialIcon.astro';
@@ -28,35 +23,6 @@ export interface Props {
 }
 
 const { items, heading = 'Featured Project' } = Astro.props;
-
-const localAssets = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/**/*.{png,jpg,jpeg,webp,avif}',
-  { eager: true },
-);
-
-const CATEGORY_FALLBACK_THUMBS: Record<string, ImageMetadata> = {
-  'ai-ml': aiMlThumb,
-  cybersecurity: cybersecurityThumb,
-  'cloud-systems': cloudSystemsThumb,
-  'quant-trading': quantTradingThumb,
-};
-
-function resolveThumbnail(project: ProjectRecord): {
-  src: ImageMetadata;
-  alt: string;
-} {
-  if (project.thumbnail) {
-    const match = localAssets[`/src/assets/${project.thumbnail.src}`];
-    if (match) {
-      return { src: match.default, alt: project.thumbnail.alt };
-    }
-  }
-  const firstCat = project.categories?.[0] ?? 'cybersecurity';
-  return {
-    src: CATEGORY_FALLBACK_THUMBS[firstCat] ?? cybersecurityThumb,
-    alt: '',
-  };
-}
 ---
 
 {items.length > 0 && (
@@ -72,8 +38,6 @@ function resolveThumbnail(project: ProjectRecord): {
       const hasBothPanels = hasArchitecture && hasResults;
       const hasOnePanel = hasArchitecture !== hasResults;
       const sortDate = getProjectSortDate(project) ?? '';
-      const thumb =
-        !hasArchitecture && !hasResults ? resolveThumbnail(project) : undefined;
       const chartMax = project.results?.chartSeries
         ? Math.max(...project.results.chartSeries, 1)
         : 1;
@@ -151,7 +115,7 @@ function resolveThumbnail(project: ProjectRecord): {
                       href={detailHref}
                       class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] bg-accent px-3.5 py-1.5 font-sans text-[13px] font-semibold text-accent-fg no-underline transition-colors hover:bg-accent-hover"
                     >
-                      <span>View Case Study</span>
+                      <span>View Project</span>
                       <span aria-hidden="true" class="font-mono text-xs">
                         →
                       </span>
@@ -166,7 +130,7 @@ function resolveThumbnail(project: ProjectRecord): {
                       class="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--color-btn-secondary-border)] bg-[var(--color-btn-secondary-bg)] px-3 py-1.5 font-sans text-[13px] font-medium text-[var(--color-btn-secondary-text)] no-underline transition-colors hover:border-[var(--color-accent-border)] hover:text-accent"
                     >
                       <SocialIcon kind="github" size={18} />
-                      <span>GitHub</span>
+                      <span>GitHub Repository</span>
                     </a>
                   )}
 
@@ -222,7 +186,7 @@ function resolveThumbnail(project: ProjectRecord): {
                 </div>
 
                 <dl class="m-0 grid grid-cols-3 gap-3">
-                  {project.results!.metrics.map((metric) => (
+                  {project.results!.metrics.slice(0, 3).map((metric) => (
                     <div class="flex flex-col gap-1">
                       <dt class="order-2 font-sans text-xs leading-snug font-medium text-text-body">
                         {metric.label}
@@ -284,7 +248,7 @@ function resolveThumbnail(project: ProjectRecord): {
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="focus-ring inline-flex items-center gap-1 rounded-[2px] font-sans text-xs font-medium text-accent no-underline hover:underline"
+                      class="focus-ring inline-flex min-h-6 items-center gap-1 rounded-[2px] font-sans text-xs font-medium text-accent no-underline hover:underline"
                     >
                       <span>{source.label}</span>
                       <span aria-hidden="true">↗</span>
@@ -295,19 +259,8 @@ function resolveThumbnail(project: ProjectRecord): {
             )}
 
             <!-- Fallback visual when neither architecture nor results are supplied -->
-            {thumb && (
-              <div class="pub-thumb-frame aspect-[3/2] w-full">
-                <Image
-                  src={thumb.src}
-                  alt={thumb.alt}
-                  width={600}
-                  height={400}
-                  format="webp"
-                  class="block h-full w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+            {!hasArchitecture && !hasResults && (
+              <ProjectThumbnail project={project} width={600} />
             )}
           </div>
         </article>

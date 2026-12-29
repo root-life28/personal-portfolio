@@ -198,15 +198,17 @@ test.describe('no-JavaScript navigation', () => {
   });
 });
 
-test('renders professional Coming Soon states on unfinished routes and custom 404 page with valid canonicals', async ({
+test('renders populated Credentials route and custom 404 page with valid canonicals', async ({
   page,
 }) => {
-  for (const path of ['/experience/', '/credentials/']) {
+  for (const path of ['/credentials/']) {
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
     const bodyText = (await page.locator('main').textContent()) ?? '';
     // In explicit preview mode these routes show labelled samples instead (see their specs).
-    if (!isPreviewRoute(path)) expect(bodyText).toContain('Coming Soon');
+    if (!isPreviewRoute(path))
+      expect(bodyText).toContain('Google Cybersecurity');
+    expect(bodyText).not.toContain('Coming Soon');
     expect(bodyText).not.toContain('TEMPORARY ROUTE SHELL');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',

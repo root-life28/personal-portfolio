@@ -103,3 +103,17 @@ Fresh `npm audit --json` reproduces exactly the four moderate findings (astro 7.
 Exposure is unchanged: the new content is static, repository-controlled JSON/Markdown already validated by Zod, not untrusted external input, and is processed without SVG optimization.
 
 Approved exception (2026-12-13, owner approval in response to the explicit reassessment request): accept only this unchanged advisory/version set for the design-preview static deployment, under the same conditions as v0.2.0-preview (no SVG processing, no untrusted content ingestion, no new dependencies, unsuppressed audit output, complete functional validation). Mandatory reassessment before any subsequent release or changed exposure; approval does not renew automatically.
+
+## Project integration reassessment — 2026-12-29 (NOT APPROVED)
+
+`npm audit` now reports **five** findings (three moderate, two high), beyond the four moderate findings previously approved:
+
+- `domutils` (high, new) from GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp and GHSA-67qx-9g9r-35qr.
+- `css-select` (raised to high) through `domutils`.
+- `css-what`, `svgo` and `astro` (moderate, unchanged).
+
+This change adds no dependencies, SVG files, or untrusted input, and the lockfile is unmodified. The affected packages remain in the same build-time Astro/SVGO chain. npm's automatic fix offers only a breaking downgrade to astro 5.15.9.
+
+**Recommended fix (tested in a throwaway copy, not applied):** an npm `overrides` entry pinning `css-select` 7.0.0 and `css-what` 8.1.0 under `svgo`, which also resolves `domutils` to 4.1.2. In that copy `npm audit` reported zero findings, the type check, build, link check and unit tests passed, and the built site was identical. SVGO 4.1.0 does not declare support for these versions, so this is an override of its ranges and needs owner approval.
+
+The new package finding and increased severity fall outside the approved scope, so the existing exception does not cover the next deployment. **An explicit owner decision is required before deploying.**

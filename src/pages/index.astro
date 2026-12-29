@@ -4,6 +4,7 @@ import HeroSection from '@/components/home/HeroSection.astro';
 import InfoCardGrid from '@/components/home/InfoCardGrid.astro';
 import PortfolioLayout from '@/layouts/PortfolioLayout.astro';
 import {
+  detailRoute,
   getFeaturedProjects,
   getPortfolio,
   getPublicAwards,
@@ -32,6 +33,10 @@ const projects = [
     (item) => !featuredProjectIds.has(item.id),
   ),
 ];
+const featuredProjectHref =
+  projects[0] && portfolio.narratives.has(projects[0].id)
+    ? detailRoute('projects', projects[0].slug, site.basePath)
+    : undefined;
 const experience = getPublicExperience(portfolio);
 const education = getPublicEducation(portfolio);
 const certifications = getPublicCertifications(portfolio);
@@ -58,6 +63,7 @@ const pageTitle = site.titleTemplate.replace('%s', 'Home');
     interests={interests}
     publications={publications}
     projects={projects}
+    featuredProjectHref={featuredProjectHref}
     experience={experience}
     education={education}
     certifications={certifications}

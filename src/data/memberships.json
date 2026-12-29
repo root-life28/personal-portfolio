@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "membership:ieee-member",
+    "slug": "ieee-member",
+    "organization": "IEEE",
+    "membershipType": "Member",
+    "fullName": "Institute of Electrical and Electronics Engineers",
+    "section": "Beaumont Section",
+    "endDate": "2027-12-31",
+    "standing": "good-standing",
+    "description": "Member of IEEE, an international professional organization dedicated to advancing technology, engineering, and scientific innovation. Affiliated with the IEEE Beaumont Section.",
+    "websiteUrl": "https://www.ieee.org/",
+    "membershipInfoUrl": "https://www.ieee.org/membership/",
+    "featured": true,
+    "order": 1,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "membership:ieee-young-professionals",
+    "slug": "ieee-young-professionals",
+    "organization": "IEEE Young Professionals",
+    "membershipType": "Member",
+    "parentOrganization": "IEEE",
+    "certificateYear": 2027,
+    "standing": "good-standing",
+    "description": "Member of the IEEE Young Professionals community, supporting professional development, technical engagement, networking, and collaboration among early-career professionals.",
+    "websiteUrl": "https://yp.ieee.org/",
+    "featured": false,
+    "order": 2,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  },
+  {
+    "id": "membership:acm-member",
+    "slug": "acm-member",
+    "organization": "ACM",
+    "membershipType": "Student Member",
+    "fullName": "Association for Computing Machinery",
+    "startDate": "2026",
+    "standing": "unconfirmed",
+    "description": "Membership in ACM, an international professional computing association supporting computing research, education, technical knowledge sharing, and professional development.",
+    "websiteUrl": "https://www.acm.org/",
+    "membershipInfoUrl": "https://www.acm.org/membership",
+    "featured": false,
+    "order": 3,
+    "status": "published",
+    "visibility": "public",
+    "verification": {
+      "state": "confirmed",
+      "confirmedAt": "2026-12-29"
+    }
+  }
+]

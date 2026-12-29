@@ -6,6 +6,8 @@ const routes = [
   '/research/',
   '/publications/',
   '/projects/',
+  '/projects/malmem-family-holdout/',
+  '/projects/csf-malware-triage/',
   '/experience/',
   '/credentials/',
   '/contact/',

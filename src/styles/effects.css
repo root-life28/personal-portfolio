@@ -456,8 +456,6 @@
   top: 0;
   z-index: var(--z-sticky);
   background-color: var(--color-header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-divider);
 }
 
@@ -1415,6 +1413,18 @@
   margin: 0.65rem 0;
   padding-left: 1.35rem;
   color: var(--color-text-body);
+}
+
+.prose-case-study ul {
+  list-style: disc;
+}
+
+.prose-case-study ol {
+  list-style: decimal;
+}
+
+.prose-case-study li::marker {
+  color: var(--color-accent-soft);
 }
 
 .prose-case-study li {

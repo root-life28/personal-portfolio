@@ -29,7 +29,7 @@ describe('About page components (data-driven rendering and content integrity)', 
     expect(html).not.toContain('<script');
   });
 
-  it('renders AboutHero with confirmed multi-paragraph biography and neutral portrait placeholder', async () => {
+  it('renders AboutHero with confirmed multi-paragraph biography and the owner portrait, or a placeholder without one', async () => {
     const portfolio = loadPortfolioFromDisk();
     const container = await AstroContainer.create();
     const html = await container.renderToString(AboutHero, {
@@ -51,7 +51,20 @@ describe('About page components (data-driven rendering and content integrity)', 
     expect(html).toContain(
       'bridge academic research and software engineering through secure, scalable, and reproducible technical solutions.',
     );
-    expect(html).toContain('Portrait photograph pending');
+    expect(html).toContain(
+      'alt="Md Muzahidul Islam wearing graduation regalia at Lamar University."',
+    );
+    expect(html).toContain('Lamar University · Graduation 2026');
+    expect(html).not.toContain('Portrait photograph pending');
+
+    const withoutPortrait = {
+      ...getPublicProfile(portfolio),
+      portrait: undefined,
+    };
+    const fallback = await container.renderToString(AboutHero, {
+      props: { profile: withoutPortrait, basePath: '/' },
+    });
+    expect(fallback).toContain('Portrait photograph pending');
     expect(html).not.toMatch(/\bEB-2\b|\bNIW\b|\bUSCIS\b/i);
     expect(html).not.toContain('<svg');
     expect(html).not.toContain('<script');

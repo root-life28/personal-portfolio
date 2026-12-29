@@ -90,7 +90,7 @@ const gridItems: ProjectCardViewItem[] = remainingProjects.map((project) => ({
       <>
         <ProjectFilters
           allCount={allCount}
-          categories={categories}
+          categories={categories.filter((category) => category.count > 0)}
           hasProjects={true}
         />
 

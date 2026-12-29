@@ -20,6 +20,11 @@
     "skill:interest-interpretable-ml-security",
     "skill:interest-cloud-security-reliability-scalability"
   ],
+  "portrait": {
+    "src": "images/muzahidul-islam-graduation.webp",
+    "alt": "Md Muzahidul Islam wearing graduation regalia at Lamar University.",
+    "caption": "Lamar University \u00b7 Graduation 2026"
+  },
   "homeSubtitle": "AI, Cybersecurity & Cloud Computing",
   "aboutHeading": "A Software Engineer and Independent Researcher",
   "focusAreas": [

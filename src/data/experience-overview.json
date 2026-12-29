@@ -7,6 +7,15 @@
   },
   "sidebarHeading": "At a Glance",
   "coreAreasHeading": "Core Areas",
+  "coreAreas": [
+    "Software Engineering",
+    "Full-Stack Web Development",
+    "Cloud Computing",
+    "Payment Systems Integration",
+    "Database Management and Optimization",
+    "Business Intelligence",
+    "E-commerce Development"
+  ],
   "emptyState": {
     "heading": "Work Experience — Coming Soon",
     "description": "Verified software engineering roles, system architecture contributions, and professional experience details will be published here."

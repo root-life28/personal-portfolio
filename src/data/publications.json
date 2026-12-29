@@ -27,10 +27,13 @@
         "name": "Md Monirul Islam Molla"
       }
     ],
-    "publicationState": "accepted",
+    "publicationState": "published",
     "publicationType": "conference-paper",
     "venue": "2025 28th International Conference on Computer and Information Technology (ICCIT)",
     "date": "2025",
+    "pages": "4849\u20134854",
+    "doi": "10.1109/ICCIT68739.2025.11490479",
+    "externalUrl": "https://doi.org/10.1109/ICCIT68739.2025.11490479",
     "citationCount": 2,
     "topics": ["Malware Detection", "Memory Forensics", "Cybersecurity"],
     "summary": "Introduces an adaptive weighted voting ensemble with error correlation correction (AWV-ECC) to detect obfuscated malware from volatile memory forensics artifacts.",
@@ -42,7 +45,7 @@
     "order": 1,
     "verification": {
       "state": "confirmed",
-      "confirmedAt": "2026-12-13"
+      "confirmedAt": "2026-12-29"
     }
   },
   {

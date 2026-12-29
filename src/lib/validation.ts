@@ -802,8 +802,54 @@ export function validatePortfolioDataset(
       }
     }
 
+    // Related projects are symmetric associations, so they are validated here
+    // but deliberately kept out of the acyclic dependency graph.
+    const relatedProjectIds = record.relatedProjects?.map((r) => r.projectId);
+    checkDuplicateReferences(
+      DATA_FILE_MAP.projects,
+      record.id,
+      'relatedProjects',
+      relatedProjectIds,
+      issues,
+    );
+    for (const projectId of relatedProjectIds ?? []) {
+      if (projectId === record.id || !projectsById.has(projectId)) {
+        issues.push({
+          file: DATA_FILE_MAP.projects,
+          recordId: record.id,
+          field: 'relatedProjects',
+          message:
+            projectId === record.id
+              ? 'A project cannot be related to itself'
+              : `Referenced project "${projectId}" does not exist in projects.json`,
+        });
+      }
+    }
+
+    const relatedPublicationIds = record.relatedPublications?.map(
+      (r) => r.publicationId,
+    );
+    checkDuplicateReferences(
+      DATA_FILE_MAP.projects,
+      record.id,
+      'relatedPublications',
+      relatedPublicationIds,
+      issues,
+    );
+    for (const publicationId of relatedPublicationIds ?? []) {
+      if (!publicationsById.has(publicationId)) {
+        issues.push({
+          file: DATA_FILE_MAP.projects,
+          recordId: record.id,
+          field: 'relatedPublications',
+          message: `Referenced publication "${publicationId}" does not exist in publications.json`,
+        });
+      }
+    }
+
     addEdges(record.id, record.skillIds);
     addEdges(record.id, record.researchIds);
+    addEdges(record.id, relatedPublicationIds);
   }
 
   // experience -> projects & skills (Decision 2)

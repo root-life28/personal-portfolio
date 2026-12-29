@@ -120,8 +120,8 @@ The **At a Glance** sidebar updates automatically from eligible public records:
 
 - **Professional Experience Duration:** Merges overlapping or concurrent `[startDate, endDate]` month intervals so overlapping roles are **never double-counted**, formatting the result honestly (e.g., `4+ yrs`, `2 yrs`, `9 mos`).
 - **Organizations:** Counts distinct normalized organization names across eligible public roles.
-- **Major Projects:** Counts distinct public projects in the active portfolio (hidden automatically when `0`).
-- **Core Areas:** Aggregates and deduplicates technical tags across eligible roles (`technologies` + linked `skillIds` + project-derived skills), ordered by frequency.
+- **Major Projects:** Counts distinct public projects that a role links through `projectIds` (hidden automatically when `0`). Independent research repositories are not counted.
+- **Core Areas:** Uses the curated `coreAreas` list in `src/data/experience-overview.json` when present. Otherwise aggregates and deduplicates technical tags across eligible roles (`technologies` + linked `skillIds` + project-derived skills), ordered by frequency.
 
 ---
 
